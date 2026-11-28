@@ -11,7 +11,11 @@ namespace IronTournament.Core
         Werewolf,
         Vampire,
         Necromancer,
-        DemonKing
+        DemonKing,
+        GreaterSpecter,
+        Serpentarium,
+        HumanDevourer,
+        TreasureGuardian
     }
 
     public enum CombatantSide
@@ -30,7 +34,11 @@ namespace IronTournament.Core
         RevertBattle,
         UseHopeScroll,
         ArmGuardian,
-        Fury
+        Fury,
+        IceBlast,
+        ForbiddenGuillotine,
+        ArcaneLightning,
+        SecretRiposte
     }
 
     public enum AbilityTarget

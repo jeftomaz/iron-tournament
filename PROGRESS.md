@@ -1,5 +1,88 @@
 # Progresso
 
+- 2026-11-27 — Chegada e rua passaram a compartilhar o Tilemap. A prévia abre com câmera de acompanhamento e recebeu ruínas do portão, névoa e novos detalhes nos quintais e na praça. Os 71 testes PlayMode passaram, com revisão visual em 1280 × 720 e 360 × 640. O teste do Dungeon Architect depende do pacote licenciado.
+
+- 2026-11-27 — Migrado o chão da rua de Desenvolvimento para um prefab Tilemap com paleta de pedra, terra e grama. Validados a gravação pelo pincel, a atualização das bordas, os 71 testes PlayMode, as duas resoluções de referência e o build WebGL.
+
+- 2026-11-27 — Restauradas as ilustrações estáticas na campanha. Reconstruída a prévia isométrica com chegada, cinco fachadas, cinco salas, três quartos e seis ruínas decorativas. Passaram 71 testes PlayMode e a captura de validação nas duas resoluções de referência.
+
+- 2026-11-27 — Remontadas a rua e a casa da prévia Vila Maldita com os novos assets de terreno, estruturas, mobília e horizonte. O alçapão substitui o baú de teste. Validados os 71 testes PlayMode e a composição em 1280 × 720 e 360 × 640 no Unity.
+
+- 2026-11-26 — Removidas 14 duplicatas dos arquivos de origem. Integrados pavimento de pedra, poço seco, cinco fachadas completas e novos ornamentos e móveis. Revisão em 360 × 640 e 1280 × 720, com 197 testes EditMode, 71 PlayMode e build WebGL aprovados.
+
+- 2026-11-26 — Reunidos 12 prompts para pavimento externo, praça, casas destruídas e vestígios de vida cotidiana na Vila Maldita.
+
+- 2026-11-26 — Integrados dez novos sprites, três casas desabadas e cinco faixas de terreno que se perdem na escuridão. Revisão em 360 × 640 e 1280 × 720, com 197 testes EditMode, 71 PlayMode e build WebGL aprovados. Pendente o sprite da faca da Casa 4.
+
+- 2026-11-26 — Vila Maldita isométrica integrada à Campanha 1, com chegada, cinco casas, três quartos e a saída para a floresta. Revisão no Unity em 1280 × 720 e 360 × 640. Passaram 197 testes EditMode, 71 PlayMode e o build WebGL com o shader de iluminação 2D.
+
+- 2026-11-26 — Integradas dez peças externas à Casa isométrica, com rua em três tons, duas portas funcionais e marcador âmbar no baú e nas portas. Atualizados os prompts de pisos. Revisão visual no Unity e 71 testes PlayMode aprovados.
+
+- 2026-11-25 — Aplicada a caminhada do Guerreiro na Casa isométrica, com atlas derivado dos quatro GIFs e retorno à pose de repouso ao concluir o trajeto. Revisão no Unity e 71 testes PlayMode aprovados.
+
+- 2026-11-25 — Prompts da conversão isométrica da abertura ao combate do Esqueleto reunidos em `ArtSource/Isometrico/prompts-ate-o-esqueleto.txt`, com paletas, peças modulares, variações narrativas e reaproveitamento dos sprites atuais.
+
+- 2026-11-25 — Montada a Casa isométrica no seletor Desenvolvimento. A prévia usa os seis PNGs normalizados em um atlas de 14 cores, com o baú aberto espelhado e os originais em ArtSource.
+
+- 2026-11-25 — Preparados a pasta de entrada e o prompt com paleta de 14 cores para os PNGs do teste isométrico da Vila Maldita em `ArtSource/Isometrico/VilaMaldita/`.
+
+- 2026-11-25 — Títulos mobile ampliados, ações compactadas e coleta ocultada nas gaiolas vazias. Antessala com enquadramento fixo e portal por destino, Salão Carnal com vistas por fala e torre com reinício a cinco movimentos. Passaram 197 testes EditMode, 70 PlayMode e o build WebGL.
+
+- 2026-11-25 — Prévia jogável com Vila Maldita, Máscara e Goblin. Revisados os pontos de investigação, a leitura em retrato e o HUD de turno com custo das ações. Passaram 70 testes PlayMode. Prévia aberta para avaliação no Unity.
+
+- 2026-11-24 — Interface repaginada com abertura ilustrada, cartões de classe e placas compartilhadas de ferro, bronze e roxo. Revisão visual em 360 × 640 e 1280 × 720. Passaram 69 testes PlayMode.
+
+- 2026-11-24 — Revisão de legibilidade com Inter, Texto grande, coluna desktop ampliada e escolhas responsivas. Passaram 69 testes PlayMode. Interface, inventário e saques revisados em 360 × 640 e 1280 × 720.
+
+- 2026-11-24 — Parede plana, quadros simplificados, giro animado e novos efeitos e loops de áudio. Passaram 197 testes EditMode, 68 PlayMode e o build WebGL. Torre revisada em 360 × 640 e 1280 × 720.
+
+- 2026-11-24 — Textura da torre ajustada aos anéis e quadros ampliados. PlayMode aprovado e composição revisada em 360 × 640 e 1280 × 720.
+
+- 2026-11-24 — Torre da Perdição ligada à Antessala e à saída das Relíquias. O checkpoint guarda os giros e a abertura do portal. Passaram 190 testes do núcleo fora do Editor.
+
+- 2026-11-23 — Modo Desenvolvimento abre as 81 cenas da campanha com itens e estado configuráveis em memória. Passaram 67 testes PlayMode, 190 EditMode e o build WebGL. Seletor verificado em mobile e desktop e ausente na build de publicação.
+
+- 2026-11-23 — Labirinto de Mentes ganhou um mapa parcial com passagens persistentes e recuperação do histórico de saves antigos. Revisado em mobile e desktop. Passaram 65 testes PlayMode, 190 EditMode e o build WebGL.
+
+- 2026-11-23 — Inventário disponível nas cenas jogáveis. Queda a cerca de 6 FPS, escala dos nove combates revisada em mobile e desktop, celas recompostas em camadas e respostas da Máscara embaralhadas por partida. Passaram 65 testes PlayMode, 190 EditMode e o build WebGL.
+
+- 2026-11-23 — Ponte, lago e escadarias seguem a sequência do roteiro com as poses novas e os efeitos do PVFX Foundry. O saque exclui os dois itens reservados à Prisão de Almas e preserva recompensas antigas. Passaram 64 testes PlayMode, 190 EditMode e o build WebGL.
+
+- 2026-11-23 — Textos da prova foram reunidos na faixa contextual e a indicação de campanha saiu da interface. A defesa mantém a pose equipada até o fim da resposta inimiga. As referências de arte da cena clássica foram reparadas e passaram 64 testes PlayMode, 188 EditMode e o build WebGL.
+
+- 2026-11-23 — A abertura ganhou narração sobre preto, faixa seletiva e fundos até as bordas em retrato. As falas foram paginadas e a Antessala passou a trocar de vista. Os 30 testes de StoryProof e os 188 de EditMode passaram.
+
+- 2026-11-23 — A faixa contextual e as reações de dano foram integradas à prova narrativa. Os 28 testes de StoryProof passaram. A suíte geral registrou 29 falhas da demonstração clássica por referência ausente de sprite east.
+
+- 2026-11-22: Carta, bestiário e poção executam sua ação no primeiro toque; itens sem ação mantêm os detalhes. Assemblies e testes compilaram; PlayMode bloqueado pela licença e revisão visual pendente.
+
+- 2026-11-22: Inventário reorganizado em abas, lista paginada e detalhes com ações de leitura e uso. Assemblies e testes compilaram; PlayMode bloqueado pela licença do Unity e revisão visual pendente.
+
+- 2026-11-22: Cenário narrativo ampliado à largura do mobile e à maior altura viável no desktop, com diálogo no painel lateral direito; assemblies compiladas e proporções de referência verificadas. PlayMode bloqueado pela licença e revisão visual pendente.
+
+- 2026-11-22: Caixa ornamentada em faixa fixa, botões arredondados, texto do terceiro grito e referências do Cavaleiro corrigidos. Assemblies e testes compilaram; PlayMode bloqueado pela licença do Unity e revisão visual pendente.
+
+- 2026-11-22: Caixa sobreposta com narrador sem retrato, bilhete restrito à classe compatível e histórico de cinco pontos no labirinto. Assemblies compiladas e três testes do labirinto aprovados fora do editor; suites Unity bloqueadas pela licença e revisão visual pendente.
+
+- 2026-11-22: Caixa de diálogo integrada aos close-ups disponíveis, incluindo a floresta no grito; PlayMode bloqueado pela licença do Unity e revisão visual mobile/desktop pendente.
+
+- 2026-11-22: Carta da missão acessível pelo inventário; ajustadas proporções do encontro com Goblin e criança e removidas telas de túneis sem escolha, preservando dano e game over. PlayMode: 57 testes existentes aprovados e novo teste do labirinto aprovado isoladamente; encontro revisto no editor em 360 × 640.
+
+- 2026-11-22: Pontos de investigação usam olho pixelado próprio, sem pacote externo; Biblioteca revisada no editor em 360 × 640 e 1280 × 720.
+
+- 2026-11-22: Caminhos A e B ligados até a Câmara das Relíquias, com artes fornecidas e desfechos do Guardião. No editor: EditMode 187/187 e PlayMode 57/57; execução isolada bloqueada pela licença do Unity. Build WebGL e integração pendentes.
+
+- 2026-11-21: Iniciada a revisão até a Câmara das Relíquias, preservando recursos e checkpoint; Lobisomem narrativo usa atributos e fúria atualizados.
+
+- 2026-11-21: Revisada a jornada até o Cavaleiro com o roteiro; Cristal condicionado à comida, sete gaiolas, golpes da ponte e cenas do pátio integrados. No editor: EditMode 160/160, PlayMode 51/51 e dois testes adicionais do Cristal aprovados; ponte e pátio revisados em mobile. Pendentes arte própria e revisão visual completa em desktop; scripts isolados bloqueados pela licença do Unity.
+
+- 2026-11-21: Ajustada a abertura, a carta da missão, o grito, os caixões e a chegada à ponte conforme o roteiro; cartas usam arte aberta paginada e gaiolas compõem conteúdo sobre o fundo. Gaiolas sem destaque vermelho, conforme confirmado.
+
+## 2026-11-21 — Revisão de personagens
+
+- Vinculadas as poses da criança e dos combatentes aos estados e equipamentos na prova e na cena clássica, incluindo a fase final do Rei; PlayMode no editor: 50/50 e teste da escala da criança aprovado.
+- Revisado o encontro narrativo em mobile e desktop; execução isolada por `scripts/verify.sh playmode` bloqueada pela inicialização da licença do Unity.
+
 ## 2026-11-20 — Acervo narrativo
 
 - Organizados cenários, personagens e objetos para etapas futuras, preservando os arquivos e metadados locais; seu uso na jornada permanece pendente.

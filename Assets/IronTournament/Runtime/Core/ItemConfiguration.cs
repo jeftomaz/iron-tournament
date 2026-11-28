@@ -69,6 +69,8 @@ namespace IronTournament.Core
 
         public ItemId Id { get; }
 
+        public bool IsEnemyDrop => Id != ItemId.HopeScroll && Id != ItemId.BrotherhoodHorn;
+
         public string DisplayName { get; }
 
         public int DropWeight { get; }

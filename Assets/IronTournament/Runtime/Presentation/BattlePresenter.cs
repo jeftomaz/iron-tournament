@@ -103,6 +103,7 @@ namespace IronTournament.Presentation
         {
             if (battle == null) return;
             var state = battle.State;
+            view.ConfigureArt(state);
             hud.ShowHealth(CombatantSide.Player, state.Hero.CurrentHealth, state.Hero.Stats.MaximumHealth);
             hud.ShowHealth(CombatantSide.Enemy, state.Opponent.CurrentHealth, state.Opponent.Stats.MaximumHealth);
             if (state.IsOver) view.ShowOutcome(state.Phase);

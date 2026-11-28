@@ -31,11 +31,14 @@ namespace IronTournament.Core
             CombatantState attacker,
             CombatantState target,
             bool isOpponent,
-            IRandomSource random)
+            IRandomSource random,
+            int opponentAttackPercent = 100,
+            int additionalOpponentAttack = 0)
         {
             if (isOpponent)
             {
-                var attack = RollOpponentAttack(attacker, random);
+                if (additionalOpponentAttack < 0) throw new ArgumentOutOfRangeException(nameof(additionalOpponentAttack));
+                var attack = (int)Math.Min(int.MaxValue, ((long)RollOpponentAttack(attacker, random) + additionalOpponentAttack) * opponentAttackPercent / 100);
                 return new AttackOutcome(Mitigate(attack, target), false, false, attack);
             }
 
@@ -45,6 +48,14 @@ namespace IronTournament.Core
             }
 
             return Physical(attacker, target, random);
+        }
+
+        public static AttackOutcome ResolveStoryAbility(CombatantState attacker, CombatantState target, int penetration, bool canCrit, IRandomSource random)
+        {
+            var remainingDefense = (int)((long)target.Defense * (100 - penetration) / 100);
+            var damage = Math.Max(0, attacker.Stats.Attack - remainingDefense);
+            var critical = canCrit && Roll(random, attacker.CriticalChancePercent);
+            return new AttackOutcome(critical ? (int)Math.Min(int.MaxValue, (long)damage * CriticalMultiplier) : damage, critical, false);
         }
 
         public static bool Roll(IRandomSource random, int chancePercent)

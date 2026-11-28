@@ -27,11 +27,18 @@ namespace IronTournament.Presentation
         private bool inputBlocked = true;
         private bool presentationBlocked;
         private MenuMode mode;
+        private bool portrait = true;
 
         public event Action<AbilityId> ActionSelected;
         public event Action<ItemId> DropSelected;
 
         public int ActionRows => Math.Max(1, (OptionCount + 1) / 2);
+
+        internal void ApplyTypography(bool usePortrait)
+        {
+            portrait = usePortrait;
+            Render();
+        }
 
         private void Awake()
         {
@@ -179,7 +186,7 @@ namespace IronTournament.Presentation
                     var actionLabel = button.GetComponentInChildren<Text>();
                     actionLabel.supportRichText = false;
                     actionLabel.text = action.DisplayName;
-                    actionLabel.fontSize = rows > 1 ? 14 : 16;
+                    GameTypography.Apply(actionLabel, GameTypography.Action(portrait));
                 }
                 else
                 {
@@ -189,8 +196,10 @@ namespace IronTournament.Presentation
                     var dropLabel = button.GetComponentInChildren<Text>();
                     dropLabel.supportRichText = false;
                     dropLabel.text = item.DisplayName;
-                    dropLabel.fontSize = rows > 1 ? 14 : 16;
+                    GameTypography.Apply(dropLabel, GameTypography.Action(portrait));
                 }
+                var finish = mode == MenuMode.Drops ? GameSkin.Finish.Bronze : GameSkin.ForAbility(actions[index].Id);
+                GameSkin.Control(button, finish, 1.2f);
                 Place((RectTransform)button.transform, index, rows, firstRowSingle);
             }
         }
@@ -207,6 +216,7 @@ namespace IronTournament.Presentation
         private void Select(AbilityId action)
         {
             if (mode != MenuMode.Actions || !isActiveAndEnabled || !available.Contains(action) || inputBlocked || presentationBlocked) return;
+            StoryAudio.For(this).Play("UiClick");
             inputBlocked = true;
             Render();
             ActionSelected?.Invoke(action);
@@ -215,6 +225,7 @@ namespace IronTournament.Presentation
         private void SelectDrop(ItemId item)
         {
             if (mode != MenuMode.Drops || !isActiveAndEnabled || inputBlocked || presentationBlocked) return;
+            StoryAudio.For(this).Play("Inspect");
             inputBlocked = true;
             Render();
             DropSelected?.Invoke(item);

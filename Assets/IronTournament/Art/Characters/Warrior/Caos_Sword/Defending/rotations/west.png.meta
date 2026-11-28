@@ -116,10 +116,10 @@ TextureImporter:
       name: west_0
       rect:
         serializedVersion: 2
-        x: 1
+        x: 2
         y: 0
-        width: 37
-        height: 45
+        width: 31
+        height: 48
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

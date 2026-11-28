@@ -18,6 +18,10 @@ namespace IronTournament.Core
                 case CombatantId.Goblin: return new ExperienceGain(2, 1);
                 case CombatantId.Skeleton: return new ExperienceGain(3, 1);
                 case CombatantId.Knight: return new ExperienceGain(3, 2);
+                case CombatantId.GreaterSpecter: return new ExperienceGain(4, 2);
+                case CombatantId.Serpentarium: return new ExperienceGain(4, 3);
+                case CombatantId.HumanDevourer: return new ExperienceGain(4, 3);
+                case CombatantId.TreasureGuardian: return new ExperienceGain(7, 4);
                 case CombatantId.Werewolf: return new ExperienceGain(4, 2);
                 case CombatantId.Vampire: return new ExperienceGain(4, 3);
                 case CombatantId.Necromancer: return new ExperienceGain(5, 3);

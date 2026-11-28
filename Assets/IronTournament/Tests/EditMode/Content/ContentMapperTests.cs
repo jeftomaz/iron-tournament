@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Linq;
 using IronTournament.Core;
 using NUnit.Framework;
 using UnityEngine;
@@ -97,6 +98,56 @@ namespace IronTournament.Content.Tests
         }
 
         [Test]
+        public void StoryEnemiesUseTheirBestiaryAttributes()
+        {
+            var story = AssetDatabase.LoadAssetAtPath<StoryContent>("Assets/IronTournament/Content/Story/StoryProof.asset");
+            Assert.That(story, Is.Not.Null);
+            var specter = ContentMapper.BuildCombatant(story.greaterSpecter);
+            var serpent = ContentMapper.BuildCombatant(story.serpentarium);
+            var devourer = ContentMapper.BuildCombatant(story.humanDevourer);
+            var werewolf = ContentMapper.BuildEncounter(story.werewolf).Opponent;
+            Assert.That(specter.Id, Is.EqualTo(CombatantId.GreaterSpecter));
+            Assert.That(specter.BaseStats, Is.EqualTo(new CombatantStats(130, 35, 30)));
+            Assert.That(serpent.Id, Is.EqualTo(CombatantId.Serpentarium));
+            Assert.That(serpent.BaseStats, Is.EqualTo(new CombatantStats(160, 45, 40)));
+            Assert.That(devourer.Id, Is.EqualTo(CombatantId.HumanDevourer));
+            Assert.That(devourer.BaseStats, Is.EqualTo(new CombatantStats(200, 55, 50)));
+            Assert.That(werewolf.Id, Is.EqualTo(CombatantId.Werewolf));
+            Assert.That(werewolf.BaseStats, Is.EqualTo(new CombatantStats(160, 45, 45)));
+            Assert.That(story.Art(CombatantId.GreaterSpecter)?.combat[1], Is.Not.Null);
+            Assert.That(story.catacombsScenes.Length, Is.EqualTo(5));
+            Assert.That(story.catacombsScenes, Has.All.Not.Null);
+            Assert.That(story.catacombsScenes[2].name, Does.StartWith("Glowing Fissures"));
+            Assert.That(story.crackItems.Length, Is.EqualTo(6));
+            Assert.That(story.crackItems, Has.All.Not.Null);
+            Assert.That(story.crackSkeleton, Is.Not.Null);
+            Assert.That(story.Script.legionDiary, Is.Not.Empty);
+            Assert.That(story.mazeScenes.Length, Is.EqualTo(5));
+            Assert.That(story.mazeScenes, Has.All.Not.Null);
+            Assert.That(story.serpentScenes, Has.All.Not.Null);
+            Assert.That(story.Art(CombatantId.Serpentarium)?.combat[1], Is.Not.Null);
+            Assert.That(story.Art(CombatantId.HumanDevourer)?.combat[1], Is.Not.Null);
+            Assert.That(story.prisonScenes, Has.All.Not.Null);
+            Assert.That(story.treasureScenes, Has.All.Not.Null);
+            Assert.That(story.libraryScenes.Length, Is.EqualTo(11));
+            Assert.That(story.libraryScenes, Has.All.Not.Null);
+            Assert.That(story.libraryScenes[10].rect.height, Is.GreaterThan(1000));
+            Assert.That(story.treasureScenes[6].rect.height, Is.GreaterThan(1000));
+            Assert.That(story.treasureScenes[8].rect.width, Is.GreaterThan(1000));
+            Assert.That(ContentMapper.BuildCombatant(story.vampireStory).BaseStats, Is.EqualTo(new CombatantStats(200, 55, 50)));
+            Assert.That(ContentMapper.BuildCombatant(story.treasureGuardian).BaseStats, Is.EqualTo(new CombatantStats(230, 60, 50)));
+            Assert.That(story.Script.warriorDiary, Is.Not.Empty);
+            Assert.That(story.Script.vampireDiary, Is.Not.Empty);
+            Assert.That(story.Script.joanaLetter, Is.Not.Empty);
+            Assert.That(story.reunionChamber, Is.Not.Null);
+            Assert.That(story.ripostePoses, Has.All.Not.Null);
+            Assert.That(story.Art(CombatantId.Warrior, CombatantArtVariant.Legendary)?.idle, Has.All.Not.Null);
+            Assert.That(story.Art(CombatantId.Mage, CombatantArtVariant.Legendary)?.idle, Has.All.Not.Null);
+            Assert.That(story.Script.guardianQuestions.Length, Is.EqualTo(8));
+            foreach (var question in story.Script.guardianQuestions) Assert.That(question.answers.Length, Is.EqualTo(3));
+        }
+
+        [Test]
         public void CanonicalCampaignAssetMapsAllEncountersAndDrops()
         {
             var campaign = AssetDatabase.LoadAssetAtPath<CampaignDefinition>(
@@ -120,7 +171,8 @@ namespace IronTournament.Content.Tests
             {
                 var encounter = configuration.Encounters[index];
                 Assert.That(encounter.Opponent.Id, Is.EqualTo(CampaignConfiguration.CanonicalOrder[index]));
-                Assert.That(encounter.DropPool.Count, Is.EqualTo(9));
+                Assert.That(encounter.DropPool.Count, Is.EqualTo(7));
+                Assert.That(encounter.DropPool.All(item => item.IsEnemyDrop), Is.True);
             }
 
             var warriorConfiguration = ContentMapper.BuildCombatant(warrior);

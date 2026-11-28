@@ -54,6 +54,18 @@ namespace IronTournament.Core
         public bool HasFlameCloak { get; private set; }
         public bool HasMirrorShield { get; private set; }
         public bool HasAmethystAmulet { get; private set; }
+        public bool HasIceBlast { get; private set; }
+        public bool HasForbiddenGuillotine { get; private set; }
+        public bool HasArcaneLightning { get; private set; }
+        public bool HasSecretRiposte { get; private set; }
+
+        internal void LearnStoryAbility(bool iceBlast, bool guillotine, bool lightning = false, bool riposte = false)
+        {
+            if (((iceBlast || lightning) && Id != CombatantId.Mage) || ((guillotine || riposte) && Id != CombatantId.Warrior))
+                throw new ArgumentException("Ability does not match the hero.");
+            HasIceBlast = iceBlast; HasForbiddenGuillotine = guillotine;
+            HasArcaneLightning = lightning; HasSecretRiposte = riposte;
+        }
 
         public int FlameCloakDamage { get; private set; } = 5;
         public int CriticalChancePercent { get; private set; } = 7;
@@ -185,6 +197,15 @@ namespace IronTournament.Core
             IsGuardianArmed = false;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        internal void TrimDevelopmentConsumables(int scrolls, int horns)
+        {
+            HopeScrolls = Math.Min(HopeScrolls, scrolls);
+            if (horns == 0) IsGuardianArmed = false;
+            GuardianHorns = Math.Min(GuardianHorns, horns - (IsGuardianArmed ? 1 : 0));
+        }
+#endif
+
         internal void EquipFlameCloak()
         {
             HasFlameCloak = true;
@@ -226,6 +247,10 @@ namespace IronTournament.Core
             HasFlameCloak = source.HasFlameCloak;
             HasMirrorShield = source.HasMirrorShield;
             HasAmethystAmulet = source.HasAmethystAmulet;
+            HasIceBlast = source.HasIceBlast;
+            HasForbiddenGuillotine = source.HasForbiddenGuillotine;
+            HasArcaneLightning = source.HasArcaneLightning;
+            HasSecretRiposte = source.HasSecretRiposte;
             FlameCloakDamage = source.FlameCloakDamage;
             CriticalChancePercent = source.CriticalChancePercent;
         }

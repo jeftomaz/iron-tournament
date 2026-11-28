@@ -27,6 +27,7 @@ namespace IronTournament.Presentation
         }
 
         [SerializeField] private CombatantVisual[] combatants;
+        [SerializeField] private StoryContent characterArt;
         [SerializeField] private CombatantId selectedPlayer = CombatantId.Warrior;
         [SerializeField] private CombatantId selectedOpponent = CombatantId.Goblin;
         [SerializeField] private Text heroName;
@@ -53,6 +54,8 @@ namespace IronTournament.Presentation
         private Vector2 opponentFeedbackOffset;
         private BattlePhase outcome;
         private int actionRows = -1;
+        private CombatantArt playerArt, opponentArt;
+        private bool finalEnemyPhase;
 
         public bool HasOutcome => outcome == BattlePhase.Victory || outcome == BattlePhase.Defeat;
         public bool IsCombatStarted => combatPresentationStarted;
@@ -68,7 +71,7 @@ namespace IronTournament.Presentation
             ValidateVisual(visual, id);
             selectedPlayer = id;
             SelectedPlayer = visual.definition;
-            CombatantAnimator(CombatantSide.Player).ShowStatic(visual.east);
+            CombatantAnimator(CombatantSide.Player).ShowStatic(Pose(characterArt?.Art(id)?.idle, 2, visual.east));
             heroName.supportRichText = false;
             heroName.text = visual.definition.DisplayName;
             RequestLayout();
@@ -102,9 +105,10 @@ namespace IronTournament.Presentation
                 throw new InvalidOperationException("Combat must be started before advancing an encounter.");
 
             outcome = BattlePhase.None;
+            playerArt = characterArt?.Art(SelectedPlayer.Id);
             ApplyEncounterSelection(id, true);
             var playerVisual = FindVisual(SelectedPlayer.Id);
-            CombatantAnimator(CombatantSide.Player).Configure(playerVisual.animation, playerVisual.northEast);
+            CombatantAnimator(CombatantSide.Player).Configure(playerVisual.animation, Pose(characterArt?.Art(SelectedPlayer.Id)?.combat, 0, playerVisual.northEast));
             startButton.gameObject.SetActive(false);
             hud.Clear();
             battleStatus.gameObject.SetActive(true);
@@ -134,7 +138,9 @@ namespace IronTournament.Presentation
                 throw new ArgumentException("A valid encounter matching the opponent is required.", nameof(id));
             selectedOpponent = id;
             SelectedEncounter = visual.encounter;
-            var sprite = combatPose ? visual.southWest : visual.west;
+            var art = characterArt?.Art(id, finalEnemyPhase && id == CombatantId.DemonKing ? CombatantArtVariant.FinalPhase : CombatantArtVariant.Standard);
+            if (combatPose) opponentArt = art;
+            var sprite = combatPose ? Pose(art?.combat, 1, visual.southWest) : Pose(art?.idle, 4, visual.west);
             var animator = CombatantAnimator(CombatantSide.Enemy);
             if (combatPose) animator.Configure(visual.animation, sprite);
             else animator.ShowStatic(sprite);
@@ -157,8 +163,47 @@ namespace IronTournament.Presentation
             battleStatus.gameObject.SetActive(true);
             hud.SetStatus(result == BattlePhase.Victory ? "Vitória!" : "Derrota");
             ResetCombatantFeedback();
+            ShowCombatantPose(result == BattlePhase.Defeat ? CombatantSide.Player : CombatantSide.Enemy, CombatantAnimationState.Down);
             RequestLayout();
         }
+
+        public void SetFinalEnemyPhase(bool final) => finalEnemyPhase = final;
+
+        internal void ConfigureArt(BattleState state)
+        {
+            if (characterArt == null || state == null) return;
+            var equipment = state.Hero.Id == CombatantId.Mage && state.Hero.HasFlameCloak ? CombatantArtVariant.WeaponOrCloak :
+                state.Hero.Id == CombatantId.Warrior && state.Hero.HasMirrorShield ? CombatantArtVariant.MirrorShield : CombatantArtVariant.Standard;
+            playerArt = characterArt.Art(state.Hero.Id, equipment);
+            opponentArt = characterArt.Art(state.Opponent.Id, finalEnemyPhase && state.Opponent.Id == CombatantId.DemonKing ? CombatantArtVariant.FinalPhase : CombatantArtVariant.Standard);
+            RestoreCombatantPose(CombatantSide.Player);
+            RestoreCombatantPose(CombatantSide.Enemy);
+        }
+
+        internal void ShowCombatantPose(CombatantSide side, CombatantAnimationState state)
+        {
+            var art = side == CombatantSide.Player ? playerArt : opponentArt;
+            var index = side == CombatantSide.Player ? 0 : 1;
+            var sprites = state == CombatantAnimationState.Attack ? art?.attack : state == CombatantAnimationState.Hurt ? art?.hurt :
+                state == CombatantAnimationState.Down ? art?.down : art?.combat;
+            var target = CombatantImage(side);
+            target.sprite = Pose(sprites, index, target.sprite);
+            if (target.sprite != null) target.sprite.texture.filterMode = FilterMode.Point;
+            RequestLayout();
+        }
+
+        internal void RestoreCombatantPose(CombatantSide side) => ShowCombatantPose(side, CombatantAnimationState.Idle);
+
+        internal void ShowDefensivePose(CombatantSide side)
+        {
+            var art = side == CombatantSide.Player ? playerArt : opponentArt;
+            var target = CombatantImage(side);
+            target.sprite = Pose(art?.defend, side == CombatantSide.Player ? 0 : 1, target.sprite);
+            RequestLayout();
+        }
+
+        private static Sprite Pose(Sprite[] sprites, int index, Sprite fallback) =>
+            sprites != null && index < sprites.Length && sprites[index] != null ? sprites[index] : fallback;
 
         public RectTransform GetCombatantRect(CombatantSide side) => CombatantImage(side).rectTransform;
 
@@ -185,6 +230,8 @@ namespace IronTournament.Presentation
                 outcome == BattlePhase.Defeat ? defeatedTint : Color.white);
             if (opponent != null) SetCombatantFeedback(CombatantSide.Enemy, Vector2.zero,
                 outcome == BattlePhase.Victory ? defeatedTint : Color.white);
+            if (outcome == BattlePhase.Victory || outcome == BattlePhase.Defeat)
+                ShowCombatantPose(outcome == BattlePhase.Defeat ? CombatantSide.Player : CombatantSide.Enemy, CombatantAnimationState.Down);
         }
 
         private void OnEnable()
@@ -212,8 +259,10 @@ namespace IronTournament.Presentation
             var opponentVisual = FindVisual(SelectedEncounter.Opponent.Id);
             if (playerVisual.northEast == null || opponentVisual.southWest == null) return;
             combatPresentationStarted = true;
-            CombatantAnimator(CombatantSide.Player).Configure(playerVisual.animation, playerVisual.northEast);
-            CombatantAnimator(CombatantSide.Enemy).Configure(opponentVisual.animation, opponentVisual.southWest);
+            playerArt = characterArt?.Art(SelectedPlayer.Id);
+            opponentArt = characterArt?.Art(SelectedEncounter.Opponent.Id);
+            CombatantAnimator(CombatantSide.Player).Configure(playerVisual.animation, Pose(characterArt?.Art(SelectedPlayer.Id)?.combat, 0, playerVisual.northEast));
+            CombatantAnimator(CombatantSide.Enemy).Configure(opponentVisual.animation, Pose(characterArt?.Art(SelectedEncounter.Opponent.Id)?.combat, 1, opponentVisual.southWest));
             startButton.gameObject.SetActive(false);
             hud.Clear();
             battleStatus.gameObject.SetActive(true);
@@ -229,6 +278,8 @@ namespace IronTournament.Presentation
             RequestLayout();
             refreshSelection = !Application.isPlaying;
         }
+
+        private void Update() => GameTypography.NavigateWithTab(composition);
 
         private void LateUpdate()
         {
@@ -251,7 +302,6 @@ namespace IronTournament.Presentation
 
             previousViewport = size;
             actionRows = actionMenu.ActionRows;
-            var extraRows = Mathf.Max(0, actionRows - 1);
             var showingDrops = HasOutcome && actionMenu.gameObject.activeSelf && dropDetails.gameObject.activeSelf;
             var portrait = size.y > size.x;
             var reference = portrait ? new Vector2(360, 640) : new Vector2(1280, 720);
@@ -262,53 +312,57 @@ namespace IronTournament.Presentation
             composition.sizeDelta = reference;
             composition.localScale = Vector3.one * scale;
 
-            if (portrait)
-            {
-                Place(title.rectTransform, 16, 24, 328, 32);
-                Place(encounter.rectTransform, 16, 66, 328, 20);
-                Place(arena, 16, 106, 328, 310 - extraRows * 24);
-                Place(playerLabel, 16, 432 - extraRows * 24, 156, 76);
-                Place(opponentLabel, 188, 432 - extraRows * 24, 156, 76);
-                Place((RectTransform)startButton.transform, 16, 536, 328, 48);
-                if (showingDrops)
-                {
-                    Place(battleStatus, 16, 516 - extraRows * 24, 328, 20);
-                    Place(dropDetails.rectTransform, 16, 540 - extraRows * 24, 328, 28);
-                    Place((RectTransform)actionMenu.transform, 16, 574 - extraRows * 28, 328, 48 + extraRows * 42);
-                }
-                else
-                {
-                    Place(battleStatus, 16, 520 - extraRows * 24, 328, HasOutcome ? 80 : 20);
-                    Place((RectTransform)actionMenu.transform, 16, 552 - extraRows * 24, 328, 48 + extraRows * 42);
-                }
-            }
-            else
-            {
-                Place(title.rectTransform, 40, 24, 1200, 42);
-                Place(encounter.rectTransform, 40, 76, 1200, 24);
-                var dropOffset = showingDrops ? extraRows * 42 : extraRows * 14;
-                Place(arena, 40, 116, 1200, (combatPresentationStarted ? 384 : 454) - dropOffset);
-                var labelOffset = showingDrops ? extraRows * 48 : extraRows * 14;
-                Place(playerLabel, 40, (combatPresentationStarted ? 516 : 590) - labelOffset, 580, 76);
-                Place(opponentLabel, 660, (combatPresentationStarted ? 516 : 590) - labelOffset, 580, 76);
-                Place((RectTransform)startButton.transform, 440, 678, 400, 32);
-                if (showingDrops)
-                {
-                    Place(battleStatus, 40, 602 - extraRows * 42, 1200, 20);
-                    Place(dropDetails.rectTransform, 40, 626 - extraRows * 42, 1200, 24);
-                    Place((RectTransform)actionMenu.transform, 340, 656 - extraRows * 42, 600, 48 + extraRows * 42);
-                }
-                else
-                {
-                    Place(battleStatus, 40, 606 - extraRows * 14, 1200, HasOutcome ? 86 : 24);
-                    Place((RectTransform)actionMenu.transform, 340, 644 - extraRows * 20, 600, 48 + extraRows * 42);
-                }
-            }
-
-            title.fontSize = portrait ? 26 : 36;
-            encounter.fontSize = portrait ? 12 : 14;
+            var margin = portrait ? 16f : 40f;
+            var width = reference.x - 2 * margin;
             var status = battleStatus.GetComponent<Text>();
-            status.fontSize = showingDrops ? (portrait ? 12 : 16) : HasOutcome ? (portrait ? 30 : 36) : 14;
+            GameTypography.Apply(encounter, portrait ? 16 : 18);
+            GameTypography.Apply(status, GameTypography.Body(portrait));
+            GameTypography.Apply(dropDetails, portrait ? 17 : 20);
+            GameTypography.Apply(startButton.GetComponentInChildren<Text>(), GameTypography.Action(portrait));
+            GameSkin.Control(startButton, GameSkin.Finish.Bronze);
+            GameSkin.Backdrop(composition.GetComponent<Image>() ?? composition.gameObject.AddComponent<Image>());
+            encounter.color = GameSkin.Brass;
+            title.color = GameSkin.Parchment;
+            foreach (var group in new[] { playerLabel, opponentLabel })
+            {
+                var hero = group == playerLabel;
+                GameSkin.Plate(group.GetComponent<Image>(), hero ? GameSkin.Finish.Steel : GameSkin.Finish.Arcane, 1.3f);
+                var accent = group.Find("Accent");
+                if (accent != null) accent.GetComponent<Image>().color = hero ? GameSkin.Brass : new Color32(180, 127, 191, 255);
+                foreach (var text in group.GetComponentsInChildren<Text>())
+                {
+                    GameTypography.Apply(text, text.name == "Name" ? (portrait ? 17 : 20) : (portrait ? 16 : 18));
+                    text.color = text.name == "Role" ? GameSkin.Muted : GameSkin.Parchment;
+                }
+            }
+            actionMenu.ApplyTypography(portrait);
+            title.font = GameTypography.Logo ?? GameTypography.Readable;
+            title.fontSize = GameTypography.Size(portrait ? 27 : 36);
+            Place(title.rectTransform, margin, 13, width, 48);
+            Place(encounter.rectTransform, margin, 64, width, 48);
+
+            var buttonH = GameTypography.Large ? 64 : 54;
+            var actionH = buttonH * actionRows;
+            var actionY = reference.y - 14 - actionH;
+            var actionW = portrait ? width : 660;
+            Place((RectTransform)actionMenu.transform, (reference.x - actionW) / 2, actionY, actionW, actionH);
+            Place((RectTransform)startButton.transform, (reference.x - actionW) / 2, reference.y - 14 - buttonH, actionW, buttonH);
+            var statusH = portrait ? 50f : 40f;
+            var detailsH = 0f;
+            if (showingDrops)
+            {
+                var settings = dropDetails.GetGenerationSettings(new Vector2(width, 0));
+                settings.verticalOverflow = VerticalWrapMode.Overflow;
+                detailsH = Mathf.Ceil(new TextGenerator().GetPreferredHeight(dropDetails.text, settings) / dropDetails.pixelsPerUnit) + 12;
+                Place(dropDetails.rectTransform, margin, actionY - detailsH - 6, width, detailsH);
+            }
+            var statusY = combatPresentationStarted ? actionY - detailsH - statusH - 12 : actionY;
+            Place(battleStatus, margin, statusY, width, statusH);
+            var cardH = GameTypography.Large ? 96 : 85;
+            var cardsY = statusY - cardH - 8;
+            Place(playerLabel, margin, cardsY, (width - 12) / 2, cardH);
+            Place(opponentLabel, margin + (width + 12) / 2, cardsY, (width - 12) / 2, cardH);
+            Place(arena, margin, 115, width, Mathf.Max(0, cardsY - 125));
             status.color = outcome == BattlePhase.Victory ? new Color32(245, 198, 82, 255)
                 : outcome == BattlePhase.Defeat ? new Color32(242, 130, 120, 255) : Color.white;
             FitBackground();
@@ -393,6 +447,7 @@ namespace IronTournament.Presentation
             float groundPosition, Vector2 feedbackOffset)
         {
             if (image.sprite == null) return;
+            image.sprite.texture.filterMode = FilterMode.Point;
             var pixelScale = Mathf.Max(1, Mathf.Floor(referenceScale * scale));
             var availableHeight = arena.rect.height * (1 - groundPosition) - 8;
             pixelScale = Mathf.Min(pixelScale, Mathf.Max(1, Mathf.Floor(availableHeight * scale / image.sprite.rect.height)));

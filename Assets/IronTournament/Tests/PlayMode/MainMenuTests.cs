@@ -33,10 +33,10 @@ namespace IronTournament.Presentation.Tests
 
             Assert.That(topics.All(button => button.interactable && button.GetComponent<Text>() != null), Is.True);
             Assert.That(topics.All(button => button.targetGraphic.raycastTarget), Is.True);
-            Assert.That(((RectTransform)topics[0].transform).anchoredPosition.y - ((RectTransform)topics[0].transform).rect.height,
-                Is.GreaterThan(((RectTransform)topics[1].transform).anchoredPosition.y));
-            Assert.That(((RectTransform)topics[1].transform).anchoredPosition.y - ((RectTransform)topics[1].transform).rect.height,
-                Is.GreaterThan(((RectTransform)topics[2].transform).anchoredPosition.y));
+            var bounds = topics.Select(button => (RectTransform)button.transform).ToArray();
+            Assert.That(bounds[0].anchorMax.x, Is.LessThan(bounds[1].anchorMin.x));
+            Assert.That(bounds[1].anchorMax.x, Is.LessThan(bounds[2].anchorMin.x));
+            Assert.That(bounds.All(rect => rect.rect.height >= 44), Is.True);
 
             topics[0].onClick.Invoke();
             Assert.That(heading.text, Is.EqualTo("REGRAS DA ARENA"));

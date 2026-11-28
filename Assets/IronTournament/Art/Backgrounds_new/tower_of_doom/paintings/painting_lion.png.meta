@@ -1,0 +1,1092 @@
+fileFormatVersion: 2
+guid: f50c4f3a0b537428e8fbfc32c9acfdfa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6718047751858411167
+    second: painting_lion_0
+  - first:
+      213: -7373152039378891914
+    second: painting_lion_1
+  - first:
+      213: -6894869013222741509
+    second: painting_lion_2
+  - first:
+      213: -8604119547430071339
+    second: painting_lion_3
+  - first:
+      213: 7688509743156241767
+    second: painting_lion_4
+  - first:
+      213: -4349669393380193744
+    second: painting_lion_5
+  - first:
+      213: 7449593751436905421
+    second: painting_lion_6
+  - first:
+      213: -4022488005055252090
+    second: painting_lion_7
+  - first:
+      213: 6900542721375032820
+    second: painting_lion_8
+  - first:
+      213: 2760886442416154835
+    second: painting_lion_9
+  - first:
+      213: 307290567966867890
+    second: painting_lion_10
+  - first:
+      213: -4878326880749837156
+    second: painting_lion_11
+  - first:
+      213: -3920254601887530995
+    second: painting_lion_12
+  - first:
+      213: -6430800319586756114
+    second: painting_lion_13
+  - first:
+      213: -3905593621372638198
+    second: painting_lion_14
+  - first:
+      213: 9109125571519765377
+    second: painting_lion_15
+  - first:
+      213: -533017624920962162
+    second: painting_lion_16
+  - first:
+      213: -7962536415573614459
+    second: painting_lion_17
+  - first:
+      213: -358574398653995280
+    second: painting_lion_18
+  - first:
+      213: 1541908302177135929
+    second: painting_lion_19
+  - first:
+      213: 389543342369357731
+    second: painting_lion_20
+  - first:
+      213: 3355033028407870385
+    second: painting_lion_21
+  - first:
+      213: 2926882641212278538
+    second: painting_lion_22
+  - first:
+      213: -1682879288413752626
+    second: painting_lion_23
+  - first:
+      213: 3357121441895403713
+    second: painting_lion_24
+  - first:
+      213: -8420547369789372125
+    second: painting_lion_25
+  - first:
+      213: 1353631953726662136
+    second: painting_lion_26
+  - first:
+      213: -2998704111344058460
+    second: painting_lion_27
+  - first:
+      213: -6525298199154980167
+    second: painting_lion_28
+  - first:
+      213: -1275666306123670647
+    second: painting_lion_29
+  - first:
+      213: -3864486693322004
+    second: painting_lion_30
+  - first:
+      213: 994510048170876131
+    second: painting_lion_31
+  - first:
+      213: 5395425816931422937
+    second: painting_lion_32
+  - first:
+      213: -5610212217984656437
+    second: painting_lion_33
+  - first:
+      213: -9194091510916248070
+    second: painting_lion_34
+  - first:
+      213: 4312279783015502913
+    second: painting_lion_35
+  - first:
+      213: -7635665689125729654
+    second: painting_lion_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: painting_lion_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1223
+        height: 1239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1692e56d923b4c2a0800000000000000
+      internalID: -6718047751858411167
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_1
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1207
+        width: 67
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67bcfd9e84d4da990800000000000000
+      internalID: -7373152039378891914
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_2
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 1221
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9a20eb9218050a0800000000000000
+      internalID: -6894869013222741509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_3
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1167
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d39f62bbd6089880800000000000000
+      internalID: -8604119547430071339
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_4
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 1051
+        width: 76
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76525fc30e213ba60800000000000000
+      internalID: 7688509743156241767
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_5
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 948
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a4f257bbed2a3c0800000000000000
+      internalID: -4349669393380193744
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 916
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcbcd5b1c06426760800000000000000
+      internalID: 7449593751436905421
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_7
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 891
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6897961b8704d28c0800000000000000
+      internalID: -4022488005055252090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_8
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 837
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f557f06b07a3cf50800000000000000
+      internalID: 6900542721375032820
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_9
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 788
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d828617793a05620800000000000000
+      internalID: 2760886442416154835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_10
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 698
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b14e7ab427b34400800000000000000
+      internalID: 307290567966867890
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_11
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 680
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c94aaa66c83bc4cb0800000000000000
+      internalID: -4878326880749837156
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_12
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 618
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d004761c5357899c0800000000000000
+      internalID: -3920254601887530995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_13
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 457
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee910916e2531c6a0800000000000000
+      internalID: -6430800319586756114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 258
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c6d094b4b8cc9c0800000000000000
+      internalID: -3905593621372638198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_15
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 257
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18bdcd0f17d1a6e70800000000000000
+      internalID: 9109125571519765377
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_16
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 241
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b409f4b475a98f0800000000000000
+      internalID: -533017624920962162
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_17
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 128
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5806f9e31536f7190800000000000000
+      internalID: -7962536415573614459
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_18
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 76
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6eda6fb76160bf0800000000000000
+      internalID: -358574398653995280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_19
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 95
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d6e737e65f56510800000000000000
+      internalID: 1541908302177135929
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_20
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 69
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af3b822b9fe76500800000000000000
+      internalID: 389543342369357731
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_21
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 63
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b344fb73c87f8e20800000000000000
+      internalID: 3355033028407870385
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_22
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 37
+        width: 34
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0707b041406e9820800000000000000
+      internalID: 2926882641212278538
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_23
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 61
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec27c36143635a8e0800000000000000
+      internalID: -1682879288413752626
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_24
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 45
+        width: 31
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0d5042a24e69e20800000000000000
+      internalID: 3357121441895403713
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_25
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 63
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329ca59f7c4342b80800000000000000
+      internalID: -8420547369789372125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_26
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 59
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5ee7e071119c210800000000000000
+      internalID: 1353631953726662136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_27
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 56
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af75d0af767266d0800000000000000
+      internalID: -2998704111344058460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_28
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 31
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba0fd14cdb7175a0800000000000000
+      internalID: -6525298199154980167
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_29
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 22
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b509bd04ceb4ee0800000000000000
+      internalID: -1275666306123670647
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_30
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 27
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2c763154542fff0800000000000000
+      internalID: -3864486693322004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_31
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 25
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec18c2ae953dcd00800000000000000
+      internalID: 994510048170876131
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_32
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 29
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d25b2eb13760ea40800000000000000
+      internalID: 5395425816931422937
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_33
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 31
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcbd77046b58422b0800000000000000
+      internalID: -5610212217984656437
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_34
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 29
+        width: 41
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd0763bb76086080800000000000000
+      internalID: -9194091510916248070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_35
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 20
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144dcbe7d9b48db30800000000000000
+      internalID: 4312279783015502913
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lion_36
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 13
+        width: 35
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ac500e28aa80690800000000000000
+      internalID: -7635665689125729654
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      painting_lion_0: -6718047751858411167
+      painting_lion_1: -7373152039378891914
+      painting_lion_10: 307290567966867890
+      painting_lion_11: -4878326880749837156
+      painting_lion_12: -3920254601887530995
+      painting_lion_13: -6430800319586756114
+      painting_lion_14: -3905593621372638198
+      painting_lion_15: 9109125571519765377
+      painting_lion_16: -533017624920962162
+      painting_lion_17: -7962536415573614459
+      painting_lion_18: -358574398653995280
+      painting_lion_19: 1541908302177135929
+      painting_lion_2: -6894869013222741509
+      painting_lion_20: 389543342369357731
+      painting_lion_21: 3355033028407870385
+      painting_lion_22: 2926882641212278538
+      painting_lion_23: -1682879288413752626
+      painting_lion_24: 3357121441895403713
+      painting_lion_25: -8420547369789372125
+      painting_lion_26: 1353631953726662136
+      painting_lion_27: -2998704111344058460
+      painting_lion_28: -6525298199154980167
+      painting_lion_29: -1275666306123670647
+      painting_lion_3: -8604119547430071339
+      painting_lion_30: -3864486693322004
+      painting_lion_31: 994510048170876131
+      painting_lion_32: 5395425816931422937
+      painting_lion_33: -5610212217984656437
+      painting_lion_34: -9194091510916248070
+      painting_lion_35: 4312279783015502913
+      painting_lion_36: -7635665689125729654
+      painting_lion_4: 7688509743156241767
+      painting_lion_5: -4349669393380193744
+      painting_lion_6: 7449593751436905421
+      painting_lion_7: -4022488005055252090
+      painting_lion_8: 6900542721375032820
+      painting_lion_9: 2760886442416154835
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

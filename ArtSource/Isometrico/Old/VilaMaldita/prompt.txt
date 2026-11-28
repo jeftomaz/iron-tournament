@@ -1,0 +1,23 @@
+Crie os sprites de cenário para uma casa abandonada da Vila Maldita, no RPG Iron Tournament. A casa será montada por peças num Tilemap da Unity. Gere os seis PNGs abaixo, um por vez e na ordem da lista. Use a primeira peça como referência de escala, perspectiva e material para as seguintes.
+
+Direção visual
+- Pixel art 16-bit de fantasia medieval sombria. Tábuas envelhecidas, pedra fria, madeira escura e pequenos reflexos quentes. Luz suave vinda do alto à esquerda, com 3 a 5 tons por material e silhuetas legíveis.
+- Projeção isométrica ortográfica, com os dois eixos do piso a 30° da horizontal e as verticais retas. Use 64 × 37 pixels lógicos como referência para o diamante do piso. A base de cada parede acompanha exatamente uma aresta desse diamante. Todas as paredes têm a mesma altura, cerca de 48 pixels lógicos acima da base.
+- Uma peça isolada por arquivo, inteira e com fundo realmente transparente. Sem enquadramento de cena, grade desenhada, etiquetas, personagens, telhado, borrão, antialiasing ou sombras projetadas para fora da peça. Se o gerador exportar em resolução maior, mantenha a mesma proporção e a aparência de pixels nítidos.
+
+Paleta fixa da casa
+- Madeira (piso, traves e baú): #291D21, #48302C, #74503D, #A16F4C.
+- Pedra (paredes): #242329, #3D3838, #625A53, #8C8171.
+- Ferro (ferragens do baú): #303440, #50555E, #777D84.
+- Ouro envelhecido (apenas nos pequenos detalhes da fechadura): #392C25, #6D522F, #A27B40.
+- Use somente esses 14 tons nos pixels visíveis. Aplique-os em áreas de cor sólida, sem gradientes nem mistura de cores nas bordas. Reutilize os mesmos tons para o mesmo material em todas as peças, mudando a proporção entre sombra e luz conforme a orientação. No baú aberto, mantenha a paleta do baú fechado.
+
+Peças e nomes dos arquivos
+1. piso-madeira.png — um diamante de tábuas largas, em 2–3 tons próximos de madeira, com grandes áreas lisas e poucas juntas discretas. Use #48302C e #74503D como base, com #291D21 apenas nas juntas. Evite veios finos, nós, rachaduras pequenas e pontilhado. A textura deve se repetir sem emenda aparente. Mantenha os quatro vértices limpos, sem moldura.
+2. parede-esquerda.png — um segmento de parede de pedra com traves de madeira, seguindo a diagonal que desce da esquerda para a direita.
+3. parede-direita.png — o segmento da outra face, seguindo a diagonal que sobe da esquerda para a direita. As duas bases devem se encontrar na mesma célula, com luz consistente.
+4. parede-esquerda-porta.png — variante da parede esquerda com uma passagem aberta. Preserve o mesmo tamanho e o alinhamento. Deixe o vão transparente para que o piso e o personagem apareçam atrás dele.
+5. bau-fechado.png — baú pequeno de madeira com ferragens frias bem visíveis e fecho dourado discreto, visto do mesmo ângulo e ocupando menos de uma célula. Use as ferragens e a forma da tampa para separar a silhueta do piso. Mostre claramente o contato da base com o chão.
+6. bau-aberto.png — o mesmo baú aberto e vazio, com os pés no mesmo lugar e a mesma escala, para alternar entre os estados durante a investigação.
+
+Comece por piso-madeira.png. Entregue a imagem separada e aguarde eu pedir a próxima peça.

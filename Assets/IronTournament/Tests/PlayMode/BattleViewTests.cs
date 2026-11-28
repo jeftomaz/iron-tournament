@@ -138,14 +138,15 @@ namespace IronTournament.Presentation.Tests
             var player = images.Single(image => image.name == "Guerreiro");
             var opponent = images.Single(image => image.name == "Goblin");
 
-            Assert.That(player.sprite.name, Is.EqualTo("east_0"));
-            Assert.That(opponent.sprite.name, Is.EqualTo("west_0"));
+            var root = "Assets/IronTournament/Art/Characters/";
+            Assert.That(player.sprite, Is.EqualTo(AssetDatabase.LoadAssetAtPath<Sprite>(root + "Warrior/Standard/Static/Idle/rotations/east.png")));
+            Assert.That(opponent.sprite, Is.EqualTo(AssetDatabase.LoadAssetAtPath<Sprite>(root + "Goblin/Static/Idle/rotations/west.png")));
             Assert.That(button.gameObject.activeInHierarchy, Is.True);
             button.onClick.Invoke();
             yield return null;
 
-            Assert.That(player.sprite.name, Is.EqualTo("north-east_0"));
-            Assert.That(opponent.sprite.name, Is.EqualTo("south-west_0"));
+            Assert.That(player.sprite, Is.EqualTo(AssetDatabase.LoadAssetAtPath<Sprite>(root + "Warrior/Standard/Static/Combat_Stand/rotations/north-east.png")));
+            Assert.That(opponent.sprite, Is.EqualTo(AssetDatabase.LoadAssetAtPath<Sprite>(root + "Goblin/Static/Idle/rotations/south-west.png")));
             Assert.That(button.gameObject.activeInHierarchy, Is.False);
             Assert.That(opponent.rectTransform.anchoredPosition.y,
                 Is.GreaterThan(player.rectTransform.anchoredPosition.y));
@@ -297,6 +298,30 @@ namespace IronTournament.Presentation.Tests
             float deadline = Time.realtimeSinceStartup + 3;
             while (events.IsPlaying && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.That(events.IsPlaying, Is.False, "Visual playback did not finish.");
+        }
+
+        [UnityTest]
+        public IEnumerator CombatPosesFollowAttackDamageAndOutcome()
+        {
+            StartPresentation();
+            yield return null;
+            var view = canvas.GetComponentInChildren<BattleView>();
+            var events = canvas.GetComponentInChildren<BattleEventPlayer>();
+            var player = view.GetCombatantRect(CombatantSide.Player).GetComponent<Image>();
+            var enemy = view.GetCombatantRect(CombatantSide.Enemy).GetComponent<Image>();
+            var root = "Assets/IronTournament/Art/Characters/";
+            var attack = AssetDatabase.LoadAssetAtPath<Sprite>(root + "Warrior/Standard/Static/Attacking/rotations/north-east.png");
+            var hurt = AssetDatabase.LoadAssetAtPath<Sprite>(root + "Goblin/Static/Hurted/rotations/south-west.png");
+            var dead = AssetDatabase.LoadAssetAtPath<Sprite>(root + "Goblin/Static/Dead/rotations/south-west.png");
+            events.Play(new[] { events.Attack(CombatantSide.Player) });
+            yield return null;
+            Assert.That(player.sprite, Is.EqualTo(attack));
+            yield return WaitForPlayback(events);
+            events.Play(new[] { events.Damage(CombatantSide.Enemy, 1), events.End(new BattleEndedEvent(BattlePhase.Victory)) });
+            yield return null;
+            Assert.That(enemy.sprite, Is.EqualTo(hurt));
+            yield return WaitForPlayback(events);
+            Assert.That(enemy.sprite, Is.EqualTo(dead));
         }
 
         [UnityTest]

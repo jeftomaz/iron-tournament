@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 1592c69e36e184719b8cc4e0e939729f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6996523680940940118
+    second: painting_lamb_0
+  - first:
+      213: 5543962636004249214
+    second: painting_lamb_1
+  - first:
+      213: 4146130288674998501
+    second: painting_lamb_2
+  - first:
+      213: 7456851745866475084
+    second: painting_lamb_3
+  - first:
+      213: 8393924991706641870
+    second: painting_lamb_4
+  - first:
+      213: -5304954716373663466
+    second: painting_lamb_5
+  - first:
+      213: 3658845503718751442
+    second: painting_lamb_6
+  - first:
+      213: -3957815236508132279
+    second: painting_lamb_7
+  - first:
+      213: -1776038770464677873
+    second: painting_lamb_8
+  - first:
+      213: -2484972629900771483
+    second: painting_lamb_9
+  - first:
+      213: -2492364712910884636
+    second: painting_lamb_10
+  - first:
+      213: 4465211170478668797
+    second: painting_lamb_11
+  - first:
+      213: 1664033057834892431
+    second: painting_lamb_12
+  - first:
+      213: -7159561829406023274
+    second: painting_lamb_13
+  - first:
+      213: -7251987307021780782
+    second: painting_lamb_14
+  - first:
+      213: 4745997503178475349
+    second: painting_lamb_15
+  - first:
+      213: 6438943283484236082
+    second: painting_lamb_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: painting_lamb_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 38
+        width: 1167
+        height: 1186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa428e608ca57ee90800000000000000
+      internalID: -6996523680940940118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1034
+        width: 44
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e421fe4ac10fc40800000000000000
+      internalID: 5543962636004249214
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_2
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 966
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e806f8c7830a8930800000000000000
+      internalID: 4146130288674998501
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_3
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 956
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c466f1f972f0c7760800000000000000
+      internalID: 7456851745866475084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_4
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 954
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5b2f99e463d7470800000000000000
+      internalID: 8393924991706641870
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_5
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 939
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611c305dac30166b0800000000000000
+      internalID: -5304954716373663466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_6
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 871
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dcf039a994d6c230800000000000000
+      internalID: 3658845503718751442
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_7
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 714
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94cdd4503040319c0800000000000000
+      internalID: -3957815236508132279
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_8
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 594
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00a12be52e3a57e0800000000000000
+      internalID: -1776038770464677873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_9
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 566
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f323e1f8a938dd0800000000000000
+      internalID: -2484972629900771483
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_10
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 456
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e07a3caf77596dd0800000000000000
+      internalID: -2492364712910884636
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_11
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 378
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbbc7fd6ed97fd30800000000000000
+      internalID: 4465211170478668797
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_12
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 294
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c71caef35d71710800000000000000
+      internalID: 1664033057834892431
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_13
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 290
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691eecaf27024ac90800000000000000
+      internalID: -7159561829406023274
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_14
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 272
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d8335987f3cb5b90800000000000000
+      internalID: -7251987307021780782
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_15
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 194
+        width: 18
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55708d1759b2dd140800000000000000
+      internalID: 4745997503178475349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_lamb_16
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 89
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23917f42dc8bb5950800000000000000
+      internalID: 6438943283484236082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      painting_lamb_0: -6996523680940940118
+      painting_lamb_1: 5543962636004249214
+      painting_lamb_10: -2492364712910884636
+      painting_lamb_11: 4465211170478668797
+      painting_lamb_12: 1664033057834892431
+      painting_lamb_13: -7159561829406023274
+      painting_lamb_14: -7251987307021780782
+      painting_lamb_15: 4745997503178475349
+      painting_lamb_16: 6438943283484236082
+      painting_lamb_2: 4146130288674998501
+      painting_lamb_3: 7456851745866475084
+      painting_lamb_4: 8393924991706641870
+      painting_lamb_5: -5304954716373663466
+      painting_lamb_6: 3658845503718751442
+      painting_lamb_7: -3957815236508132279
+      painting_lamb_8: -1776038770464677873
+      painting_lamb_9: -2484972629900771483
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 867b227a164104c6aa13852c925668d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6970380607770026515
+    second: painting_line_vertical_0
+  - first:
+      213: -5185197137956938836
+    second: painting_line_vertical_1
+  - first:
+      213: 5507869839267447021
+    second: painting_line_vertical_2
+  - first:
+      213: 1512988335238731763
+    second: painting_line_vertical_3
+  - first:
+      213: 2357037721695118392
+    second: painting_line_vertical_4
+  - first:
+      213: 8130530583417690798
+    second: painting_line_vertical_5
+  - first:
+      213: -9137285475819870841
+    second: painting_line_vertical_6
+  - first:
+      213: 1889800957883232635
+    second: painting_line_vertical_7
+  - first:
+      213: -5542875222761765913
+    second: painting_line_vertical_8
+  - first:
+      213: 6729672907522093548
+    second: painting_line_vertical_9
+  - first:
+      213: 5495540022066503669
+    second: painting_line_vertical_10
+  - first:
+      213: -931680713178399338
+    second: painting_line_vertical_11
+  - first:
+      213: -6449047838410781341
+    second: painting_line_vertical_12
+  - first:
+      213: 5815501341196797058
+    second: painting_line_vertical_13
+  - first:
+      213: 5408074391389708300
+    second: painting_line_vertical_14
+  - first:
+      213: -7045698672258205535
+    second: painting_line_vertical_15
+  - first:
+      213: 7959150190459796782
+    second: painting_line_vertical_16
+  - first:
+      213: -1323947643895792158
+    second: painting_line_vertical_17
+  - first:
+      213: -25836391940203412
+    second: painting_line_vertical_18
+  - first:
+      213: -7766504022958352503
+    second: painting_line_vertical_19
+  - first:
+      213: 4233639221254731528
+    second: painting_line_vertical_20
+  - first:
+      213: 8074394203031372210
+    second: painting_line_vertical_21
+  - first:
+      213: 3565283821263361431
+    second: painting_line_vertical_22
+  - first:
+      213: -520583521582687793
+    second: painting_line_vertical_23
+  - first:
+      213: 4529004260889077892
+    second: painting_line_vertical_24
+  - first:
+      213: 7643239517603264621
+    second: painting_line_vertical_25
+  - first:
+      213: 9055733359415859445
+    second: painting_line_vertical_26
+  - first:
+      213: 3991270753734432896
+    second: painting_line_vertical_27
+  - first:
+      213: 4712523901869866966
+    second: painting_line_vertical_28
+  - first:
+      213: -7128511982579811308
+    second: painting_line_vertical_29
+  - first:
+      213: -332267573689228885
+    second: painting_line_vertical_30
+  - first:
+      213: -4712024134090044671
+    second: painting_line_vertical_31
+  - first:
+      213: 8634113068236695180
+    second: painting_line_vertical_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: painting_line_vertical_0
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 1057
+        height: 1248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded989494cb344f90800000000000000
+      internalID: -6970380607770026515
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_1
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 1223
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab54b5ecaa7a08b0800000000000000
+      internalID: -5185197137956938836
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 955
+        width: 42
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0cf96df62ef6c40800000000000000
+      internalID: 5507869839267447021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_3
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 881
+        width: 39
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7d63fefd63ff410800000000000000
+      internalID: 1512988335238731763
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_4
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 794
+        width: 46
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83465dbd151e5b020800000000000000
+      internalID: 2357037721695118392
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_5
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 721
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa9f0cfc7275d070800000000000000
+      internalID: 8130530583417690798
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_6
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 632
+        width: 70
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 785ab6a6547d13180800000000000000
+      internalID: -9137285475819870841
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_7
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 710
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71b2d665fbe93a10800000000000000
+      internalID: 1889800957883232635
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_8
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 521
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e388f03a50c313b0800000000000000
+      internalID: -5542875222761765913
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_9
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 409
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce1bc63aad9946d50800000000000000
+      internalID: 6729672907522093548
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_10
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 97
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff57309884144c40800000000000000
+      internalID: 5495540022066503669
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_11
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 95
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d3beed3510213f0800000000000000
+      internalID: -931680713178399338
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_12
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 71
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d4604d8216086a0800000000000000
+      internalID: -6449047838410781341
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_13
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 69
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284c7d078afc4b050800000000000000
+      internalID: 5815501341196797058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_14
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 63
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00aba971075d0b40800000000000000
+      internalID: 5408074391389708300
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_15
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 74
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8bb952366a83e90800000000000000
+      internalID: -7045698672258205535
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_16
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 31
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2db658cde4947e60800000000000000
+      internalID: 7959150190459796782
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_17
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 56
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed3068e1a460ade0800000000000000
+      internalID: -1323947643895792158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_18
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 45
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c502c30f534aff0800000000000000
+      internalID: -25836391940203412
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_19
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 32
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987dce46db5d73490800000000000000
+      internalID: -7766504022958352503
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_20
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 23
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807bc02e078e0ca30800000000000000
+      internalID: 4233639221254731528
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_21
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 29
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b188286fb20e0070800000000000000
+      internalID: 8074394203031372210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_22
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 31
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79599d9eebe6a7130800000000000000
+      internalID: 3565283821263361431
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_23
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 32
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc954289b0486c8f0800000000000000
+      internalID: -520583521582687793
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_24
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 29
+        width: 45
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488268c21614ade30800000000000000
+      internalID: 4529004260889077892
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_25
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 33
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6878fb78dd321a60800000000000000
+      internalID: 7643239517603264621
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_26
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 31
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f813a4d28d6cad70800000000000000
+      internalID: 9055733359415859445
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_27
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 23
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0881fb69a97d36730800000000000000
+      internalID: 3991270753734432896
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_28
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 39
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfbd7e458f366140800000000000000
+      internalID: 4712523901869866966
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_29
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 37
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41cf63dce10721d90800000000000000
+      internalID: -7128511982579811308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_30
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 33
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba16fd3f66c836bf0800000000000000
+      internalID: -332267573689228885
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_31
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 21
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bce72f3078b9eb0800000000000000
+      internalID: -4712024134090044671
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_line_vertical_32
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c866ece071882d770800000000000000
+      internalID: 8634113068236695180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      painting_line_vertical_0: -6970380607770026515
+      painting_line_vertical_1: -5185197137956938836
+      painting_line_vertical_10: 5495540022066503669
+      painting_line_vertical_11: -931680713178399338
+      painting_line_vertical_12: -6449047838410781341
+      painting_line_vertical_13: 5815501341196797058
+      painting_line_vertical_14: 5408074391389708300
+      painting_line_vertical_15: -7045698672258205535
+      painting_line_vertical_16: 7959150190459796782
+      painting_line_vertical_17: -1323947643895792158
+      painting_line_vertical_18: -25836391940203412
+      painting_line_vertical_19: -7766504022958352503
+      painting_line_vertical_2: 5507869839267447021
+      painting_line_vertical_20: 4233639221254731528
+      painting_line_vertical_21: 8074394203031372210
+      painting_line_vertical_22: 3565283821263361431
+      painting_line_vertical_23: -520583521582687793
+      painting_line_vertical_24: 4529004260889077892
+      painting_line_vertical_25: 7643239517603264621
+      painting_line_vertical_26: 9055733359415859445
+      painting_line_vertical_27: 3991270753734432896
+      painting_line_vertical_28: 4712523901869866966
+      painting_line_vertical_29: -7128511982579811308
+      painting_line_vertical_3: 1512988335238731763
+      painting_line_vertical_30: -332267573689228885
+      painting_line_vertical_31: -4712024134090044671
+      painting_line_vertical_32: 8634113068236695180
+      painting_line_vertical_4: 2357037721695118392
+      painting_line_vertical_5: 8130530583417690798
+      painting_line_vertical_6: -9137285475819870841
+      painting_line_vertical_7: 1889800957883232635
+      painting_line_vertical_8: -5542875222761765913
+      painting_line_vertical_9: 6729672907522093548
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
