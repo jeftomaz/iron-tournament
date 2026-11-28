@@ -1,0 +1,1300 @@
+fileFormatVersion: 2
+guid: 86e8683acca8b4fde8865ceda528e074
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1458176471446592870
+    second: painting_eagle_0
+  - first:
+      213: 370714199722462514
+    second: painting_eagle_1
+  - first:
+      213: -6314774922402115879
+    second: painting_eagle_2
+  - first:
+      213: 2273720064274412944
+    second: painting_eagle_3
+  - first:
+      213: -4875092981941197626
+    second: painting_eagle_4
+  - first:
+      213: 9132504185379384797
+    second: painting_eagle_5
+  - first:
+      213: -3098347151301400150
+    second: painting_eagle_6
+  - first:
+      213: 1862446394684985127
+    second: painting_eagle_7
+  - first:
+      213: -2210082686864111766
+    second: painting_eagle_8
+  - first:
+      213: 1000205950562210402
+    second: painting_eagle_9
+  - first:
+      213: 775884856093667908
+    second: painting_eagle_10
+  - first:
+      213: -5851238824977054644
+    second: painting_eagle_11
+  - first:
+      213: 37040073304711090
+    second: painting_eagle_12
+  - first:
+      213: 2416625500648093832
+    second: painting_eagle_13
+  - first:
+      213: 6293074906998055435
+    second: painting_eagle_14
+  - first:
+      213: 4485914791832930296
+    second: painting_eagle_15
+  - first:
+      213: -6257443970679703449
+    second: painting_eagle_16
+  - first:
+      213: -3233407114898778786
+    second: painting_eagle_17
+  - first:
+      213: -6125084955136446393
+    second: painting_eagle_18
+  - first:
+      213: -4498224931047030640
+    second: painting_eagle_19
+  - first:
+      213: -8547926967820244037
+    second: painting_eagle_20
+  - first:
+      213: 4710808550903027160
+    second: painting_eagle_21
+  - first:
+      213: 5365394152336041088
+    second: painting_eagle_22
+  - first:
+      213: 4385494322577003648
+    second: painting_eagle_23
+  - first:
+      213: -7927920168449826677
+    second: painting_eagle_24
+  - first:
+      213: 6826154762482963316
+    second: painting_eagle_25
+  - first:
+      213: -1745222165794636742
+    second: painting_eagle_26
+  - first:
+      213: -5589245433099004578
+    second: painting_eagle_27
+  - first:
+      213: 4804071841096416525
+    second: painting_eagle_28
+  - first:
+      213: 6091689547778274182
+    second: painting_eagle_29
+  - first:
+      213: -2427799980358866692
+    second: painting_eagle_30
+  - first:
+      213: 6846343313448645067
+    second: painting_eagle_31
+  - first:
+      213: 4557029675701469264
+    second: painting_eagle_32
+  - first:
+      213: -9116777805223902524
+    second: painting_eagle_33
+  - first:
+      213: 5956958790819526362
+    second: painting_eagle_34
+  - first:
+      213: -3341641971139754608
+    second: painting_eagle_35
+  - first:
+      213: 4438443069376818783
+    second: painting_eagle_36
+  - first:
+      213: 4482008747194497704
+    second: painting_eagle_37
+  - first:
+      213: -4461692894843732465
+    second: painting_eagle_38
+  - first:
+      213: -158058458006686245
+    second: painting_eagle_39
+  - first:
+      213: -3348420505228094043
+    second: painting_eagle_40
+  - first:
+      213: -9020215858487648926
+    second: painting_eagle_41
+  - first:
+      213: 7775899280112074302
+    second: painting_eagle_42
+  - first:
+      213: 1779156055958814597
+    second: painting_eagle_43
+  - first:
+      213: -31058520561268028
+    second: painting_eagle_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: painting_eagle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1022
+        width: 146
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d186866cb7c3410800000000000000
+      internalID: 1458176471446592870
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_1
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 15
+        width: 1067
+        height: 1217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d86abb99a052500800000000000000
+      internalID: 370714199722462514
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_2
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1207
+        width: 88
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de4da94aa96d58a0800000000000000
+      internalID: -6314774922402115879
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_3
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 925
+        width: 118
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09531cd0a50ed8f10800000000000000
+      internalID: 2273720064274412944
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_4
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 996
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4256423c0385cb0800000000000000
+      internalID: -4875092981941197626
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_5
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 921
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd6e47ab2c2dbe70800000000000000
+      internalID: 9132504185379384797
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_6
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 935
+        width: 114
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa926df7ea57005d0800000000000000
+      internalID: -3098347151301400150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_7
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 1028
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72fc768d02db8d910800000000000000
+      internalID: 1862446394684985127
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_8
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 845
+        width: 116
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a67493d71853451e0800000000000000
+      internalID: -2210082686864111766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_9
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 895
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2621e71430271ed00800000000000000
+      internalID: 1000205950562210402
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_10
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 875
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44271127a2f74ca00800000000000000
+      internalID: 775884856093667908
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_11
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 833
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44c4453a493ccea0800000000000000
+      internalID: -5851238824977054644
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_12
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 812
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf18cb10c7938000800000000000000
+      internalID: 37040073304711090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 763
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888b749c614998120800000000000000
+      internalID: 2416625500648093832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_14
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 785
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b022b88294e755750800000000000000
+      internalID: 6293074906998055435
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_15
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 714
+        width: 56
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f74fdb5cbb214e30800000000000000
+      internalID: 4485914791832930296
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_16
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 727
+        width: 35
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768f9bdacd71929a0800000000000000
+      internalID: -6257443970679703449
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_17
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 666
+        width: 36
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55dc3e3c51a023d0800000000000000
+      internalID: -3233407114898778786
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_18
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 687
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740b0067fa35ffaa0800000000000000
+      internalID: -6125084955136446393
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_19
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 690
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 090c22102481391c0800000000000000
+      internalID: -4498224931047030640
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_20
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 610
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbba71d26b9af5980800000000000000
+      internalID: -8547926967820244037
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_21
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 614
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d592790b67206140800000000000000
+      internalID: 4710808550903027160
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_22
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 626
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084a2f1fd85b57a40800000000000000
+      internalID: 5365394152336041088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 339
+        width: 128
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084d1bdd9d76cdc30800000000000000
+      internalID: 4385494322577003648
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_24
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 519
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b80a4e75c9e5af190800000000000000
+      internalID: -7927920168449826677
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_25
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 513
+        width: 35
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47353a7079f5bbe50800000000000000
+      internalID: 6826154762482963316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_26
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 391
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c3ca1dfa9b7c7e0800000000000000
+      internalID: -1745222165794636742
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_27
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 343
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55d8a544e20f62b0800000000000000
+      internalID: -5589245433099004578
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_28
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 335
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0d320ce2ed7ba240800000000000000
+      internalID: 4804071841096416525
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_29
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 232
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683b8495e570a8450800000000000000
+      internalID: 6091689547778274182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_30
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 194
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf86209e7c8be4ed0800000000000000
+      internalID: -2427799980358866692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_31
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 173
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc13a7858f8130f50800000000000000
+      internalID: 6846343313448645067
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_32
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 152
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050891b8852dd3f30800000000000000
+      internalID: 4557029675701469264
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_33
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 168
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2c67f83e2ba7180800000000000000
+      internalID: -9116777805223902524
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_34
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 81
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6307c757e5ba250800000000000000
+      internalID: 5956958790819526362
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_35
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 79
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095cdaff45a10a1d0800000000000000
+      internalID: -3341641971139754608
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_36
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 70
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5eeff9a474889d30800000000000000
+      internalID: 4438443069376818783
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_37
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 37
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aab8b8753b433e30800000000000000
+      internalID: 4482008747194497704
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_38
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 29
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e74f183f1e412c0800000000000000
+      internalID: -4461692894843732465
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_39
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 33
+        width: 41
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5f3cc7ba67ecdf0800000000000000
+      internalID: -158058458006686245
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_40
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 47
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5de3b8a450881d0800000000000000
+      internalID: -3348420505228094043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_41
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 49
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d9f75c771c1d280800000000000000
+      internalID: -9020215858487648926
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_42
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 26
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ebb40623b89eb60800000000000000
+      internalID: 7775899280112074302
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_43
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 34
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ff86ba105d0b810800000000000000
+      internalID: 1779156055958814597
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: painting_eagle_44
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 29
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca42baa078a19ff0800000000000000
+      internalID: -31058520561268028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      painting_eagle_0: 1458176471446592870
+      painting_eagle_1: 370714199722462514
+      painting_eagle_10: 775884856093667908
+      painting_eagle_11: -5851238824977054644
+      painting_eagle_12: 37040073304711090
+      painting_eagle_13: 2416625500648093832
+      painting_eagle_14: 6293074906998055435
+      painting_eagle_15: 4485914791832930296
+      painting_eagle_16: -6257443970679703449
+      painting_eagle_17: -3233407114898778786
+      painting_eagle_18: -6125084955136446393
+      painting_eagle_19: -4498224931047030640
+      painting_eagle_2: -6314774922402115879
+      painting_eagle_20: -8547926967820244037
+      painting_eagle_21: 4710808550903027160
+      painting_eagle_22: 5365394152336041088
+      painting_eagle_23: 4385494322577003648
+      painting_eagle_24: -7927920168449826677
+      painting_eagle_25: 6826154762482963316
+      painting_eagle_26: -1745222165794636742
+      painting_eagle_27: -5589245433099004578
+      painting_eagle_28: 4804071841096416525
+      painting_eagle_29: 6091689547778274182
+      painting_eagle_3: 2273720064274412944
+      painting_eagle_30: -2427799980358866692
+      painting_eagle_31: 6846343313448645067
+      painting_eagle_32: 4557029675701469264
+      painting_eagle_33: -9116777805223902524
+      painting_eagle_34: 5956958790819526362
+      painting_eagle_35: -3341641971139754608
+      painting_eagle_36: 4438443069376818783
+      painting_eagle_37: 4482008747194497704
+      painting_eagle_38: -4461692894843732465
+      painting_eagle_39: -158058458006686245
+      painting_eagle_4: -4875092981941197626
+      painting_eagle_40: -3348420505228094043
+      painting_eagle_41: -9020215858487648926
+      painting_eagle_42: 7775899280112074302
+      painting_eagle_43: 1779156055958814597
+      painting_eagle_44: -31058520561268028
+      painting_eagle_5: 9132504185379384797
+      painting_eagle_6: -3098347151301400150
+      painting_eagle_7: 1862446394684985127
+      painting_eagle_8: -2210082686864111766
+      painting_eagle_9: 1000205950562210402
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

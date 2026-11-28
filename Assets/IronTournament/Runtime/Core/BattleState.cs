@@ -57,6 +57,11 @@ namespace IronTournament.Core
             Phase = source.Phase;
             Round = source.Round;
             RevertCharges = source.RevertCharges;
+            StoryAbilityCooldown = source.StoryAbilityCooldown;
+            AdvancedAbilityCooldown = source.AdvancedAbilityCooldown;
+            OpponentStunned = source.OpponentStunned;
+            RipostePrepared = source.RipostePrepared;
+            OpponentWeakened = source.OpponentWeakened;
         }
 
         public CombatantState Hero { get; }
@@ -68,6 +73,25 @@ namespace IronTournament.Core
         public int Round { get; private set; }
 
         public int RevertCharges { get; private set; }
+
+        public int StoryAbilityCooldown { get; private set; }
+        public int AdvancedAbilityCooldown { get; private set; }
+        public bool OpponentStunned { get; private set; }
+        public bool RipostePrepared { get; private set; }
+        public bool OpponentWeakened { get; private set; }
+        internal void StartStoryAbilityCooldown() => StoryAbilityCooldown = 1;
+        internal void AdvanceStoryAbilityCooldown()
+        {
+            StoryAbilityCooldown = Math.Max(0, StoryAbilityCooldown - 1);
+            AdvancedAbilityCooldown = Math.Max(0, AdvancedAbilityCooldown - 1);
+        }
+        internal void StartAdvancedAbilityCooldown(int turns) => AdvancedAbilityCooldown = turns;
+        internal void StunOpponent() => OpponentStunned = true;
+        internal void ClearOpponentStun() => OpponentStunned = false;
+        internal void PrepareRiposte() => RipostePrepared = true;
+        internal void ClearRiposte() => RipostePrepared = false;
+        internal void WeakenOpponent() => OpponentWeakened = true;
+        internal void ClearOpponentWeakness() => OpponentWeakened = false;
 
         public bool IsOver => Phase == BattlePhase.Victory || Phase == BattlePhase.Defeat;
 
@@ -92,6 +116,11 @@ namespace IronTournament.Core
             Opponent.CopyFrom(snapshot.Opponent);
             Phase = snapshot.Phase;
             Round = snapshot.Round;
+            StoryAbilityCooldown = snapshot.StoryAbilityCooldown;
+            AdvancedAbilityCooldown = snapshot.AdvancedAbilityCooldown;
+            OpponentStunned = snapshot.OpponentStunned;
+            RipostePrepared = snapshot.RipostePrepared;
+            OpponentWeakened = snapshot.OpponentWeakened;
         }
 
         internal void ConsumeRevertCharge()

@@ -1,3 +1,32 @@
-RPG Essentials SFX - Free! by Leohpaz
+80 CC0 RPG SFX by rubberduck (CC0 1.0)
+https://opengameart.org/content/80-cc0-rpg-sfx
+- UiClick.ogg ← item_wood_02.ogg
+- Inspect.ogg ← item_gem_02.ogg
+- Paper.ogg ← book_01.ogg
+- Lock.ogg ← lock_01.ogg
+- StoneTurn.ogg ← stones_03.ogg
+- Portal.ogg ← spell_fire_04.ogg
+- Blade.ogg ← blade_01.ogg
+- HeavyBlade.ogg ← blade_02.ogg
+- Shield.ogg ← metal_03.ogg
+- Arcane.ogg ← spell_01.ogg
+- Lightning.ogg ← spell_fire_02.ogg
+- GoblinAttack.ogg ← creature_misc_01.ogg
+- SkeletonAttack.ogg ← chain_02.ogg
+- WerewolfAttack.ogg ← creature_roar_01.ogg
+- VampireAttack.ogg ← spell_02.ogg
+- Rage.ogg ← creature_roar_02.ogg
+- SpecterAttack.ogg ← spell_fire_07.ogg
+- SerpentAttack.ogg ← creature_slime_03.ogg
+- DevourerAttack.ogg ← creature_monster_02.ogg
+- GuardianAttack.ogg ← stones_02.ogg
+
+DungeonAmbience.ogg ← Loopable Dungeon Ambience by JaggedStone (CC0 1.0)
+https://opengameart.org/content/loopable-dungeon-ambience
+
+WindAmbience.ogg ← wind whoosh loop by SketchMan3, from JaggedStone (CC0 1.0)
+https://opengameart.org/content/wind-whoosh-loop
+
+Defeat.wav, Heal.wav, Hit.wav, Magic.wav ← RPG Essentials SFX - Free! by Leohpaz
 https://leohpaz.itch.io/rpg-essentials-sfx-free
-Free to use in projects; do not redistribute the sound pack as a standalone asset. Credit is appreciated but not mandatory.
+Use in projects permitted. Standalone redistribution of the sound pack is prohibited.

@@ -10,7 +10,8 @@ namespace IronTournament.Core
         Fury,
         Burn,
         GuardianStrike,
-        GuardianRecoil
+        GuardianRecoil,
+        Poison
     }
 
     public abstract class BattleEvent
@@ -120,6 +121,12 @@ namespace IronTournament.Core
         public CombatantId ProtectedCombatant { get; }
 
         public int PreventedDamage { get; }
+    }
+
+    public sealed class RiposteTriggeredEvent : BattleEvent
+    {
+        public RiposteTriggeredEvent(CombatantId actor) { Actor = ConfigurationGuard.Defined(actor, nameof(actor)); }
+        public CombatantId Actor { get; }
     }
 
     public sealed class BattleEndedEvent : BattleEvent

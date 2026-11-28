@@ -1,11 +1,248 @@
 {
-  "prisonerLetter": "Vejo os cavaleiros, guerreiros caídos, entrando e saindo do castelo.\nEles não ligam mais para mim, sou apenas um moribundo para eles.\nOuço também o bater de asas gigantes pelo céu, além dos uivos vindos da floresta.\nEu diria que são coisas da minha cabeça depois de tanto tempo preso nessa gaiola, mas sei que não é.\nTomaram tudo o que tínhamos, ou quase tudo.\nAinda pude salvar meu amuleto e uma página do grimório, mas mesmo isso não será o suficiente para me salvar.\nTenho certeza que nossas armas estão jogadas em algum canto desse lugar imundo.\nPara mim, esse é o fim. Que alguém mais forte possa pôr fim naquilo que falhamos…",
+  "missionLetter": "[saudação],\n\nChegou ao nosso conhecimento de que uma região, nos confins do norte, está sendo assolada por trevas jamais vistas.\nNossos membros não se comunicam há meses, o que nos leva a crer que pereceram para o que quer que esteja causando esse sofrimento…\nInvestigue a região, começando por uma vila isolada aos pés da montanha de Hoback.\nDescubra o que está acontecendo, recupere as relíquias lá perdidas e liberte esse lugar.\n\n[lema].\n\n[ordem].",
+  "legionDiary": "[saudação],\n\nNa noite passada, um objeto foi encontrado no topo da montanha.\nEle se assemelha à uma coroa, porém distorcida.\nAinda não temos certeza do que se trata, porém alguns magos suspeitam de possuir capacidades sobrenaturais.\nUm mago e um guerreiro foram designados para descer e vigiar a vila enquanto não identificamos o que esse objeto é capaz.\n\n[lema].\n\n[ordem].",
+  "guardianQuestions": [
+    { "prompt": "Somente uma alma nobre sacrificaria sua vida em uma tarefa assim. Você é digno?", "answers": ["Sim. Fui escolhido para isso.", "Não importa. Minha missão salvará a muitos e a mim", "Não sei, mas continuarei, custe o que custar"] },
+    { "prompt": "Nenhuma alma fraca jamais alcançou a coroa. Acredita que será o primeiro?", "answers": ["Minha alma é forte e minha vitória é certa", "Não será essa coroa que julgará minha alma", "Devo ser tão forte quanto minha tarefa exige"] },
+    { "prompt": "Parece confiante em sua jornada, [classe do protagonista]. O que fará se estiver errado?", "answers": ["Confio na tarefa que me foi confiada", "Se assim for, minha missão só terminará quando me vingar de meus algozes", "Arcarei com as consequências de meus enganos"] },
+    { "prompt": "Há diversos corpos espalhados pelo seu caminho. Não acha que mereciam piedade?", "answers": ["Os que se opuseram ao meu caminho tiveram seu fim justo", "Não é mais tempo para arrependimentos", "Protegi os necessitados na medida que pude e viverei com minhas falhas"] },
+    { "prompt": "Você enfrenta um mal que desconhece. Acha que suas ordens são justas?", "answers": ["Não cabe a mim questionar aqueles que vieram antes de mim", "Descobrirei isso em tempo", "Acredito no que me foi confiado até que o destino revele-se diferente"] },
+    { "prompt": "Tanto é dito sobre essa tal missão. Ela é justa por que acredita nisso ou porque lhe foi ordenado?", "answers": ["Uma ordem deve ser cumprida por aqueles que foram escolhidos", "Salvar essa terra e receber uma recompensa justa é motivo suficiente", "Vi a dor que assola esse local, minhas ordens apenas iniciaram um caminho que devo seguir"] },
+    { "prompt": "O que será de você quando esse dia terminar?", "answers": ["Serei vitorioso e voltarei aos meus mestres com orgulho", "Continuarei sendo o mesmo, porém com a glória justa", "Serei o que meu destino me permitir"] },
+    { "prompt": "Vejo que sua ganância lhe rendeu tesouros. Busca por mais agora?", "answers": ["Frutos que demonstram meu sucesso por essa jornada", "Se assim me estiver reservado", "Itens que não me pertencem, apenas me permitem seguir em frente"] }
+  ],
+  "prisonerLetter": "Vejo pessoas sendo trazidas, jogadas, nesse buraco amaldiçoado.\nJá não sei há quanto tempo estou aqui, não sei quanto tempo faz que não vejo a luz do sol, quanto tempo que passei por aquele portão ou mesmo a última vez que vi Robert.\nO que será que foi feito dele?\nTenho escutado vozes. As vezes, elas me dizem que estou prestes a sair; parece que caçoam de mim. Outras vezes elas me chamam para próximo das barras, fingem que querem me entregar algo, mas só querem que eu fique mais próximo para que aquela coisa me veja e tente me pegar.\nEstou sobrevivendo com os restos que nos jogam, mas temo que terei que começar a capturar esses ratos que fica me observando, esperando que eu morra.\nPara mim, esse é o fim.\nQue alguém mais forte possa por fim naquilo que falhamos…",
+  "warriorDiary": "Já perdi as contas de quanto tempo estou andando nesse maldito salão.\nFicou ouvindo sons do lado de fora, como se estivessem arranhando as paredes.\nPior ainda, fico ouvindo sons vindo do teto.\nNão sei o que é, mas tenho certeza que tem algo me observando de cima.\nSeja o que for, não pronto para mim.\nCom minha armadura, nada poderá me parar.",
+  "vampireDiary": "No começo, foi estranho. Acordei com dores pelo corpo todo, sem entender direito onde estava.\nMinha fome crescia a cada segundo.\nVi ratos correndo pelo lugar, mas consegui afastar a vontade da minha cabeça.\nTentei me distrair e li alguns dos livros. Eram tantos.\nUm dia, a porta se abriu e uma pessoa entrou.\nFiquei escondido, não sabia se estava lá atrás de mim, perdida ou em busca de algo.\nAlgumas horas se passaram e aquela pessoa continuava andando aqui, mas logo entendi que estava procurando uma saída.\nEu sabia que a única forma era por aquela porta, que nunca se abria, ou, talvez, por uma abertura no teto; a qual eu nunca poderia alcançar.\nNão demorou muito mais para eu decidir o que iria fazer. A fome era grande demais.\nAinda me lembro dela chorando, implorando por sua vida.",
+  "joanaLetter": "Meu amor,\n\nNão posso mais viver dessa forma.\nDepois que nossos filhos se foram, vivemos apenas aguardando seus retornos na sombra dessa montanha amaldiçoada.\nEsse lugar já foi uma vila linda e onde eu tinha certeza que passaria os últimos dos meus dias feliz ao lado de vocês.\nAgora, tudo se foi.\nVou até o castelo tentar dar um fim nesse pesadelo, pelo bem de todos.\nRobert irá comigo. Com sua armadura, sei que ninguém será capaz de parar ele.\nKlaus ficará na vila. Se algo acontecer, vá até sua casa. Ele irá proteger todos que ficaram.\nNossos mantimentos poderão te manter bem até retornarmos.\nEspere por nós.\n\nCom amor,\n\nAdam.",
   "dialogues": [
+    { "id": "libraryExit", "lines": [
+      { "speaker": "Narrador", "text": "O protagonista se vira para o corredor e caminha em direção à saída. A porta está aberta, mas não é possível ver o que há do outro lado." }
+    ] },
+    { "id": "libraryEntrance", "lines": [
+      { "speaker": "Narrador", "text": "Um longo corredor é cercado por estantes de incontáveis livros. Velas espalhadas pelo chão iluminam suavemente o local, sob um grande lustre quase apagado." },
+      { "speaker": "Narrador", "text": "Na área circular ao centro, uma grande mesa coberta de livros, páginas soltas e velas derretidas é cercada por outras estantes." }
+    ] },
+    { "id": "vampireIntro", "lines": [
+      { "speaker": "Narrador", "text": "O som de asas ecoa pelo local. O vampiro passa voando e golpeia o protagonista antes de pousar à sua frente." },
+      { "speaker": "Protagonista", "text": "Arrgh!" },
+      { "speaker": "Vampiro", "text": "Mais uma criatura alcança essa sala. Está longe de casa, não é?" },
+      { "speaker": "Protagonista", "text": "Saia do meu caminho" },
+      { "speaker": "Vampiro", "text": "Como sabe que não sou o mal que busca destruir, [classe do protagonista]?" },
+      { "speaker": "Protagonista", "text": "Esse castelo é uma armadilha para esconder algo. Assim como você é. Vocês, monstros, já massacraram muitos inocentes. Não vou permitir que tantos outros morram." },
+      { "speaker": "Vampiro", "text": "A vila foi atacada?" },
+      { "speaker": "Protagonista", "text": "Você sabe bem o que fizeram. Agora, todos estão mortos" },
+      { "speaker": "Vampiro", "text": "Não… não… AAAHHH! Eles vão pagar!" }
+    ] },
+    { "id": "vampireAfter", "lines": [
+      { "speaker": "Vampiro", "text": "Cof… cof… não era para ser assim…" },
+      { "speaker": "Protagonista", "text": "Vocês não vão triunfar, monstro. Vou destruir esse mal, custe o que custar" },
+      { "speaker": "Vampiro", "text": "Você não entende, [classe do protagonista]. É um tolo…" },
+      { "speaker": "Protagonista", "text": "Você teve o fim que mereceu. Apodreça" },
+      { "speaker": "Vampiro", "text": "Você não quer descobrir o que há no final dessa jornada. Nenhum de nós queria" }
+    ] },
+    { "id": "anteroomAfterLibrary", "lines": [
+      { "speaker": "Narrador", "text": "De volta à Antessala, o protagonista encara a porta. Os olhos da estátua se acendem novamente." },
+      { "speaker": "Estátua", "text": "Impressionante, [classe do protagonista]" },
+      { "speaker": "Protagonista", "text": "Não tente me impedir agora" },
+      { "speaker": "Estátua", "text": "Impedir? Não, não. Vejo que sua determinação é forte" },
+      { "speaker": "Protagonista", "text": "Sim. Logo terminarei minha missão" },
+      { "speaker": "Estátua", "text": "Talvez. Porém é necessário ter cautela. Ainda há desafios em seu caminho. Já vi o suficiente." },
+      { "speaker": "Narrador", "text": "Uma chave negra surge na boca da estátua." },
+      { "speaker": "Protagonista", "text": "Uma chave? Cada uma delas me levou para um lugar pior desse castelo amaldiçoado" },
+      { "speaker": "Estátua", "text": "Sim. Foram feitas para enganar invasores e permitir que as criaturas que aqui vagam pudessem os destruir. São armadilhas que vão te prender aqui para sempre. Leve essa; irá te levar para onde realmente deseja ir" }
+    ] },
+    { "id": "guardianDisciplined", "lines": [
+      { "speaker": "Máscara", "text": "[classe do protagonista] orgulhoso, certo de seu caminho! Sua certeza e sede por vitória serão tratados da forma que deseja!" },
+      { "speaker": "Narrador", "text": "Moedas, metais, pedaços de armadura e armas se movem de todos os cantos da sala e se aglomeram sob a máscara, formando uma criatura gigante." }
+    ] },
+    { "id": "guardianPragmatic", "lines": [
+      { "speaker": "Máscara", "text": "[classe do protagonista] egoísta e sorrateiro. Seu caminho será tortuoso, mas está livre!" },
+      { "speaker": "Protagonista", "text": "Não pretende me impedir?" },
+      { "speaker": "Guardião", "text": "Saber escolher suas batalhas é a maior das virtudes. Siga como está" },
+      { "speaker": "Narrador", "text": "O guardião se desfaz e o caminho fica livre." }
+    ] },
+    { "id": "guardianJust", "lines": [
+      { "speaker": "Máscara", "text": "[classe do protagonista] honrado, seu coração está no local correto. Supere seus desafios para concluir seu destino" },
+      { "speaker": "Narrador", "text": "Moedas, metais, pedaços de armadura e armas se movem de todos os cantos da sala e se aglomeram sob a máscara, formando uma criatura gigante." }
+    ] },
+    { "id": "guardianAfterDisciplined", "lines": [
+      { "speaker": "Guardião", "text": "Você provou sua força, [classe do protagonista]. Seu coração não é digno, mas sua força lhe permitirá continuar" },
+      { "speaker": "Narrador", "text": "O guardião se desfaz e o caminho fica livre." }
+    ] },
+    { "id": "guardianAfterJust", "lines": [
+      { "speaker": "Guardião", "text": "Você provou sua força, [classe do protagonista]. Seu alma é digna de avançar. Carregue contigo a força que lhe será exigida" },
+      { "speaker": "Narrador", "text": "O guardião se desfaz e o caminho fica livre." }
+    ] },
+    {
+      "id": "reunification",
+      "lines": [
+        { "speaker": "Narrador", "text": "O protagonista entra em uma pequena sala iluminada por tochas. Há uma escadaria, uma estátua de águia e uma grande porta de metal com detalhes dourados." },
+        { "speaker": "Narrador", "text": "Os olhos da estátua se acendem." },
+        { "speaker": "Estátua", "text": "Você é melhor do que imaginei, [classe do protagonista]. Mas esse ainda não é o fim." },
+        { "speaker": "Protagonista", "text": "Não importa quantos obstáculos eu tenha que superar, irei destruir o mal que habita aqui e libertar esse lugar." },
+        { "speaker": "Estátua", "text": "Tão confiante, não? Acha mesmo que será capaz? Acha que outros já não tentaram?" },
+        { "speaker": "Protagonista", "text": "Não importa o que houve antes. Não irei falhar." },
+        { "speaker": "Estátua", "text": "Será? Se não aprender com o passado, sua arrogância será sua ruína, [classe do protagonista]. Mas, se assim deseja, prossiga." },
+        { "speaker": "Narrador", "text": "Os olhos da estátua se apagam e a grande porta se abre." }
+      ]
+    },
+    {
+      "id": "treasureEntrance",
+      "lines": [
+        { "speaker": "Narrador", "text": "O protagonista entra em uma sala ampla, iluminada por lustres e candelabros. Tesouros, armaduras, armas e livros ocupam o local." },
+        { "speaker": "Narrador", "text": "No centro há uma área circular ampla. Uma máscara dourada ornamentada repousa no meio dela." },
+        { "speaker": "Máscara", "text": "O que você busca, forasteiro?" },
+        { "speaker": "Protagonista", "text": "Busco destruir o mal que habita nesse lugar, máscara." }
+      ]
+    },
+    {
+      "id": "devourerIntro",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Solte ele, criatura!" },
+        { "speaker": "Devorador", "text": "s uoso.n oaoeo rusHsrucc an Vfamdacros naarra" }
+      ]
+    },
+    {
+      "id": "devourerLastLine",
+      "lines": [
+        { "speaker": "Devorador", "text": "Vruputao mêoa ioim Hn sob occaat u,ravmscsmocacos . oéot o" }
+      ]
+    },
+    {
+      "id": "devourerAfter",
+      "lines": [
+        { "speaker": "Narrador", "text": "Um golpe poderoso arremessa o Devorador contra o portão, amassando-o e abrindo espaço para uma pessoa passar." },
+        { "speaker": "Devorador", "text": "AAAARRRGGGGHH!!" },
+        { "speaker": "Narrador", "text": "Furioso, o Devorador avança em um último ataque. O protagonista desvia, e a criatura cai no fosso." },
+        { "speaker": "Narrador", "text": "Do fundo vêm o impacto, os gritos da criatura e o som de ácido corroendo algo." }
+      ]
+    },
+    {
+      "id": "soulsPrisonIntro",
+      "lines": [
+        { "speaker": "Narrador", "text": "O protagonista avança por um corredor levemente iluminado. Ao final, uma luz mais intensa revela uma câmara ampla." },
+        { "speaker": "Narrador", "text": "A prisão circular cerca um fosso sem fim. Escadarias passam por incontáveis celas, e uma ponte em cruz leva a uma grande passagem fechada." }
+      ]
+    },
+    {
+      "id": "prisonerIntro",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Ei, você." },
+        { "speaker": "Prisioneiro", "text": "Eu já disse, me deixe em paz." },
+        { "speaker": "Protagonista", "text": "O quê? Como posso sair daqui?" },
+        { "speaker": "Prisioneiro", "text": "Fique quieto. Você fica me fazendo falar, logo ele vai aparecer de novo." },
+        { "speaker": "Protagonista", "text": "Do que você está falando? Apenas me diga como abrir a passagem." },
+        { "speaker": "Prisioneiro", "text": "Mas…" },
+        { "speaker": "Narrador", "text": "O prisioneiro se levanta e se aproxima das grades." },
+        { "speaker": "Prisioneiro", "text": "Você… você é real? Como chegou aqui? E como está solto?" },
+        { "speaker": "Protagonista", "text": "Vim pelas cavernas. Como consigo te soltar?" },
+        { "speaker": "Prisioneiro", "text": "Pelas cavernas? Impossível. Só os mortos conseguem atravessar agora. Mas… vá embora. Rápido!" },
+        { "speaker": "Protagonista", "text": "Preciso ir para o castelo. Aquela passagem leva até lá, não é?" },
+        { "speaker": "Prisioneiro", "text": "Ele já deve ter nos ouvido, você precisa ir. Agora." },
+        { "speaker": "Narrador", "text": "Um estrondo sacode a prisão. Pedregulhos caem ao redor." },
+        { "speaker": "Narrador", "text": "Uma criatura gigante golpeia o protagonista. Ele desvia, e o golpe atinge as grades da cela." },
+        { "speaker": "Narrador", "text": "A criatura agarra o prisioneiro, que grita em desespero, e se volta para o protagonista." }
+      ]
+    },
+    {
+      "id": "serpentariumIntro",
+      "lines": [
+        { "speaker": "Narrador", "text": "O protagonista avança na câmara escura, iluminada suavemente pelas vinhas. Das sombras, vem um som." },
+        { "speaker": "Serpentário", "text": "Ssssss…" },
+        { "speaker": "Protagonista", "text": "Quem está aí?" },
+        { "speaker": "Narrador", "text": "A luz das vinhas se intensifica, revelando uma câmara ampla coberta por esqueletos corroídos pelo ácido." },
+        { "speaker": "Narrador", "text": "Ao fundo, uma serpente colossal sibila, mostrando suas presas." },
+        { "speaker": "Serpentário", "text": "SSSSSSS!" }
+      ]
+    },
+    {
+      "id": "mazeAcid",
+      "lines": [
+        { "speaker": "Narrador", "text": "O protagonista sente algo queimar. Um ácido verde altamente corrosivo escorre pelo túnel, especialmente do teto." },
+        { "speaker": "Protagonista", "text": "Preciso sair logo daqui." }
+      ]
+    },
+    {
+      "id": "catacombsIntro",
+      "lines": [
+        { "speaker": "Narrador", "text": "O protagonista avança por um corredor sombrio, iluminado por vinhas bioluminescentes." },
+        { "speaker": "Narrador", "text": "A luz se intensifica e revela incontáveis rostos cravados nas paredes e no teto, como se tentassem sair." },
+        { "speaker": "Narrador", "text": "Algumas fendas nas paredes brilham mais intensamente." }
+      ]
+    },
+    {
+      "id": "bridgeFall",
+      "lines": [
+        { "speaker": "Narrador", "text": "Um morcego gigantesco passa pela ponte e atinge o protagonista, arremessando-o no abismo." },
+        { "speaker": "Narrador", "text": "O protagonista cai em um lago cercado por árvores." }
+      ]
+    },
+    {
+      "id": "lakeOfTears",
+      "lines": [
+        { "speaker": "Narrador", "text": "Ao amanhecer, o protagonista acorda na margem do lago. A luz dourada atravessa as folhas, iluminando os totens em ruínas e a cachoeira." },
+        { "speaker": "Narrador", "text": "No centro do lago, uma figura pálida flutua sobre a água." },
+        { "speaker": "Protagonista", "text": "Onde estou?" },
+        { "speaker": "Dama do lago", "text": "Está na entrada do mundo inferior." },
+        { "speaker": "Protagonista", "text": "Eu morri?" },
+        { "speaker": "Dama do lago", "text": "Você já vê coisas além do que um mortal deveria. Sua hora se aproxima, [classe do protagonista]." },
+        { "speaker": "Protagonista", "text": "Não terminei minha tarefa." },
+        { "speaker": "Dama do lago", "text": "Precisa derrotar o mal que habita nesse lugar?" },
+        { "speaker": "Protagonista", "text": "Isso mesmo. Como sabe?" },
+        { "speaker": "Dama do lago", "text": "É o que todos buscam. Se realmente deseja isso, siga o caminho para as ruínas; e escute. Há mais do que terra e ossos sob essas rochas." },
+        { "speaker": "Narrador", "text": "O protagonista segue o caminho indicado em direção às ruínas e à entrada da caverna." }
+      ]
+    },
+    {
+      "id": "wanderersStairs",
+      "lines": [
+        { "speaker": "Narrador", "text": "O caminho está coberto por ossadas humanas, restos de armaduras e armas." },
+        { "speaker": "Narrador", "text": "O protagonista chega a uma área circular, onde começam as escadarias que levam às cavernas." },
+        { "speaker": "Narrador", "text": "Ao subir, vê espectros saindo das cavernas e flutuando em direção ao lago, como se não o vissem." },
+        { "speaker": "Protagonista", "text": "Fantasmas?" },
+        { "speaker": "Fantasma", "text": "Quem é você? Você parece diferente." },
+        { "speaker": "Protagonista", "text": "Sou um [classe do protagonista]. Estou tentando entrar no castelo." },
+        { "speaker": "Fantasma", "text": "Entrar? Você está vivo, então?" },
+        { "speaker": "Protagonista", "text": "Sim. Todos vocês estão mortos?" },
+        { "speaker": "Fantasma", "text": "Acho que sim. Não me lembro de muito… Parece que estamos andando faz tanto tempo, eu mal me lembrava de como era… a luz da lua…" },
+        { "speaker": "Protagonista", "text": "Para onde vão?" },
+        { "speaker": "Fantasma", "text": "Eu não sei. Apenas acho que temos que ir nessa direção, como se algo estivesse chamando." },
+        { "speaker": "Protagonista", "text": "Eu entendo. Preciso continuar." },
+        { "speaker": "Fantasma", "text": "Não vá nessa direção. Não há nada de bom. E… Ele está esperando." },
+        { "speaker": "Protagonista", "text": "Quem?" },
+        { "speaker": "Fantasma", "text": "Ele persegue os vivos. É assustador." },
+        { "speaker": "Narrador", "text": "Um espectro maior surge da caverna e ataca o protagonista, lançando-o escadaria abaixo até a área circular." },
+        { "speaker": "Narrador", "text": "O protagonista cai na área circular na base das escadarias. O Espectro Maior desce atrás dele." }
+      ]
+    },
+    {
+      "id": "greaterSpecterIntro",
+      "lines": [
+        { "speaker": "Espectro Maior", "text": "Você! O que está fazendo aqui?" },
+        { "speaker": "Protagonista", "text": "Não fique no meu caminho, caído. Preciso entrar no castelo e você não irá me impedir." },
+        { "speaker": "Espectro Maior", "text": "É tarde para fazer algo, [classe do protagonista] maldito!" },
+        { "speaker": "Protagonista", "text": "Darei minha vida para impedir esse mal. Afaste-se, é meu último aviso." },
+        { "speaker": "Espectro Maior", "text": "Hipócrita! Covarde! Morra!" }
+      ]
+    },
+    {
+      "id": "greaterSpecterAfter",
+      "lines": [
+        { "speaker": "Espectro Maior", "text": "Você… vai pagar…" },
+        { "speaker": "Protagonista", "text": "Descanse, criatura das sombras." },
+        { "speaker": "Espectro Maior", "text": "Como pôde? Nos deixou para morrer…" },
+        { "speaker": "Protagonista", "text": "Quem é você?" },
+        { "speaker": "Narrador", "text": "O espectro desaparece." },
+        { "speaker": "Narrador", "text": "O protagonista sobe novamente as escadarias e entra na caverna, rumo à escuridão." }
+      ]
+    },
     {
       "id": "hallIntro",
       "lines": [
         { "speaker": "Narrador", "text": "Um salão sombrio se abre diante de você. Restos humanos cobrem as mesas e pendem do teto." },
         { "speaker": "Narrador", "text": "À frente do fogo, sombras grandes e encolhidas parecem se alimentar." },
+        { "speaker": "Criaturas", "text": "Arrrgghhh…" },
         { "speaker": "Protagonista", "text": "Para trás, criaturas da noite." },
         { "speaker": "Narrador", "text": "As criaturas rosnam e desaparecem na escuridão. Pontos vermelhos surgem no teto, como olhos observando." },
         { "speaker": "Narrador", "text": "Perto do fogo há cinco caldeirões com líquido avermelhado e pedaços de ossos. A porta se fecha atrás de você." }
@@ -14,11 +251,14 @@
     {
       "id": "courtyardIntro",
       "lines": [
+        { "speaker": "Narrador", "text": "Você atravessa o portão e encontra um pátio de pedras escuras, estátuas e raízes avermelhadas." },
+        { "speaker": "Narrador", "text": "Os olhos de uma das estátuas brilham." },
         { "speaker": "Estátua", "text": "Está perdido, forasteiro? Suas vestes me contam que não é daqui." },
         { "speaker": "Protagonista", "text": "Vim dar um fim a essa escuridão." },
-        { "speaker": "Estátua", "text": "Ha! Conheço seu tipo, [classe do protagonista]. Esse lugar está cheio de heróis como você. Logo chegará sua hora de se juntar a eles." },
+        { "speaker": "Estátua", "text": "Ha! Conheço seu tipo, [classe do protagonista]. Esse lugar está cheio de heróis como você. Mas não se preocupe, logo chegará sua hora de se juntar a eles." },
         { "speaker": "Protagonista", "text": "Parece muito certa para uma estátua." },
-        { "speaker": "Estátua", "text": "Algumas coisas são mais do que os olhos podem ver; espero que você seja mais do que apenas mais um [classe do protagonista]." }
+        { "speaker": "Estátua", "text": "Ah, sim. Para uma estátua, talvez demais. Mas algumas coisas são mais do que os olhos podem ver; assim como eu espero que você seja mais do que apenas mais um [classe do protagonista]." },
+        { "speaker": "Narrador", "text": "Os olhos da estátua se apagam. Um som ecoa do outro lado do pátio." }
       ]
     },
     {
@@ -32,7 +272,7 @@
         { "speaker": "Protagonista", "text": "Para onde essa porta leva?" },
         { "speaker": "Estátua", "text": "Leva para onde é necessário, caso seja merecedor." },
         { "speaker": "Protagonista", "text": "Isso não é muito útil." },
-        { "speaker": "Estátua", "text": "Um caminho só é útil se você estiver pronto para chegar ao outro lado." }
+        { "speaker": "Estátua", "text": "Pode ser, pode não ser. Um caminho só é útil se você estiver pronto para chegar ao outro lado." }
       ]
     },
     {
@@ -106,7 +346,7 @@
       "lines": [
         {
           "speaker": "Narrador",
-          "text": "ao avançar para floresta, o jogador se depara com um pântano, ouvindo gritos vindos de entre as árvores."
+          "text": "Você avança pelo pântano, ouvindo gritos entre as árvores."
         },
         {
           "speaker": "Criança",
@@ -118,7 +358,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o goblin então se vira, encarando o protagonista."
+          "text": "O goblin se vira e encara o protagonista."
         },
         {
           "speaker": "Goblin",
@@ -130,7 +370,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o protagonista entra em posição de batalha."
+          "text": "O protagonista entra em posição de batalha."
         },
         {
           "speaker": "Goblin",
@@ -230,11 +470,11 @@
       "lines": [
         {
           "speaker": "Narrador",
-          "text": "ao avançar para floresta, o jogador se depara com um pântano, ouvindo grunhidos vindos de entre as árvores."
+          "text": "Você avança pelo pântano, ouvindo grunhidos entre as árvores."
         },
         {
           "speaker": "Narrador",
-          "text": "a criança tosse sangue, com diversos cortes no corpo."
+          "text": "A criança tosse sangue, com diversos cortes no corpo."
         },
         {
           "speaker": "Protagonista",
@@ -242,7 +482,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o goblin então se vira, encarando o protagonista."
+          "text": "O goblin se vira e encara o protagonista."
         },
         {
           "speaker": "Goblin",
@@ -254,7 +494,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o protagonista entra em posição de batalha."
+          "text": "O protagonista entra em posição de batalha."
         },
         {
           "speaker": "Goblin",
@@ -271,7 +511,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "a criança tosse, engasgada com sangue."
+          "text": "A criança tosse, engasgada com sangue."
         },
         {
           "speaker": "Criança",
@@ -287,7 +527,7 @@
         },
         {
           "speaker": "Criança",
-          "text": "Muito fortes…"
+          "text": "Eram muitos…"
         },
         {
           "speaker": "Protagonista",
@@ -299,7 +539,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o protagonista é interrompido pela criança."
+          "text": "O protagonista é interrompido pela criança."
         },
         {
           "speaker": "Criança",
@@ -311,7 +551,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "a criança tosse uma última vez antes de fechar os olhos."
+          "text": "A criança tosse uma última vez antes de fechar os olhos."
         }
       ]
     },
@@ -320,7 +560,7 @@
       "lines": [
         {
           "speaker": "Narrador",
-          "text": "ao avançar para floresta, o jogador se depara com um pântano, ouvindo grunhidos vindos de entre as árvores."
+          "text": "Você avança pelo pântano, ouvindo grunhidos entre as árvores."
         },
         {
           "speaker": "Protagonista",
@@ -328,7 +568,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o goblin então se vira, encarando o protagonista."
+          "text": "O goblin se vira e encara o protagonista."
         },
         {
           "speaker": "Goblin",
@@ -340,7 +580,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o protagonista entra em posição de batalha."
+          "text": "O protagonista entra em posição de batalha."
         },
         {
           "speaker": "Goblin",
@@ -353,7 +593,7 @@
       "lines": [
         {
           "speaker": "Narrador",
-          "text": "o protagonista se aproxima do corpo sem vida da criança."
+          "text": "O protagonista se aproxima do corpo sem vida da criança."
         },
         {
           "speaker": "Protagonista",
@@ -378,7 +618,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o goblin então se vira, encarando o protagonista."
+          "text": "O goblin se vira e encara o protagonista."
         },
         {
           "speaker": "Goblin",
@@ -402,7 +642,7 @@
         },
         {
           "speaker": "Narrador",
-          "text": "o protagonista entra em posição de batalha."
+          "text": "O protagonista entra em posição de batalha."
         }
       ]
     },
@@ -446,11 +686,11 @@
   ],
   "graves": [
     "Querida Lucy,\n\nNossos corações estão despedaçados.\nAndamos para longe em busca de mantimentos, mas não imaginávamos que esse inverno seria tão longo e tortuoso.\nNão deveríamos ter deixado você e seus irmãos tanto tempo sozinhos.\nQuando chegamos, tentamos acordar vocês, mas somente Charles abriu os olhos.\nSamuel estará ao seu lado para sempre agora.\nSei que você não poderá ler essa carta, mas gostaríamos que soubesse que te amamos e sempre a levaremos conosco em nossa memória.\nPor favor, volte para nós.\n\nAdam.",
-    "Quero Samuel,\n\nQuando chegamos, tentamos acordar você seus irmãos, mas já era tarde.\nCharles conseguiu acordar, mas você e Lucy continuaram de olhos fechados.\nNão sei o que podemos dizer, mas sentimos muito.\nPrecisávamos encontrar comida e mantimentos, mas fomos longe demais e nos perdemos.\nVocê sempre cuidou bem de seus irmãos e sabemos que fez tudo o que pode.\nQueríamos apenas que voltassem para nós.\n\nJoana.",
+    "Querido Samuel,\n\nQuando chegamos, tentamos acordar você seus irmãos, mas já era tarde.\nCharles conseguiu acordar, mas você e Lucy continuaram de olhos fechados.\nNão sei o que podemos dizer, mas sentimos muito.\nPrecisávamos encontrar comida e mantimentos, mas fomos longe demais e nos perdemos.\nVocê sempre cuidou bem de seus irmãos e sabemos que fez tudo o que pode.\nQueríamos apenas que voltassem para nós.\n\nJoana.",
     "Um rosário e algumas flores repousam junto aos restos mortais.",
     "Uma boneca de pano repousa junto aos restos mortais.",
     "Os restos mortais de um gato repousam junto aos restos mortais humanos.",
     "Aqui há apenas restos mortais."
   ],
-  "skeletonLetter": "Capitão,\n\nEnquanto eu guardava os arredores do castelo, ouvi alguns barulhos.\nNo início, achei que apenas se tratavam de animais vagando pelos interiores, porém comecei a ouvir sons de metal, correntes até o ranger de armaduras.\nComecei a procurar de onde vinham, mas sem sucesso. O local parecia morto e vivo ao mesmo tempo.\nNão demorou para que o anoitecer chegasse. A lua brilhava alto no céu.\nDepois de me distanciar, fiz uma fogueira para passar a noite, mas não pude descansar.\nLobos corriam pela região e uivavam, fazendo com que meus ossos tremessem.\nDe repente, vi uma sombra se aproximar rapidamente e destruir minha barraca. Saquei minha espada, mas fui derrubado. A fogueira se apagou.\nCorri montanha a baixo, na direção de onde eu sabia que havia uma vila, mas me perdi pela floresta.\nEu sentia a sombra me observando e seguindo, porém não conseguia a ver.\nEstou escondido enquanto escrevo essa carta.\nAinda que eu não sobreviva, deixo meu aviso: fujam. Essa região maldita abriga coisas terríveis e tenho certeza que dentro daquele castelo há algo ainda pior. O mau que está ao nosso redor lá habita.\n\nDavid."
+  "skeletonLetter": "Capitão,\n\nEnquanto eu guardava os arredores do castelo, ouvi alguns barulhos.\nNo início, achei que apenas se tratavam de animais vagando pelos interiores, porém comecei a ouvir sons de metal, correntes até o ranger de armaduras.\nComecei a procurar de onde vinham, mas sem sucesso. O local parecia morto e vivo ao mesmo tempo.\nNão demorou para que o anoitecer chegasse. A lua brilhava alto no céu.\nDepois de me distanciar, fiz uma fogueira para passar a noite, mas não pude descansar.\nLobos corriam pela região e uivavam, fazendo com que meus ossos tremessem.\nDe repente, vi uma sombra se aproximar rapidamente e destruir minha barraca. Saquei minha espada, mas fui derrubado. A fogueira se apagou.\nCorri montanha a baixo, na direção de onde eu sabia que havia uma vila, mas me perdi pela floresta.\nEu sentia algo me seguindo, porém não conseguia a ver.\nEstou escondido enquanto escrevo essa carta.\nAinda que eu não sobreviva, deixo meu aviso: fujam! Essa região maldita abriga coisas terríveis e tenho certeza que dentro daquele castelo há algo ainda pior. O mau que está ao nosso redor lá habita.\n\nDavid."
 }

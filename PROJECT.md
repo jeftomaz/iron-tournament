@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A prova narrativa inclui exploração point-and-click da vila até o encerramento do encontro com o Esqueleto.
+RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A prova narrativa inclui exploração point-and-click da vila até a abertura do portal da Torre da Perdição.
 
 ## Referência
 
@@ -30,6 +30,7 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 ## Configuração local
 
 - Perfil local versionado: `Assets/Settings/Build Profiles/Web - Desktop - Development.asset`; usa a lista global de cenas e habilita Development.
+- No editor e nas builds com Development Build, o menu principal abre o seletor Desenvolvimento da campanha. A build pública exclui o seletor e os ajustes de teste.
 - `Data/Plugins/lib_burst_generated.*` são saídas geradas pelo Burst e permanecem locais, fora do controle de versão.
 
 ## Estrutura inicial
@@ -83,7 +84,7 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 - Vampiro, Necromante e Rei Demônio entram em fúria uma vez por encontro: no turno do inimigo com HP ≤ 30%, em vez de atacar, reduzem o HP do herói a 30% do máximo, se estiver acima (decisão de João Lucas, 2026-10-04, a partir do protótipo).
 - Defender: a DEF efetiva vira `ceil(DEF × 1,5)` durante a próxima ação inimiga e o inimigo sofre 4 de dano direto (definido na revisão do PR #6; confirmado por João Lucas, 2026-10-04).
 - Manto de Chamas: quando equipado pelo Mago, causa 5 de dano direto ao inimigo ao término de cada turno que consome ação, seja do Mago ou do inimigo; ações sem consumo de turno não o disparam (confirmado no IronTurn, 2026-10-04).
-- Drops: após cada vitória que não é a última, 2 itens de tipos distintos por sorteio ponderado; pesos Poção de Cura 3, Gema de Sangue 3, Runa do Guardião 3, Cristal da Ruína 2, Elixir da Vida 1, Defesa Divina 1 e exclusivos 2 cada (Pergaminho para o Guerreiro; Manto e Chifre para o Mago); efeitos na tabela do `DATA_MODEL.md` (decisão de João Lucas, 2026-10-04, a partir do protótipo).
+- Após cada vitória que não é a última, a campanha sorteia dois saques distintos pelos pesos de `DATA_MODEL.md`.
 - Pergaminho Misterioso: com HP ≤ 30%, cura 50% do HP máximo e gasta o turno (decisão de João Lucas, 2026-10-04, a partir do protótipo).
 - Manto de Chamas: não volta a ser oferecido a quem já o tem (decisão de João Lucas, 2026-10-04, a partir do protótipo).
 - Chifre da Irmandade: armar gasta o turno; o próximo golpe letal é interceptado por um golpe de 30 + ATK do Mago; se o inimigo cair, o HP do Mago sobe a 30% do máximo, senão fica em 1 (decisão de João Lucas, 2026-10-04, a partir do protótipo).
@@ -93,11 +94,11 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 
 ## Restrições
 
-- Continuar a prova narrativa pelo caminho A até o encerramento do Salão Carnal; não registrar esse trecho como campanha completa.
+- Encerrar a prova narrativa na abertura do portal da Torre da Perdição, antes da passagem para a Dimensão Passagem; não registrar esse trecho como campanha completa.
 - Na ausência de arte própria, usar placeholder identificado com o objeto que ocupará o lugar.
 - Não instalar dependências sem aprovação.
 - Não colocar regras de combate em componentes de UI ou animação.
-- Na prova narrativa, aplicar alturas físicas aprovadas e perspectiva virtual sem deformar sprites; ajustes de enquadramento ainda dependem de revisão visual.
+- Na prova narrativa, manter a proporção dos sprites e ajustar o enquadramento por cena, com perspectiva virtual como referência.
 
 ## Colaboração
 
@@ -136,17 +137,20 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 
 ## Prova narrativa
 
+- A campanha usa os fundos estáticos de `StoryContent` na chegada, na rua, nas casas e nos quartos da Vila Maldita. A opção Vila Maldita isométrica de Desenvolvimento usa um cenário sem checkpoint. Para gerar o atlas e as texturas do Tilemap, execute `python3 ArtSource/Isometrico/VilaMaldita/gerar_atlas_previa.py` com Pillow.
+- A trilha da entrada e a rua usam o mesmo Tilemap. Abra `Assets/Resources/VilaMalditaDev/RuaTerreno.prefab` no Unity e pinte a camada Terreno com a paleta Vila Maldita - Rua em Window → 2D → Tile Palette.
 - Cena: `Assets/Scenes/StoryProof.unity`; executar por `Iron Tournament > Play story proof`.
-- Fluxo: seleção com consulta de atributos, introdução, vila distante, cinco casas embaralhadas com quartos, três oportunidades de resgate, Goblin, diálogo, comida opcional, um saque entre dois e Cristal apenas no resgate bem-sucedido.
+- Fluxo: seleção com consulta de atributos, introdução, vila distante, cinco casas embaralhadas com quartos, três oportunidades de resgate, Goblin, diálogo, um saque entre dois e Cristal apenas quando a criança salva recebe comida.
 - Continuação: floresta fria, seis túmulos, Esqueleto, carta, saque, visão do castelo e retorno opcional aos túmulos restantes. Com Cristal, o Esqueleto ocupa sozinho o túmulo vazio; sem Cristal, surge entre a 4ª e a 6ª abertura inédita, substituindo o conteúdo desse túmulo.
 - `StoryRun` valida exploração, inventário e checkpoints no `Core`; `StoryEncounter` reaproveita `Battle` e `DropTable`. A apresentação envia escolhas e reproduz eventos, sem calcular dano.
 - `StorySaveStore` mantém um checkpoint local com dois slots alternados e checksum; carregar durante combate reinicia o encontro com a mesma configuração, não o turno intermediário. No navegador, o progresso pertence à origem e ao perfil usados, sem sincronização entre dispositivos.
 - Encerrar a prova não conclui a campanha de sete encontros. A variante narrativa da segunda campanha está descrita em conteúdo/modelo, mas sua seleção automática depende da futura integração com o histórico da campanha completa.
 - Arte recebida é referenciada sem sobrescrever PNGs. Sprites recortados por alpha ficam em assets derivados; poses mantêm proporção. Itens usam nomes/descrições na interface enquanto sua arte específica não estiver integrada.
-- A prova usa `opening_screen`, narração centralizada, balões, barras de HP e sons; a interface usa sprites CC0.
+- A prova usa `opening_title_image`, narração inicial sobre preto, a faixa de contexto para diálogos e descrições, com os close-ups disponíveis, barras de HP e sons; a interface usa sprites CC0.
 - Continuação autorizada: Ponte das Dores, Pátio dos Caídos, Antessala Efêmera e Salão Carnal. Caminhos ainda não definidos são bloqueados com aviso de desenvolvimento.
+- A queda da ponte inicia o caminho B até o Guardião e a saída da Câmara das Relíquias, que leva à torre. Depois da Biblioteca Viva, o caminho A pode passar pela Câmara com a Chave Áurea ou seguir diretamente à torre com a Virente. A sucção de vida do Vampiro aguarda definição posterior.
 - A porta sem chave retorna ao início da Floresta dos Ossos, revertendo o progresso posterior ao Goblin e preservando a posição das gaiolas da campanha. A chave rubra abre o salão e permanece até a coleta da púrpura; revisitas preservam o estado do salão.
-- No salão, a aparição do Lobisomem é garantida após a investigação de todos os caldeirões. A chave azul da ponte usa placeholder até sua definição.
+- No salão, a aparição do Lobisomem é garantida após a investigação de todos os caldeirões.
 - Contrato da continuação: o `Core` valida escolhas de exploração e mantém distribuição das gaiolas, objetos recolhidos, chaves, visitas, encontros e estado do salão; a `Presentation` apenas envia escolhas e apresenta resultados. Os novos encontros reutilizam o combate e preservam recursos do protagonista.
 - O checkpoint deve validar os novos estados, preservar a configuração de cada encontro e aceitar saves anteriores válidos. O retorno pela porta restaura um estado registrado após o Goblin, sem alterar a distribuição das gaiolas da tentativa; a reversão de combate continua limitada ao encontro e não restaura a sequência aleatória.
 - O estado após o Goblin deve incluir vida, atributos, efeitos, consumíveis e saque, e ser independente dos estados posteriores. O retorno remove progresso e recompensas obtidos na floresta e depois dela; a distribuição das gaiolas fica fora desse estado restaurado.

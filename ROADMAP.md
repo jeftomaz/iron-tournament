@@ -46,7 +46,7 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 ## Fase 5 — Fechamento
 
 - `done` `JT` Refinar o menu demonstrável e apresentar, sem sobreposição, os efeitos dos dois itens oferecidos após cada vitória.
-- `todo` `JP` Refinar a escala relativa dos personagens após a limpeza das branches: aplicar proporção-base por personagem e redução por perspectiva do inimigo, sem deformar sprites.
+- `todo` `JP` Refinar a escala dos personagens na demonstração clássica após a limpeza das branches, com proporções-base e redução por perspectiva.
 - `doing` `JP` Completar arte, animações, áudio e testes PlayMode; anexar evidência visual mobile/desktop aos PRs.
 - `done` `JL` Executar testes de regressão e ajustar balanceamento apenas por valores canônicos aprovados.
 - `todo` `JT` Publicar e validar o build Web nos navegadores-alvo, revisar segurança, desempenho, CI e integração final.
@@ -55,6 +55,13 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 
 ## Prova narrativa — vila e Goblin
 
+- `doing` Avaliar o redesenho em Desenvolvimento → Prévia de interface com Vila Maldita, Máscara e Goblin.
+- `done` Restaurar os fundos estáticos da Vila Maldita na campanha padrão.
+- `done` Montar a prévia isométrica de desenvolvimento com chegada, rua, cinco casas, três quartos e ruínas nos arredores.
+- `done` Migrar o terreno da rua da prévia para o Tilemap isométrico, com paleta editável e regras de transição.
+- `done` Unificar a chegada e a rua da prévia no terreno isométrico, restaurar a câmera próxima e detalhar a ambientação.
+- `todo` Testar o Dungeon Architect em Desenvolvimento quando o pacote licenciado estiver disponível.
+- `todo` Avaliar a viabilidade do conjunto isométrico na prévia.
 - `done` `JT` Entregar prova isolada em StoryProof com seleção, cenários quadrados, exploração/itens, três desfechos, combate existente, saque e checkpoint; testes e build WebGL aprovados, revisão funcional no navegador.
 - `done` `JP` Recuperar a prévia aprovada de abertura, menus, diálogos, indicadores e efeitos, substituindo a interface restrita por assets redistribuíveis.
 - `done` `JT` Continuar a prova até o encerramento do encontro com o Esqueleto, com túmulos, combate, carta, saque e checkpoint.
@@ -62,37 +69,55 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 - `done` `JP` Aproximar molduras e botões da prévia original com pacote redistribuível; validar visualmente.
 - `done` `JT` Destacar cartas e perigo do Esqueleto com o Cristal do Destino no cemitério.
 - `done` `JP` Conciliar as artes locais da vila e floresta com o fluxo de túmulos e pós-vitória integrado.
+- `done` `JP` Aplicar a composição de referência ao encontro do Goblin e reutilizar a faixa contextual e o feedback de dano na prova narrativa.
+- `done` `JP` Refinar a abertura, a largura dos fundos em retrato e a paginação das falas.
 
-## Prova narrativa — caminho A
+## Prova narrativa — caminhos A e B
 
 - `done` `JT` Agilizar validação e integração por entregas coesas.
 - `done` `JL` Implementar e validar os equipamentos da ponte no núcleo de combate.
 - `done` `JL` Implementar e validar o estado da exploração da Ponte das Dores.
 - `done` `JT` Implementar o retorno temporal ao estado após o Goblin.
-- `doing` `JT` Preparar o encontro com o Cavaleiro, preservando recursos e equipamentos.
-- `todo` `JT` Completar os contratos dos encontros até o Salão Carnal.
-- `todo` `JL` Implementar as regras restantes de exploração e encontros, após integração dos contratos.
-- `todo` `JP` Integrar apresentação, artes e fluxo do caminho A, com indicação dos percursos em desenvolvimento.
-- `doing` `JT` Integrar e validar a jornada completa até o encerramento do Salão Carnal.
+- `done` `JT` Preparar o encontro com o Cavaleiro, preservando recursos e equipamentos.
+- `doing` `JP` Concluir revisão visual em desktop e arte própria para as sete gaiolas e habilidades da ponte.
+- `done` `JT` Completar os contratos e a jornada até o encerramento do Salão Carnal.
+- `done` `JL` Implementar exploração e encontros dos caminhos A e B até a Câmara das Relíquias.
+- `done` `JP` Integrar as vistas da Antessala Efêmera às conversas e passagens.
+- `done` `JP` Compor a queda da ponte, o lago, as escadarias e os encontros abertos com as poses e escalas do roteiro.
+- `done` `JP` Mostrar no mapa parcial do Labirinto de Mentes a posição atual e as passagens já percorridas.
+- `done` `JT` Abrir cenas diretamente em modo de desenvolvimento e configurar o estado inicial de teste.
+- `todo` `JL` Entregar o Pergaminho e o Chifre na cela da Prisão de Almas quando a segunda campanha estiver integrada.
+- `doing` `JT` Validar build WebGL e integrar a jornada até o encerramento da Câmara das Relíquias.
+- `done` Implementar o acesso à Torre da Perdição, o quebra-cabeça dos cinco andares e a abertura do portal.
+- `done` Fixar o início do puzzle a cinco movimentos da solução e oferecer reinício do tabuleiro.
 
 ## Melhorias futuras — não prioritárias
+
+- `todo` `JP` Remover o texto redundante acima da vista inicial da vila.
+- `done` Substituir o som dos botões e integrar efeitos de interação, ambientação e combate.
+- `done` `JP` Aplicar fogo, gelo, brilho, onda de choque e respingo com [PVFX Foundry, CC0](https://nerijs.itch.io/pvfx-foundry) na prova narrativa.
+- `done` `JP` Validar visualmente o inventário com abas, detalhes e ações contextuais em mobile e desktop.
+- `done` Unificar a tipografia, ampliar a barra lateral no desktop e incluir a opção Texto grande.
+- `done` Aplicar a identidade visual de ferro e bronze à campanha e à demonstração clássica.
+- `todo` `JL` Definir e implementar o ataque de sucção de vida do Vampiro após atualização do roteiro.
+- `todo` `JL` Aplicar os efeitos de combate dos itens lendários nos encontros posteriores à Câmara das Relíquias.
 
 - `doing` `JL` Validar os atributos atualizados e as defesas propostas para a primeira campanha no caminho principal.
 - `done` `JT` Atualizar os atributos dos assets canônicos e preservar checkpoints narrativos anteriores.
 - `done` `JL` Aplicar ganhos fixos por vitória no núcleo da primeira campanha do caminho principal, adicionais ao saque; o Rei não concede ganho.
 - `done` `JP` Apresentar a experiência de batalha junto ao saque na demonstração clássica e na prova narrativa.
 - `done` `JT` Corrigir a condição do pre-commit para validar Unity também em commits com listas grandes de arquivos; autorizado pelo usuário.
-- `todo` `JP` Corrigir o corte da segunda descrição de saque no desktop da demonstração clássica.
+- `done` `JP` Corrigir o corte da segunda descrição de saque no desktop da demonstração clássica.
 - `todo` `JP` Corrigir referências inválidas de seleção e imagem do botão inicial no menu clássico.
 
 - `done` `JP` Menu principal: trocar “Um chamado nas trevas” por “Até que o último caia” e remover “Capítulo 1: A Vila”, “Uma jornada. Duas classes. Suas escolhas.”, “A Jornada” e “Escolha seu protagonista e descubra o que restou da vila”.
 - `done` `JP` Informações do Guerreiro: apresentar “HP 120; ATQ 30; DEF 23; Um combatente experiênte, calejado pelos longos anos de batalhas. Resistente, porém suceptível à defesas fortes.” no lugar das informações atuais.
 - `done` `JP` Informações do Mago: substituir as informações atuais por “Jovem e pronto para testar seus conhecimentos arcanos. Poderoso, porém vulnerável.”
 - `done` `JT` Definir o contrato de arte do título e tela integral de capítulo antes de ligar a abertura.
-- `todo` `JP` Abertura da campanha: remover “Primeira campanha” e títulos duplicados no topo; incluir a arte especial em `Assets/IronTournament/Art/Backgrounds_new/` na exibição do título (arquivo a identificar); após o título, exibir a informação do capítulo em tela cheia com fundo preto, em todos os capítulos.
-- `todo` `JP` Na vila, apresentar apenas “Ahhhhhh” em balão vindo da floresta; o restante é fala do personagem. Consultar o Obsidian antes da implementação.
-- `todo` `JP` Ajustar o tamanho dos protagonistas na imagem da vila distante.
+- `doing` `JP` Abertura da campanha: arte de título e cartões dos dois primeiros capítulos implementados; completar cartões dos capítulos seguintes.
+- `done` `JP` Na vila, apresentar apenas “Ahhhhhh” em balão vindo da floresta; o restante é fala do personagem.
+- `done` `JP` Ajustar o tamanho dos protagonistas na imagem da vila distante.
 - `todo` `JP` Pesquisar assets de partículas compatíveis com distribuição Web para vento na imagem do protagonista diante da vila distante.
-- `todo` `JP` Adicionar botão “Inventário” junto ao botão “Menu” para consultar os itens carregados; revisar o Obsidian antes da implementação.
-- `todo` `JP` Atualizar assets, especialmente criança e Goblin, para os novos modelos em `Assets/IronTournament/Art/Characters/`.
-- `todo` `JP` Arredondar os balões de diálogo, se possível, ou procurar outro conjunto de assets.
+- `done` `JP` Disponibilizar o inventário no cabeçalho das cenas jogáveis, inclusive na investigação da ponte e entre ações de combate.
+- `done` `JP` Atualizar assets, especialmente criança e Goblin, para os novos modelos em `Assets/IronTournament/Art/Characters/`.
+- `todo` `JP` Ampliar os close-ups de diálogo conforme a arte disponível.

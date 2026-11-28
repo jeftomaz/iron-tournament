@@ -183,26 +183,26 @@ MonoBehaviour:
   combatants:
   - definition: {fileID: 11400000, guid: 40fb7609cb7ad2c4dbdae9600d57cd38, type: 2}
     encounter: {fileID: 0}
-    east: {fileID: -2097619832946416524, guid: 8fcbcc5df380446e0ba94f23700cd268, type: 3}
-    northEast: {fileID: -206670225839568205, guid: 6851f219a6a3842e68a9a3e45bd376a7, type: 3}
-    west: {fileID: 3373983171478037719, guid: f7a9758d995dc4b4ca58203a5a6d1818, type: 3}
-    southWest: {fileID: -1505471383403432660, guid: 855a0dc9e2aaf458396c6a0fc09adce4, type: 3}
+    east: {fileID: 21300000, guid: 6b5e21b684834f59b67e209a07f033a6, type: 3}
+    northEast: {fileID: 21300000, guid: e8147d4b120445bd986dc245f14f2396, type: 3}
+    west: {fileID: 21300000, guid: ebb0a997d6d54b15851d52ae97f03a5b, type: 3}
+    southWest: {fileID: 21300000, guid: ef29a3d454ea4c24b8819eca52e98218, type: 3}
     background: {fileID: -8556865065655044053, guid: c2a0f0bf57ed4b74caea48e9f1879aaa, type: 3}
     caption: "P\xC1TIO DO GUERREIRO"
   - definition: {fileID: 11400000, guid: e03c31352c486f847971c5de955a2526, type: 2}
     encounter: {fileID: 0}
-    east: {fileID: -2097619832946416524, guid: a06314d801cfc46629bad31a9b362051, type: 3}
-    northEast: {fileID: -206670225839568205, guid: 3ff96150c8d5744f9b773fcfc59a5e2d, type: 3}
-    west: {fileID: 3373983171478037719, guid: 93e7b26a258714df0887e09ca725a996, type: 3}
-    southWest: {fileID: -1505471383403432660, guid: 1682975ebdc144dba939d53d4e0f8e75, type: 3}
+    east: {fileID: 21300000, guid: 6d255572533f4f949ad817ebf6a8554d, type: 3}
+    northEast: {fileID: 21300000, guid: 9740a18d177d40ed95579c38656c7662, type: 3}
+    west: {fileID: 21300000, guid: c368ec9271f54bbdb1a4bb3e68c1cece, type: 3}
+    southWest: {fileID: 21300000, guid: 7106fdc10f8f45ae9a658e7b8aec6990, type: 3}
     background: {fileID: 2345763522601577234, guid: 98890dd62ee0f3c4da75275b8c4ad616, type: 3}
     caption: "OBSERVAT\xD3RIO DO MAGO"
   - definition: {fileID: 11400000, guid: f4c7bc5ac37a64244adc2c0a181faa1d, type: 2}
     encounter: {fileID: 11400000, guid: 28232861edc63264498b08c49345f2bb, type: 2}
-    east: {fileID: -2097619832946416524, guid: 7f6b905d77144400fbf99cce2b2ade4d, type: 3}
-    northEast: {fileID: -206670225839568205, guid: 7e4bd9471bcaf492396a13822bfb035d, type: 3}
-    west: {fileID: 3373983171478037719, guid: 251435a68642e474ab790b7da30d8861, type: 3}
-    southWest: {fileID: -1505471383403432660, guid: ff9644591f7e34814b73fecbac2d4311, type: 3}
+    east: {fileID: -2097619832946416524, guid: feaef6eba01b74dfb884c7e151ca828d, type: 3}
+    northEast: {fileID: -206670225839568205, guid: cd1c70c7cd4b43bebb56332469d13515, type: 3}
+    west: {fileID: 3373983171478037719, guid: 21825a00ce6594963870a072ad33fdca, type: 3}
+    southWest: {fileID: -1505471383403432660, guid: 0a3259e4dfc9b4056afecc06b0142fee, type: 3}
     background: {fileID: 21300000, guid: 7789f0f8e7fa1c942a45e090d81bbf16, type: 3}
     caption: ENCONTRO 01 / FLORESTA SOMBRIA
   - definition: {fileID: 11400000, guid: 4b40087309f512842a564e97cd719816, type: 2}
@@ -215,10 +215,10 @@ MonoBehaviour:
     caption: "ENCONTRO 02 / CEMIT\xC9RIO ESQUECIDO"
   - definition: {fileID: 11400000, guid: a6f69d9acb8b48d3bb114590770acc45, type: 2}
     encounter: {fileID: 11400000, guid: bd5a2e648aa94f60a683b4cb10737c64, type: 2}
-    east: {fileID: -2097619832946416524, guid: 5b267512f169c4c49853c649f47290a3, type: 3}
-    northEast: {fileID: -206670225839568205, guid: 79cb0870af2d94cce876035443e1601b, type: 3}
-    west: {fileID: 3373983171478037719, guid: 56d30c9ee06c34388bffef288d14baaf, type: 3}
-    southWest: {fileID: -1505471383403432660, guid: f1c6898686a6e4497aa4fa8aa7f06be5, type: 3}
+    east: {fileID: -2097619832946416524, guid: 142ef16a66b4c430e894ad90f4453f00, type: 3}
+    northEast: {fileID: -206670225839568205, guid: 26cc7244697094834941a3efae438ae3, type: 3}
+    west: {fileID: 3373983171478037719, guid: 0dcf76695325f4dd5803eb4be152218b, type: 3}
+    southWest: {fileID: -1505471383403432660, guid: 8f38f960be130470b88971536f0e88f3, type: 3}
     background: {fileID: 3620857774534399047, guid: 4667ab8d57d047744a001efdbe63a4b9, type: 3}
     caption: ENCONTRO 03 / FORTALEZA DO CAVALEIRO
   - definition: {fileID: 11400000, guid: 48b22cf52a887ee41a637c639f8142e8, type: 2}
@@ -253,6 +253,7 @@ MonoBehaviour:
     southWest: {fileID: -1505471383403432660, guid: eb4da79ec832cfc4ca19dca001273fc0, type: 3}
     background: {fileID: 21300000, guid: 526edec5c3f91c441ad9771ef186c552, type: 3}
     caption: "ENCONTRO 07 / CIDADELA DO REI DEM\xD4NIO"
+  characterArt: {fileID: 11400000, guid: 63bb88a2958a14567805babe51209996, type: 2}
   selectedPlayer: 1
   selectedOpponent: 3
   heroName: {fileID: 363076140}
@@ -2131,7 +2132,7 @@ PrefabInstance:
     - target: {fileID: 1708346715539073710, guid: 2419908165ce09940b1e0638b84e35bc, type: 3}
       propertyPath: m_Sprite
       value:
-      objectReference: {fileID: 3373983171478037719, guid: 251435a68642e474ab790b7da30d8861, type: 3}
+      objectReference: {fileID: 3373983171478037719, guid: 21825a00ce6594963870a072ad33fdca, type: 3}
     - target: {fileID: 1988585024445012181, guid: 2419908165ce09940b1e0638b84e35bc, type: 3}
       propertyPath: m_Name
       value: Goblin

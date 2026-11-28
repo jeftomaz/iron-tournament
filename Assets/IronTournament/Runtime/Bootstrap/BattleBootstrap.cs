@@ -110,6 +110,7 @@ namespace IronTournament.Bootstrap
             if (campaignRun == null || campaignRun.Phase != CampaignPhase.Battle)
                 throw new InvalidOperationException("An active campaign encounter is required.");
 
+            view.SetFinalEnemyPhase(campaignRun.IsFinalPhase);
             view.BeginNextEncounter(campaignRun.CurrentBattle.State.Opponent.Id);
             presenter.BeginNextEncounter(campaignRun.CurrentBattle);
         }

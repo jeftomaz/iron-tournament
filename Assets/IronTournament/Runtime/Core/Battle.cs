@@ -9,10 +9,12 @@ namespace IronTournament.Core
         public const int GuardDamage = 4;
 
         private readonly IRandomSource random;
+        private readonly int storyFuryPercent;
+        private readonly int storyPoisonDamage;
         private readonly BattleState encounterStart;
         private BattleState turnStart;
 
-        public Battle(BattleState state, IRandomSource random)
+        public Battle(BattleState state, IRandomSource random, int storyFuryPercent = 0, int storyPoisonDamage = 0)
         {
             if (state == null)
             {
@@ -29,14 +31,49 @@ namespace IronTournament.Core
                 throw new ArgumentException("The battle must start on the player turn.", nameof(state));
             }
 
+            if (storyFuryPercent != 0 && storyFuryPercent != 10 && storyFuryPercent != 20 && storyFuryPercent != 30)
+                throw new ArgumentOutOfRangeException(nameof(storyFuryPercent));
+            if (storyPoisonDamage != 0 && storyPoisonDamage != 5) throw new ArgumentOutOfRangeException(nameof(storyPoisonDamage));
+
             State = state;
             this.random = random;
+            this.storyFuryPercent = storyFuryPercent;
+            this.storyPoisonDamage = storyPoisonDamage;
             encounterStart = state.Clone();
         }
 
         public BattleState State { get; }
 
         public IReadOnlyList<AbilityId> AvailableActions => ComputeAvailableActions();
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private bool hasDevelopmentLoadout, developmentScroll, developmentHorn;
+        private int originalScrolls, originalHorns;
+
+        public void SetDevelopmentLoadout(int healthPercent, bool scroll, bool horn)
+        {
+            if (hasDevelopmentLoadout) return;
+            if (State.Round != 1 || State.Phase != BattlePhase.PlayerTurn || turnStart != null)
+                throw new InvalidOperationException("The test loadout must be set before the first action.");
+            hasDevelopmentLoadout = true;
+            developmentScroll = scroll;
+            developmentHorn = horn;
+            var hero = State.Hero;
+            originalScrolls = hero.HopeScrolls;
+            originalHorns = hero.GuardianHorns + (hero.IsGuardianArmed ? 1 : 0);
+            hero.Heal(int.MaxValue);
+            hero.TakeDamage(hero.CurrentHealth - Math.Max(1, hero.HealthAtPercent(Math.Max(1, Math.Min(100, healthPercent)))));
+            if (scroll) hero.AddHopeScroll();
+            if (horn) hero.AddGuardianHorn();
+            encounterStart.RestoreFrom(State);
+        }
+
+        public void ClearDevelopmentConsumables()
+        {
+            if (!hasDevelopmentLoadout) return;
+            State.Hero.TrimDevelopmentConsumables(originalScrolls, originalHorns);
+        }
+#endif
 
         public ActionResult Submit(AbilityId action)
         {
@@ -81,6 +118,21 @@ namespace IronTournament.Core
                         actions.Add(abilities[index].Id);
                     }
                 }
+                if (State.StoryAbilityCooldown == 0)
+                {
+                    if (State.Hero.HasIceBlast) actions.Add(AbilityId.IceBlast);
+                    if (State.Hero.HasForbiddenGuillotine) actions.Add(AbilityId.ForbiddenGuillotine);
+                }
+                if (State.AdvancedAbilityCooldown == 0 && State.Hero.HasArcaneLightning)
+                    actions.Add(AbilityId.ArcaneLightning);
+                if (State.AdvancedAbilityCooldown == 0 && State.Hero.HasSecretRiposte)
+                    actions.Add(AbilityId.SecretRiposte);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (developmentScroll && !State.Hero.HasAbility(AbilityId.UseHopeScroll) && IsAvailable(AbilityId.UseHopeScroll))
+                    actions.Add(AbilityId.UseHopeScroll);
+                if (developmentHorn && !State.Hero.HasAbility(AbilityId.ArmGuardian) && IsAvailable(AbilityId.ArmGuardian))
+                    actions.Add(AbilityId.ArmGuardian);
+#endif
             }
 
             return new ReadOnlyCollection<AbilityId>(actions);
@@ -89,7 +141,12 @@ namespace IronTournament.Core
         private bool IsAvailable(AbilityId ability)
         {
             var hero = State.Hero;
-            if (!hero.HasAbility(ability))
+            var allowed = hero.HasAbility(ability);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            allowed |= (ability == AbilityId.UseHopeScroll && developmentScroll) ||
+                (ability == AbilityId.ArmGuardian && developmentHorn);
+#endif
+            if (!allowed)
             {
                 return false;
             }
@@ -124,6 +181,7 @@ namespace IronTournament.Core
             var hero = State.Hero;
             var opponent = State.Opponent;
             events.Add(new AbilityUsedEvent(hero.Id, action));
+            State.AdvanceStoryAbilityCooldown();
             ResolveHeroAction(action, events);
             ApplyBurn(events);
             if (opponent.IsDefeated)
@@ -132,7 +190,8 @@ namespace IronTournament.Core
                 return;
             }
 
-            ResolveOpponentTurn(events);
+            if (State.OpponentStunned) State.ClearOpponentStun();
+            else ResolveOpponentTurn(events);
             if (hero.IsDefeated)
             {
                 Finish(BattlePhase.Defeat, events);
@@ -159,10 +218,26 @@ namespace IronTournament.Core
                     var outcome = AttackRules.Resolve(hero, State.Opponent, false, random);
                     Damage(hero, State.Opponent, DamageKind.Attack, outcome.Damage, outcome.IsCritical, outcome.IsPiercing, events);
                     break;
+                case AbilityId.IceBlast:
+                case AbilityId.ForbiddenGuillotine:
+                    var special = AttackRules.ResolveStoryAbility(hero, State.Opponent, action == AbilityId.IceBlast ? 80 : 50,
+                        action == AbilityId.ForbiddenGuillotine, random);
+                    Damage(hero, State.Opponent, DamageKind.Attack, special.Damage, special.IsCritical, special.IsPiercing, events);
+                    State.StartStoryAbilityCooldown();
+                    if (action == AbilityId.IceBlast) State.WeakenOpponent();
+                    break;
                 case AbilityId.Guard:
                     hero.RaiseGuard(GuardBonus(hero.Stats.Defense));
                     if (!hero.HasMirrorShield)
                         Damage(hero, State.Opponent, DamageKind.Reflection, GuardDamage, false, false, events);
+                    break;
+                case AbilityId.ArcaneLightning:
+                    var lightning = AttackRules.ResolveStoryAbility(hero, State.Opponent, 90, false, random);
+                    Damage(hero, State.Opponent, DamageKind.Attack, lightning.Damage, lightning.IsCritical, lightning.IsPiercing, events);
+                    State.StunOpponent(); State.StartAdvancedAbilityCooldown(3);
+                    break;
+                case AbilityId.SecretRiposte:
+                    State.PrepareRiposte(); State.StartAdvancedAbilityCooldown(4);
                     break;
                 case AbilityId.UseHopeScroll:
                     hero.ConsumeHopeScroll();
@@ -190,12 +265,24 @@ namespace IronTournament.Core
                 return;
             }
 
+            var furious = storyFuryPercent > 0 && (long)opponent.CurrentHealth * 100 < (long)opponent.Stats.MaximumHealth * 30;
+            var bonus = furious ? (int)((long)hero.CurrentHealth * storyFuryPercent / 100) : 0;
+            if (furious) events.Add(new AbilityUsedEvent(opponent.Id, AbilityId.Fury));
             events.Add(new AbilityUsedEvent(opponent.Id, AbilityId.BasicAttack));
-            var outcome = AttackRules.Resolve(opponent, hero, true, random);
+            var outcome = AttackRules.Resolve(opponent, hero, true, random, State.OpponentWeakened ? 30 : 100, bonus);
+            State.ClearOpponentWeakness();
+            if (State.RipostePrepared)
+            {
+                State.ClearRiposte(); events.Add(new RiposteTriggeredEvent(hero.Id));
+                Damage(hero, opponent, DamageKind.Attack, outcome.Attack, false, true, events);
+                return;
+            }
             var damage = outcome.Damage;
             if (hero.HasAmethystAmulet)
                 damage -= (int)((long)damage * random.Next(15, 76) / 100);
             StrikeHero(DamageKind.Attack, damage, outcome.IsCritical, outcome.IsPiercing, events);
+            if (storyPoisonDamage > 0 && !hero.IsDefeated)
+                StrikeHero(DamageKind.Poison, storyPoisonDamage, false, false, events);
             if (hero.HasMirrorShield && hero.GuardBonus > 0)
                 Damage(hero, opponent, DamageKind.Reflection, outcome.Attack / 2, false, false, events);
         }

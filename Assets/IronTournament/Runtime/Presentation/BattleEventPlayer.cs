@@ -28,6 +28,7 @@ namespace IronTournament.Presentation
             if (state.Hero.Id == state.Opponent.Id)
                 throw new ArgumentException("Combatant IDs must be distinct.", nameof(state));
             var effects = new List<IEnumerator>(events.Count);
+            var guarding = new HashSet<CombatantSide>();
             var restored = false;
             for (var index = 0; index < events.Count; index++)
             {
@@ -38,12 +39,13 @@ namespace IronTournament.Presentation
                         switch (ability.Ability)
                         {
                             case AbilityId.BasicAttack:
-                                effects.Add(actor.Id == CombatantId.Mage
-                                    ? AnimateSpecial(actor.Side, "Ataque mágico", "Magia", new Color(.65f, .6f, 1))
-                                    : Attack(actor.Side));
+                                effects.Add(WithSound(ability, actor.Id == CombatantId.Mage
+                                    ? AnimateMagicAttack(actor.Side)
+                                    : Attack(actor.Side)));
                                 break;
                             case AbilityId.Guard:
-                                effects.Add(Guard(actor.Side));
+                                guarding.Add(actor.Side);
+                                effects.Add(WithSound(ability, AnimateGuard(actor.Side, holdPose: true)));
                                 break;
                             case AbilityId.RevertTurn:
                             case AbilityId.RevertBattle:
@@ -56,13 +58,13 @@ namespace IronTournament.Presentation
                                 restored = true;
                                 break;
                             case AbilityId.Fury:
-                                effects.Add(AnimateSpecial(actor.Side,
+                                effects.Add(WithSound(ability, AnimateSpecial(actor.Side,
                                     actor.Side == CombatantSide.Player ? "Fúria" : "Fúria do inimigo", "Fúria",
-                                    new Color(1, .4f, .25f)));
+                                    new Color(1, .4f, .25f))));
                                 break;
                             default:
-                                effects.Add(AnimateSpecial(actor.Side, AbilityName(actor, ability.Ability),
-                                    AbilityName(actor, ability.Ability), new Color(.75f, .85f, 1)));
+                                effects.Add(WithSound(ability, AnimateSpecial(actor.Side, AbilityName(actor, ability.Ability),
+                                    AbilityName(actor, ability.Ability), new Color(.75f, .85f, 1))));
                                 break;
                         }
                         break;
@@ -71,7 +73,7 @@ namespace IronTournament.Presentation
                         var target = Participant(state, damage.Target);
                         if (damage.RemainingHealth > target.Stats.MaximumHealth)
                             throw new ArgumentOutOfRangeException(nameof(events), "Remaining health exceeds maximum health.");
-                        effects.Add(PresentDamage(damage, target.Side, target.Stats.MaximumHealth));
+                        effects.Add(PresentDamage(damage, target.Side, target.Stats.MaximumHealth, guarding.Contains(target.Side)));
                         break;
                     case HealthRestoredEvent restoredHealth:
                         var restoredTarget = Participant(state, restoredHealth.Target);
@@ -83,6 +85,9 @@ namespace IronTournament.Presentation
                     case GuardianInterceptedEvent intercepted:
                         effects.Add(AnimateSpecial(Participant(state, intercepted.ProtectedCombatant).Side,
                             "Guardião intercepta", "Guardião", new Color(.95f, .8f, .35f)));
+                        break;
+                    case RiposteTriggeredEvent riposte:
+                        effects.Add(AnimateSpecial(Participant(state, riposte.Actor).Side, "Riposta Secreta", "Desvio e contra-ataque", new Color(.75f, .85f, 1)));
                         break;
                     case BattleEndedEvent ended:
                         if (index != events.Count - 1)
@@ -96,6 +101,7 @@ namespace IronTournament.Presentation
             if (restored)
             {
                 Cancel();
+                StoryAudio.For(this).Play("Magic");
                 view.ResetCombatantFeedback();
                 hud.ShowHealth(CombatantSide.Player, state.Hero.CurrentHealth, state.Hero.Stats.MaximumHealth);
                 hud.ShowHealth(CombatantSide.Enemy, state.Opponent.CurrentHealth, state.Opponent.Stats.MaximumHealth);
@@ -160,6 +166,12 @@ namespace IronTournament.Presentation
             yield break;
         }
 
+        private IEnumerator WithSound(AbilityUsedEvent ability, IEnumerator animation)
+        {
+            StoryAudio.For(this).PlayAbility(ability.Actor, ability.Ability);
+            yield return animation;
+        }
+
         private void OnDisable() => Cancel();
 
         private void LateUpdate()
@@ -177,20 +189,25 @@ namespace IronTournament.Presentation
 
         private static string AbilityName(CombatantState actor, AbilityId ability)
         {
+            if (ability == AbilityId.ArcaneLightning) return "Relâmpago Arcano";
+            if (ability == AbilityId.SecretRiposte) return "Riposta Secreta";
             foreach (var configuration in actor.Configuration.Abilities)
                 if (configuration.Id == ability) return configuration.DisplayName;
             return ability.ToString();
         }
 
-        private IEnumerator PresentDamage(DamageDealtEvent damage, CombatantSide target, int maximumHealth)
+        private IEnumerator PresentDamage(DamageDealtEvent damage, CombatantSide target, int maximumHealth, bool guarding)
         {
+            if (damage.Amount > 0) StoryAudio.For(this).Play("Hit");
             hud.ShowHealth(target, damage.RemainingHealth, maximumHealth);
             yield return AnimateDamage(target, damage.Amount, damage.IsCritical, damage.IsPiercing,
-                damage.Kind == DamageKind.Reflection, damage.Kind == DamageKind.Fury);
+                damage.Kind == DamageKind.Reflection, damage.Kind == DamageKind.Fury,
+                guarding && damage.RemainingHealth > 0 && damage.Kind == DamageKind.Attack, guarding && damage.RemainingHealth > 0);
         }
 
         private IEnumerator PresentHealing(CombatantSide target, int amount, int current, int maximum)
         {
+            StoryAudio.For(this).Play("Heal");
             hud.ShowHealth(target, current, maximum);
             hud.SetStatus($"{amount} de vida restaurada");
             yield return AnimateSpecial(target, "", $"+{amount}", new Color(.45f, 1, .6f));
@@ -213,6 +230,11 @@ namespace IronTournament.Presentation
         {
             if (!IsPlaying) return;
             if (view != null) view.ResetCombatantFeedback();
+            if (view != null && !view.HasOutcome)
+            {
+                view.RestoreCombatantPose(CombatantSide.Player);
+                view.RestoreCombatantPose(CombatantSide.Enemy);
+            }
             if (feedback != null) feedback.gameObject.SetActive(false);
             feedbackTarget = CombatantSide.None;
             if (hud != null && !view.HasOutcome) hud.SetStatus(previousStatus);
@@ -223,6 +245,7 @@ namespace IronTournament.Presentation
 
         private IEnumerator AnimateAttack(CombatantSide actor)
         {
+            view.ShowCombatantPose(actor, CombatantAnimationState.Attack);
             hud.SetStatus(actor == CombatantSide.Player ? "Ataque do herói" : "Ataque do inimigo");
             var direction = actor == CombatantSide.Player ? new Vector2(12, 6) : new Vector2(-12, -6);
             view.SetCombatantFeedback(actor, direction / 2, Color.white);
@@ -231,16 +254,26 @@ namespace IronTournament.Presentation
             yield return new WaitForSecondsRealtime(.09f);
             view.SetCombatantFeedback(actor, Vector2.zero, Color.white);
             yield return new WaitForSecondsRealtime(.09f);
+            view.RestoreCombatantPose(actor);
         }
 
-        private IEnumerator AnimateGuard(CombatantSide actor)
+        private IEnumerator AnimateGuard(CombatantSide actor, bool holdPose = false)
         {
+            view.ShowDefensivePose(actor);
             hud.SetStatus(actor == CombatantSide.Player ? "Herói defende" : "Inimigo defende");
             ShowFeedback(actor, "Defesa", new Color32(175, 214, 240, 255));
             view.SetCombatantFeedback(actor, Vector2.zero, new Color(.6f, .8f, 1));
             yield return new WaitForSecondsRealtime(.35f);
+            if (!holdPose) view.RestoreCombatantPose(actor);
             view.SetCombatantFeedback(actor, Vector2.zero, Color.white);
             feedback.gameObject.SetActive(false);
+        }
+
+        private IEnumerator AnimateMagicAttack(CombatantSide actor)
+        {
+            view.ShowCombatantPose(actor, CombatantAnimationState.Attack);
+            yield return AnimateSpecial(actor, "Ataque mágico", "Magia", new Color(.65f, .6f, 1));
+            view.RestoreCombatantPose(actor);
         }
 
         private IEnumerator AnimateSpecial(CombatantSide actor, string status, string message, Color color)
@@ -253,8 +286,11 @@ namespace IronTournament.Presentation
             feedback.gameObject.SetActive(false);
         }
 
-        private IEnumerator AnimateDamage(CombatantSide target, int amount, bool critical, bool piercing, bool reflection, bool fury)
+        private IEnumerator AnimateDamage(CombatantSide target, int amount, bool critical, bool piercing, bool reflection, bool fury,
+            bool blocked = false, bool returnToGuard = false)
         {
+            if (blocked) view.ShowDefensivePose(target);
+            else if (amount > 0) view.ShowCombatantPose(target, CombatantAnimationState.Hurt);
             var qualifiers = (critical ? " · Crítico" : "") + (piercing ? " · Penetração" : "");
             var prefix = fury ? "Fúria · " : reflection ? "Reflexão · " : "";
             hud.SetStatus($"{prefix}{amount} de dano{qualifiers}");
@@ -267,6 +303,8 @@ namespace IronTournament.Presentation
             yield return new WaitForSecondsRealtime(.12f);
             view.SetCombatantFeedback(target, Vector2.zero, Color.white);
             yield return new WaitForSecondsRealtime(.16f);
+            if (returnToGuard) view.ShowDefensivePose(target);
+            else view.RestoreCombatantPose(target);
             feedback.gameObject.SetActive(false);
         }
 

@@ -21,8 +21,9 @@ namespace IronTournament.Bootstrap
             var a = Read(".a"); var b = Read(".b");
             var best = a == null ? b : b == null || a.revision >= b.revision ? a : b;
             if (best == null) return false;
-            run = JsonUtility.FromJson<StoryRun>(best.payload);
+            run = Deserialize(best.payload);
             run.MigrateLegacyGrave();
+            run.MigrateLegacyCages();
             return true;
         }
 
@@ -54,8 +55,9 @@ namespace IronTournament.Bootstrap
                 var envelope = JsonUtility.FromJson<Envelope>(raw);
                 if (envelope == null || envelope.revision <= 0 || string.IsNullOrEmpty(envelope.payload) ||
                     envelope.checksum != Hash(envelope.payload)) throw new ArgumentException();
-                var run = JsonUtility.FromJson<StoryRun>(envelope.payload);
+                var run = Deserialize(envelope.payload);
                 if (run == null) throw new ArgumentException();
+                run.MigrateLegacyCages();
                 run.Validate();
                 if (validateContent != null && !validateContent(run)) throw new ArgumentException();
                 return envelope;
@@ -67,6 +69,14 @@ namespace IronTournament.Bootstrap
         {
             using (var sha = SHA256.Create())
                 return Convert.ToBase64String(sha.ComputeHash(Encoding.UTF8.GetBytes(value)));
+        }
+
+        private static StoryRun Deserialize(string payload)
+        {
+            var run = JsonUtility.FromJson<StoryRun>(payload);
+            if (run != null && payload.IndexOf("\"activeCrack\"", StringComparison.Ordinal) < 0) run.activeCrack = -1;
+            if (run != null && payload.IndexOf("\"activeCell\"", StringComparison.Ordinal) < 0) run.activeCell = -1;
+            return run;
         }
     }
 }

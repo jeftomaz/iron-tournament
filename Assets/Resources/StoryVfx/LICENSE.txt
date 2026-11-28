@@ -1,0 +1,6 @@
+VFX from PVFX Foundry 1.2.0 by Pixel VFX Studio (nerijs).
+Source: https://nerijs.itch.io/pvfx-foundry
+The sprite sheets and their timing metadata are dedicated to the public domain under CC0 1.0.
+License: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+anteroom-portal.png uses the project's own ephemeral_anteroom_opened_portal.gif.

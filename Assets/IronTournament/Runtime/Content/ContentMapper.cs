@@ -45,18 +45,19 @@ namespace IronTournament.Content
             var encounters = new List<EncounterConfiguration>(definition.OrderedEncounters.Count);
             foreach (var encounter in definition.OrderedEncounters)
             {
-                encounters.Add(MapEncounter(encounter));
+                encounters.Add(MapEncounter(encounter, enemyDropsOnly: true));
             }
 
             return new CampaignConfiguration(encounters, definition.FinalPhase == null ? null : MapCombatant(definition.FinalPhase));
         }
 
-        private static EncounterConfiguration MapEncounter(EncounterDefinition definition)
+        private static EncounterConfiguration MapEncounter(EncounterDefinition definition, bool enemyDropsOnly = false)
         {
             var drops = new List<ItemConfiguration>(definition.DropPool.Count);
             foreach (var drop in definition.DropPool)
             {
-                drops.Add(MapItem(drop));
+                var item = MapItem(drop);
+                if (!enemyDropsOnly || item.IsEnemyDrop) drops.Add(item);
             }
 
             return new EncounterConfiguration(
