@@ -219,8 +219,61 @@ namespace IronTournament.Editor
             content.libraryScenes = Array.ConvertAll(new[] { "live_library_corridor_entrance", "live_library_center", "live_library_book_stand_close_up",
                 "live_library_table", "live_library_corridor_exit", "live_library_diary_closed", "live_library_key_yellow", "live_library_clothes_blooded",
                 "live_library_bestiary_closed", "live_library_key_green", "live_library_book_stand" }, name => LargestSprite("Assets/IronTournament/Art/Backgrounds_new/live_library/" + name + ".png"));
+            SetFinaleArt(content);
             EditorUtility.SetDirty(content); AssetDatabase.SaveAssets();
         }
+
+        public static void PrepareFinale()
+        {
+            AssetDatabase.Refresh();
+            var content = Load<StoryContent>(Data + "StoryProof.asset");
+            SetFinaleArt(content);
+            EditorUtility.SetDirty(content);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void SetFinaleArt(StoryContent content)
+        {
+            const string art = "Assets/IronTournament/Art/";
+            const string passage = art + "Backgrounds_new/passage_dimension/";
+            const string den = art + "Backgrounds_new/death_den/";
+            const string characters = art + "Characters/";
+            content.towerPortalHand = Import("portal_skeleton_hand", true, Tower);
+            content.passageFrontal = Import("floating_island_frontal", false, passage);
+            content.passageArena = Import("floating_island_isometric", false, passage);
+            content.deathDenAnteroom = Import("demon_king_anteroom", false, den);
+            content.deathDenCorridor = Import("demon_king_room_corridor", false, den);
+            content.deathDenWhole = Import("demon_king_room_center_whole", false, den);
+            content.deathDenCracked = Import("demon_king_room_center_cracked", false, den);
+            content.deathDenDimension = Import("demon_king_room_center_dimension", false, den);
+            content.hoodedStatue = Import("hooded_statue", true, den);
+            content.finalFlask = Import("last_healing_potion", true, den);
+            content.deathDenFire = Import("fire_small", true, den);
+            content.deathDenSoul = Import("lost_soul", true, den);
+            content.deathDenMark = Import("black_mark", true, den);
+            content.deathDenRock = Import("fragment_medium", false, den + "rock_fragments/");
+            content.projectionCloseUp = LargestSprite(characters + "Mortal_Projection/mortal_projection_close_up.png");
+            content.projectionLeftHand = CharacterPose("Mortal_Projection/Left_hand/Idle", "south-west");
+            content.projectionRightHand = CharacterPose("Mortal_Projection/Right_Hand/Idle", "south-west");
+            content.lionCloseUp = LargestSprite(characters + "DemonKing/Statues/Lion/statue_lion_close_up.png");
+            content.lambCloseUp = LargestSprite(characters + "DemonKing/Statues/Lamb/statue_lamb_close_up.png");
+            content.eagleCloseUp = LargestSprite(characters + "DemonKing/Statues/Eagle/statue_eagle_close_up.png");
+            content.kingCloseUp = LargestSprite(characters + "DemonKing/Static/demon_king_close_up.png");
+            content.kingFinalCloseUp = LargestSprite(characters + "DemonKing_Final/demon_king_final_close_up.png");
+            content.passageSkeletonFront = Existing("Skeleton", "south");
+            content.passageSkeletonSide = Existing("Skeleton", "west");
+            content.combatantArt = content.combatantArt.Where(artSet => (int)artSet.id < (int)CombatantId.MortalProjection)
+                .Concat(new[]
+                {
+                    FinaleArt(CombatantId.MortalProjection, "Mortal_Projection/Skull"),
+                    FinaleArt(CombatantId.LionStatue, "DemonKing/Statues/Lion"),
+                    FinaleArt(CombatantId.LambStatue, "DemonKing/Statues/Lamb", "Defending/rotations"),
+                    FinaleArt(CombatantId.EagleStatue, "DemonKing/Statues/Eagle", "Screaming/rotations")
+                }).ToArray();
+        }
+
+        private static CombatantArt FinaleArt(CombatantId id, string root, string defend = null) =>
+            CombatArt(id, 0, root, "Idle/rotations", "Idle/rotations", "Attacking/rotations", "Wounded/rotations", "Dead/rotations", defend);
 
         private static Sprite CharacterPose(string characterAndState, string direction) => Load<Sprite>($"Assets/IronTournament/Art/Characters/{characterAndState}/rotations/{direction}.png");
         private static Sprite TowerPainting(string name) => LargestSprite(Tower + "paintings/painting_" + name + ".png");

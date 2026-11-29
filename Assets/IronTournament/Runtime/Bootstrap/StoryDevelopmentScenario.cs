@@ -32,6 +32,10 @@ namespace IronTournament.Bootstrap
             StoryPage.BridgeCage or StoryPage.LibraryShelf => 7,
             StoryPage.Courtyard or StoryPage.BridgeFall or StoryPage.AnteroomAfterLibrary => 2,
             StoryPage.MindMaze => 13,
+            StoryPage.FinaleBattle => 7,
+            StoryPage.FinaleIntro => 5,
+            StoryPage.FinaleReward => 4,
+            StoryPage.FinaleDialogue or StoryPage.FinaleCard => 2,
             _ => 1
         };
 
@@ -71,10 +75,16 @@ namespace IronTournament.Bootstrap
             (StoryPage.GuardianQuestions, "Perguntas da Máscara"), (StoryPage.GuardianJudgment, "Julgamento da Máscara"),
             (StoryPage.GuardianBattle, "Combate · Guardião"), (StoryPage.GuardianAfter, "Após o Guardião"),
             (StoryPage.TreasureExplore, "Câmara das Relíquias"), (StoryPage.TreasureFinished, "Escadaria das Relíquias"),
-            (StoryPage.TowerEntrance, "Base da torre"), (StoryPage.TowerPuzzle, "Quadros da torre"), (StoryPage.TowerPortal, "Portal da torre")
+            (StoryPage.TowerEntrance, "Base da torre"), (StoryPage.TowerPuzzle, "Quadros da torre"), (StoryPage.TowerPortal, "Portal da torre"),
+            (StoryPage.PassageIntro, "Dimensão Passagem"), (StoryPage.PassageThreat, "Ameaça da Projeção Mortal"),
+            (StoryPage.PassageVictory, "Após a Projeção Mortal"), (StoryPage.TowerReturn, "Retorno à torre"),
+            (StoryPage.DeathDenChapter, "Capítulo V"), (StoryPage.DeathDenAnteroom, "Antecâmara do Recanto"),
+            (StoryPage.DeathDenCorridor, "Corredor do Recanto"), (StoryPage.FinaleIntro, "Diálogo no Recanto"),
+            (StoryPage.FinaleBattle, "Combate final"), (StoryPage.FinaleReward, "Saque do Recanto"),
+            (StoryPage.FinaleDialogue, "Desfecho"), (StoryPage.FinaleCard, "O Fim?")
         };
 
-        internal bool AtTower => Page is StoryPage.TowerEntrance or StoryPage.TowerPuzzle or StoryPage.TowerPortal;
+        internal bool AtTower => Page >= StoryPage.TowerEntrance;
         internal bool Shared => Page >= StoryPage.ReunificationEntrance && Page <= StoryPage.TreasureFinished || AtTower;
         internal bool IsPrisonRoute => Shared ? PrisonRoute : Page == StoryPage.BridgeFall || Page >= StoryPage.LakeOfTears && Page <= StoryPage.DevourerAfter;
         internal bool HasBridge => Page >= StoryPage.Bridge;
@@ -103,7 +113,8 @@ namespace IronTournament.Bootstrap
         {
             var run = BuildCheckpoint(content);
             int SetHealth(int hp) => hp == 0 ? 0 : Math.Max(1, hp * Health / 100);
-            if (run.guardianDefeated && !run.bridgeFell) run.guardianHealth = SetHealth(run.guardianHealth);
+            if (run.page >= StoryPage.PassageIntro) run.finaleHealth = SetHealth(run.finaleHealth);
+            else if (run.guardianDefeated && !run.bridgeFell) run.guardianHealth = SetHealth(run.guardianHealth);
             else if (run.vampireAppeared) run.vampireHealth = SetHealth(run.vampireHealth);
             else if (run.mazeStarted) run.mazeHealth = SetHealth(run.mazeHealth);
             else if (run.specterDefeated) run.specterHealth = SetHealth(run.specterHealth);
@@ -277,7 +288,7 @@ namespace IronTournament.Bootstrap
                 return run;
             }
             run.OpenTreasureWithGoldKey();
-            return BuildTreasure(run);
+            return BuildTreasure(run, content);
         }
 
         private StoryRun BuildPrisonRoute(StoryRun run, StoryContent content, CombatantConfiguration hero,
@@ -378,10 +389,10 @@ namespace IronTournament.Bootstrap
             run.ReturnToPrisonAfterDevourer();
             if (Page == StoryPage.SoulsCell) { run.EnterPrisonCell(4); return run; }
             run.LeaveSoulsPrison();
-            return BuildTreasure(run);
+            return BuildTreasure(run, content);
         }
 
-        private StoryRun BuildTreasure(StoryRun run)
+        private StoryRun BuildTreasure(StoryRun run, StoryContent content)
         {
             if (Page == StoryPage.ReunificationEntrance) return run;
             run.EnterTreasureRoom();
@@ -411,6 +422,25 @@ namespace IronTournament.Bootstrap
             if (AtTower) run.EnterTower();
             if (Page == StoryPage.TowerPuzzle) run.BeginTowerPuzzle();
             if (Page == StoryPage.TowerPortal) return At(run, Page);
+            if (Page >= StoryPage.PassageIntro)
+            {
+                At(run, StoryPage.TowerPortal);
+                StoryFinale.Enter(run, StoryProofController.FinaleEntryHero(run, content), false);
+                run.finaleStage = Page switch
+                {
+                    StoryPage.PassageIntro => 0,
+                    StoryPage.PassageThreat => 1,
+                    StoryPage.FinaleBattle => Variant,
+                    StoryPage.FinaleIntro or StoryPage.FinaleReward => Variant + 2,
+                    StoryPage.FinaleDialogue or StoryPage.FinaleCard => Variant == 0 ? 2 : 6,
+                    _ => 2
+                };
+                var pool = ContentMapper.BuildEncounter(content.goblin).DropPool;
+                for (var stage = 2; stage < run.finaleStage; stage++)
+                    run.finaleRewards[stage - 2] = StoryFinale.Rewards(run, pool, stage)[0].Id;
+                run.finaleWon = (Page is StoryPage.FinaleDialogue or StoryPage.FinaleCard) && Variant == 1;
+                return At(run, Page);
+            }
             return run;
         }
     }

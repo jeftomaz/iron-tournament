@@ -174,8 +174,8 @@ namespace IronTournament.Presentation.Tests
             Assert.That(store.TryLoad(out saved), Is.True);
             Assert.That(saved.towerLayout, Is.EqualTo(initial));
 
-            // The first floor's right turn sets rotations [1, 2, 0, 2, 0].
-            run.towerLayout = 1 + 2 * 3 + 2 * 27;
+            // The first floor's right turn sets rotations [1, 0, 0, 2, 0].
+            run.towerLayout = 1 + 2 * 27;
             Assert.That(store.Save(run), Is.True);
             Click("Menu");
             Click("Continuar");
@@ -186,7 +186,7 @@ namespace IronTournament.Presentation.Tests
             Assert.That(tower.GetComponentsInChildren<Button>().All(button => !button.interactable), Is.True);
             yield return null;
             Assert.That(tower.Find("TowerRow1/TowerPaintingWrap"), Is.Not.Null);
-            Assert.That(tower.Find("TowerRow2/TowerPaintingWrap"), Is.Not.Null);
+            Assert.That(tower.Find("TowerRow2/TowerPaintingWrap"), Is.Null);
             Assert.That(tower.Find("TowerRow3/TowerPaintingWrap"), Is.Null);
             Assert.That(tower.Find("TowerRow4/TowerPaintingWrap"), Is.Not.Null);
             Assert.That(tower.Find("TowerRow5/TowerPaintingWrap"), Is.Null);
@@ -195,10 +195,83 @@ namespace IronTournament.Presentation.Tests
             Assert.That(view.SceneArea, Is.Not.SameAs(tower));
             Assert.That(view.SceneArea.Find("violet-glow"), Is.Not.Null);
             Assert.That(view.SceneArea.GetComponentsInChildren<Button>(), Is.Empty);
+            var solvedPaintings = new[]
+            {
+                new[] { content.towerStar, content.towerHorizontal, content.towerStar },
+                new[] { content.towerDiagonal, content.towerLion, content.towerDiagonal },
+                new[] { content.towerVertical, content.towerLamb, content.towerVertical },
+                new[] { content.towerDiagonal, content.towerEagle, content.towerDiagonal },
+                new[] { content.towerStar, content.towerHorizontal, content.towerStar }
+            };
+            for (var floor = 0; floor < solvedPaintings.Length; floor++)
+            {
+                var row = view.SceneArea.Find($"TowerRow{floor + 1}").GetComponentsInChildren<Image>();
+                Assert.That(row.Select(image => image.sprite), Is.EqualTo(solvedPaintings[floor]));
+                Assert.That(row.Select(image => image.transform.localScale.x < 0),
+                    Is.EqualTo(new[] { floor == 1, false, floor == 3 }));
+            }
             Click("Menu");
             Click("Continuar");
             Assert.That(controller.Run.page, Is.EqualTo(StoryPage.TowerPortal));
             Assert.That(view.SceneArea.Find("violet-glow"), Is.Not.Null);
+            Click("Continuar");
+            deadline = Time.realtimeSinceStartup + 3;
+            while (controller.Run.page == StoryPage.TowerPortal && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(controller.Run.page, Is.EqualTo(StoryPage.PassageIntro));
+            Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(content.passageFrontal));
+            Assert.That(store.TryLoad(out saved), Is.True);
+            Assert.That(saved.page, Is.EqualTo(StoryPage.PassageIntro));
+        }
+
+        [UnityTest]
+        public IEnumerator FinaleResumesTheFlaskChoiceAndClosesAtTheMainMenu()
+        {
+            yield return Load();
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var settingsType = typeof(StoryProofController).Assembly.GetType("IronTournament.Bootstrap.StoryDevelopmentScenario");
+            var settings = Activator.CreateInstance(settingsType, true);
+            var content = AssetDatabase.LoadAssetAtPath<StoryContent>("Assets/IronTournament/Content/Story/StoryProof.asset");
+            var store = new StorySaveStore(Prefix);
+            void Open(StoryPage page)
+            {
+                settingsType.GetField("Page", instance).SetValue(settings, page);
+                var run = (StoryRun)settingsType.GetMethod("Build", instance).Invoke(settings, new object[] { content });
+                Assert.That(store.Save(run), Is.True);
+                typeof(StoryProofController).GetMethod("Home", instance).Invoke(controller, null);
+                Click("Continuar");
+            }
+
+            Open(StoryPage.DeathDenAnteroom);
+            Click("Frasco 1");
+            Assert.That(controller.Run.finaleFlask, Is.EqualTo(1));
+            Click("Menu");
+            Click("Continuar");
+            Assert.That(controller.Run.finaleFlask, Is.EqualTo(1));
+            Assert.That(view.SceneArea.GetComponentsInChildren<Button>().Any(button => button.name.StartsWith("Frasco")), Is.False);
+            Click("Atravessar a porta");
+            Assert.That(controller.Run.page, Is.EqualTo(StoryPage.DeathDenCorridor));
+
+            settingsType.GetField("Health", instance).SetValue(settings, 1);
+            settingsType.GetField("Variant", instance).SetValue(settings, 2);
+            Open(StoryPage.FinaleBattle);
+            controller.SubmitBattle(AbilityId.BasicAttack);
+            var deadline = Time.realtimeSinceStartup + 5;
+            while ((!view.GetComponentsInChildren<Button>().Any(button => button.name == "Continuar" && button.interactable) ||
+                controller.Run.page != StoryPage.FinaleDialogue) && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(controller.Run.page, Is.EqualTo(StoryPage.FinaleDialogue));
+            Assert.That(controller.Run.finaleWon, Is.False);
+            for (var i = 0; i < content.Dialogue("kingWins").Length; i++) Click("Continuar");
+
+            deadline = Time.realtimeSinceStartup + 6;
+            while (!view.GetComponentsInChildren<Button>().Any(button => button.name == "Menu principal") &&
+                Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(view.SceneArea.GetComponentsInChildren<Text>().Any(label => label.text == "O Fim?"), Is.True);
+            Click("Menu principal");
+            Assert.That(store.TryLoad(out var finished), Is.True);
+            Assert.That(finished.finaleClosed, Is.True);
+            Assert.That(finished.secondCampaign, Is.False);
+            Assert.That(view.GetComponentsInChildren<Button>().Any(button => button.name == "Escolher protagonista"), Is.True);
         }
 
         [UnityTest]

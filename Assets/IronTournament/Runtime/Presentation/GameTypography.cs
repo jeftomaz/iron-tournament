@@ -11,7 +11,7 @@ namespace IronTournament.Presentation
         private static GameObject focusedObject;
         private static Outline focusedOutline;
 
-        public static Font Readable => readable ??= Resources.Load<Font>("StoryFonts/Inter-Regular");
+        public static Font Readable => readable ??= Resources.Load<Font>("StoryFonts/AlegreyaSans-Medium") ?? Resources.Load<Font>("StoryFonts/Inter-Regular");
         public static Font Logo => logo ??= Resources.Load<Font>("StoryFonts/Deutsch");
         public static bool Large => PlayerPrefs.GetInt(PreferenceKey, 0) == 1;
         public static string SizeControlLabel => Large ? "Texto grande · ligado" : "Texto grande · desligado";

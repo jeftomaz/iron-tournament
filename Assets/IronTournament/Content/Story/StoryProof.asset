@@ -55,7 +55,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 92371475bd3245f592709db5a750d032, type: 3}
   - {fileID: 21300000, guid: 5c0279a6bff8e4a28a6106222125aaba, type: 3}
   - {fileID: 21300000, guid: ff4b4289931644c50b436fb481239196, type: 3}
-  cageCrow: {fileID: 21300000, guid: 3bd6177ad6274e0ba81d96684663877b, type: 3}
   cagesCollected:
   - {fileID: 21300000, guid: 1c194f35b2bd4eb590190108a37fe0d2, type: 3}
   - {fileID: 21300000, guid: 06c099dfb566c49b1aeab4a498c2f0d0, type: 3}
@@ -65,6 +64,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 92371475bd3245f592709db5a750d032, type: 3}
   - {fileID: 0}
   - {fileID: 0}
+  cageCrow: {fileID: 21300000, guid: 3bd6177ad6274e0ba81d96684663877b, type: 3}
   courtyard: {fileID: 21300000, guid: 8c72e198800644d199787cd008e0b6e9, type: 3}
   courtyardEntrance: {fileID: 21300000, guid: 641d3c01e634449e2b3e91029bb29977, type: 3}
   courtyardStatue: {fileID: 21300000, guid: 85f53cc6694c647e09838d1ea988f352, type: 3}
@@ -184,6 +184,30 @@ MonoBehaviour:
   - {fileID: 4421148616319043893, guid: 302e97e3bc0e1464b864b85a007e084f, type: 3}
   towerArch: {fileID: 21300000, guid: 7246dd1aa92240a088c6b88e54901520, type: 3}
   towerWall: {fileID: -7609703829202456363, guid: f0ec70765efd4956bd6c39b0e7da36aa, type: 3}
+  towerPortalHand: {fileID: 21300000, guid: 4c1a5d8907c9d4dfca444d6304cf9b9e, type: 2}
+  passageFrontal: {fileID: 21300000, guid: 5e19b9dbeb0a74f6a9156d49a0adb8d3, type: 3}
+  passageArena: {fileID: 21300000, guid: 1ade28afd1da74a5aa49028545b03f7a, type: 3}
+  projectionCloseUp: {fileID: -3905508307681374981, guid: b1010c853ec654e4caadfc91abbc78c2, type: 3}
+  projectionLeftHand: {fileID: -1505471383403432660, guid: 968c0713b8ebc42f891c958ecb27f516, type: 3}
+  projectionRightHand: {fileID: -1505471383403432660, guid: a10478c877da94484b43d6b0406f6e55, type: 3}
+  deathDenAnteroom: {fileID: 21300000, guid: 0d5aeb3abf6ed4573820c6f449313ddd, type: 3}
+  deathDenCorridor: {fileID: 21300000, guid: 9a64d97a6b6134fc0b391bab8c4d39c0, type: 3}
+  deathDenWhole: {fileID: 21300000, guid: aa7332489eb014a9fab4f182dcd4519c, type: 3}
+  deathDenCracked: {fileID: 21300000, guid: 994a68c722590479199a91a7fd6dffce, type: 3}
+  deathDenDimension: {fileID: 21300000, guid: f6c1200c92de24a328dec5197270f360, type: 3}
+  hoodedStatue: {fileID: 21300000, guid: b7957f0b987574d41bdda5a458b71fff, type: 2}
+  finalFlask: {fileID: 21300000, guid: dc65fd277eccc4e6aa93fb7bd82ea57b, type: 2}
+  deathDenFire: {fileID: 21300000, guid: 748021fd75d594ac88bac2a63efab946, type: 2}
+  deathDenSoul: {fileID: 21300000, guid: 1e00ebde3badc4d30988601442f6f5d9, type: 2}
+  deathDenMark: {fileID: 21300000, guid: 91e7def4fad9c44f886f1e80429e171b, type: 2}
+  deathDenRock: {fileID: 21300000, guid: 879c8688cec3445e4a80f7e93d940eb1, type: 3}
+  lionCloseUp: {fileID: 7233713028816257117, guid: f1a536d56cb054ee293f86be8fd09525, type: 3}
+  lambCloseUp: {fileID: -2493727689457668489, guid: a0d91bb0fc2e146c5b96ba111ed53b9c, type: 3}
+  eagleCloseUp: {fileID: 1034313898530830542, guid: 47986d484981146a3892a00264338375, type: 3}
+  kingCloseUp: {fileID: -6395798716086424857, guid: ace389bd3a55d4f6fb1095c03f58a1ae, type: 3}
+  kingFinalCloseUp: {fileID: -3720336899341425259, guid: b4b2d86d384aa4d58ae53e40a2e80d58, type: 3}
+  passageSkeletonFront: {fileID: 2324236343598682440, guid: 05afdf678bef3423eaa04ca4ed13b0f8, type: 3}
+  passageSkeletonSide: {fileID: 3373983171478037719, guid: cc63d9831826b438ea4fb0a3d8357007, type: 3}
   towerStar: {fileID: -6140248920131933368, guid: 9fe96e4e24bee4380ae9c52fbd831211, type: 3}
   towerVertical: {fileID: -6970380607770026515, guid: 867b227a164104c6aa13852c925668d0, type: 3}
   towerHorizontal: {fileID: 8355013191451315895, guid: b17c88bfd9553490dab558e03f1cf47f, type: 3}
@@ -316,6 +340,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: fce353d28c5084496ab0dd10481355f3, type: 3}
     - {fileID: -1505471383403432660, guid: 5104731f8c84a41d7acf11f15d2a02c1, type: 3}
     defend: []
+    falling: []
   - id: 12
     equipment: 0
     idle:
@@ -338,6 +363,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 43428646cab3141408546677b79f0cc3, type: 3}
     - {fileID: -1505471383403432660, guid: 3286314d126ae4f75915a4f1ab317080, type: 3}
     defend: []
+    falling: []
   - id: 11
     equipment: 0
     idle:
@@ -360,6 +386,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 8928d7d7e60314cf387c69a5d7f2508b, type: 3}
     - {fileID: -1505471383403432660, guid: 0b42bf6d7f6ce4ac2bd73a2c3edf936a, type: 3}
     defend: []
+    falling: []
   - id: 10
     equipment: 0
     idle:
@@ -382,6 +409,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: dff313bafe3f04a10a68e7236f86c9c3, type: 3}
     - {fileID: -1505471383403432660, guid: 352b61f3b3d434c50865fdab4031f1eb, type: 3}
     defend: []
+    falling: []
   - id: 1
     equipment: 0
     idle:
@@ -572,6 +600,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 611ec56d65664c76b7ff6f8f9f97158f, type: 3}
     - {fileID: -1505471383403432660, guid: 710f0cf5f4b847928fd09936ec317a09, type: 3}
     defend: []
+    falling: []
   - id: 4
     equipment: 0
     idle:
@@ -594,6 +623,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 3eb59524ff9a5411b8dd600ca1b29441, type: 3}
     - {fileID: -1505471383403432660, guid: 2353f5406fc6f41b4a2ba9672c9eda9c, type: 3}
     defend: []
+    falling: []
   - id: 5
     equipment: 0
     idle:
@@ -616,6 +646,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 41575c7f9520546e0a932b2abad4da17, type: 3}
     - {fileID: -1505471383403432660, guid: 5bc52beb96ead49e08fe3efc94d077fa, type: 3}
     defend: []
+    falling: []
   - id: 6
     equipment: 0
     idle:
@@ -638,6 +669,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 829e33f3b8b4240b9b243d22d07ef14b, type: 3}
     - {fileID: -1505471383403432660, guid: 3f52c792ad9104ebe8ea66714e4f9d03, type: 3}
     defend: []
+    falling: []
   - id: 7
     equipment: 0
     idle:
@@ -660,6 +692,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 5e4cf40530dea483180013c2aeabf866, type: 3}
     - {fileID: -1505471383403432660, guid: 8a01479f018624ad68d343410247b30c, type: 3}
     defend: []
+    falling: []
   - id: 8
     equipment: 0
     idle:
@@ -682,6 +715,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 650ff8dd8f6104e5aa0eb89d32233ff3, type: 3}
     - {fileID: -1505471383403432660, guid: 62589e4ec646244878b842a60a9f0972, type: 3}
     defend: []
+    falling: []
   - id: 9
     equipment: 0
     idle:
@@ -704,6 +738,7 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: 6ec0d00a0be744476b0e34d653687c1a, type: 3}
     - {fileID: -1505471383403432660, guid: 51d5ee7beed6f4267bf8e8b7e9a2d1e8, type: 3}
     defend: []
+    falling: []
   - id: 9
     equipment: 4
     idle:
@@ -726,4 +761,101 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: ffba435c78ed42c289f736ea48daef10, type: 3}
     - {fileID: -1505471383403432660, guid: 07fa7cf9a80b44b593a006caa241a7ae, type: 3}
     defend: []
+    falling: []
+  - id: 17
+    equipment: 0
+    idle:
+    - {fileID: -8959435104959665722, guid: a94da94cdf17347a482d13ae6627258e, type: 3}
+    - {fileID: 4814271557941635497, guid: 0511a62256b4640d49db269b409cb456, type: 3}
+    - {fileID: -2097619832946416524, guid: a80a1548c0d804eb7a32c99be70a3fc5, type: 3}
+    - {fileID: -206670225839568205, guid: 70d5742264d8e4593970d55f06ef5ee7, type: 3}
+    - {fileID: 3373983171478037719, guid: 6cde4fadec69049c4ae05a40d0e603f1, type: 3}
+    - {fileID: -1505471383403432660, guid: 999830a9d355f4d8088bb0d1648738c4, type: 3}
+    combat:
+    - {fileID: -206670225839568205, guid: 70d5742264d8e4593970d55f06ef5ee7, type: 3}
+    - {fileID: -1505471383403432660, guid: 999830a9d355f4d8088bb0d1648738c4, type: 3}
+    attack:
+    - {fileID: -206670225839568205, guid: bdd8a27f49b7a428394f9e7fc93c6865, type: 3}
+    - {fileID: -1505471383403432660, guid: 24920a298e58f44b0b26f29d97dca7b4, type: 3}
+    hurt:
+    - {fileID: -206670225839568205, guid: 4f6bc244f5b1247f4b5518fd6cf77500, type: 3}
+    - {fileID: -1505471383403432660, guid: 9fb8275c97e484fd4b9b4301188f0a8b, type: 3}
+    down:
+    - {fileID: -206670225839568205, guid: 9343fdc6e45b24ca484eaf0c4bbe5105, type: 3}
+    - {fileID: -1505471383403432660, guid: fa744011e46464531b47794d199a638e, type: 3}
+    defend: []
+    falling: []
+  - id: 18
+    equipment: 0
+    idle:
+    - {fileID: -8959435104959665722, guid: 682badfdbaff54e94b714ca547b5f6ce, type: 3}
+    - {fileID: 4814271557941635497, guid: 7866494720d5f4aa48584904512cb84a, type: 3}
+    - {fileID: -2097619832946416524, guid: 66b357d7fe2454e91b637f4234e0e663, type: 3}
+    - {fileID: -206670225839568205, guid: a117bc4d5c66448ee85b7131c701f614, type: 3}
+    - {fileID: 3373983171478037719, guid: d804f891193cd41928c56d92f2d602ca, type: 3}
+    - {fileID: -1505471383403432660, guid: b340dd89acded43cf919fb4f41f35f19, type: 3}
+    combat:
+    - {fileID: -206670225839568205, guid: a117bc4d5c66448ee85b7131c701f614, type: 3}
+    - {fileID: -1505471383403432660, guid: b340dd89acded43cf919fb4f41f35f19, type: 3}
+    attack:
+    - {fileID: -206670225839568205, guid: 8a47d12b90bf740c4b1bb06cd2b9f4e1, type: 3}
+    - {fileID: -1505471383403432660, guid: bed615eb321bd4d338ee303c424b67c8, type: 3}
+    hurt:
+    - {fileID: -206670225839568205, guid: 0b267d29ea86248f4a82c0e11c7c0b89, type: 3}
+    - {fileID: -1505471383403432660, guid: b09402888a6bc4ffcba653fd0d8a47d5, type: 3}
+    down:
+    - {fileID: -206670225839568205, guid: 80de5549e1649420a912a556a4f5805d, type: 3}
+    - {fileID: -1505471383403432660, guid: d8e33b67ebd1f42fd90aff041636caa8, type: 3}
+    defend: []
+    falling: []
+  - id: 19
+    equipment: 0
+    idle:
+    - {fileID: -8959435104959665722, guid: 1a50a8f4f271c41f9afa8e1760860f50, type: 3}
+    - {fileID: 4814271557941635497, guid: 96977b4eceaec4381a07e143b1627f96, type: 3}
+    - {fileID: -2097619832946416524, guid: 6465bc33649b8413ba42f33504cfb4cd, type: 3}
+    - {fileID: -206670225839568205, guid: c26026469c62c4bdcb601e2155bc6c7b, type: 3}
+    - {fileID: 3373983171478037719, guid: 3da833d3c14564a68bde27fba2b20168, type: 3}
+    - {fileID: -1505471383403432660, guid: 04ea0f5af96c44e31b30f0be412183a8, type: 3}
+    combat:
+    - {fileID: -206670225839568205, guid: c26026469c62c4bdcb601e2155bc6c7b, type: 3}
+    - {fileID: -1505471383403432660, guid: 04ea0f5af96c44e31b30f0be412183a8, type: 3}
+    attack:
+    - {fileID: -206670225839568205, guid: 508fa82aa7a2d46c980d7b51df513f1b, type: 3}
+    - {fileID: -1505471383403432660, guid: 4ca8d6562e5a24bf6968219495b10097, type: 3}
+    hurt:
+    - {fileID: -206670225839568205, guid: 40ff4fc312e244d708ba8e3d0c881e63, type: 3}
+    - {fileID: -1505471383403432660, guid: 09c41d3fc0f38410da77ef856eae8bc8, type: 3}
+    down:
+    - {fileID: -206670225839568205, guid: ce604fcc6671b417f8add697d684d27e, type: 3}
+    - {fileID: -1505471383403432660, guid: ff86f36cb67d64e58859084ddf04305c, type: 3}
+    defend:
+    - {fileID: -206670225839568205, guid: ca03dec9449c04a17b50e1aa552639f8, type: 3}
+    - {fileID: -1505471383403432660, guid: b78a744f8cb7f443bbf70bf458b8397d, type: 3}
+    falling: []
+  - id: 20
+    equipment: 0
+    idle:
+    - {fileID: -8959435104959665722, guid: 3af807ab94df34088b5b7859c12ac4a5, type: 3}
+    - {fileID: 4814271557941635497, guid: 4207ae8e95b4e4ee58a3602b9c6ef2df, type: 3}
+    - {fileID: -2097619832946416524, guid: 3f0fecd75ef2f4150aec501c37104f05, type: 3}
+    - {fileID: -206670225839568205, guid: a351d6f8274a84e9bb8d48ea9f31b290, type: 3}
+    - {fileID: 3373983171478037719, guid: a154a4e396c3547cc8e077f002b260e8, type: 3}
+    - {fileID: -1505471383403432660, guid: f08014c00ece44db0979829416e19d48, type: 3}
+    combat:
+    - {fileID: -206670225839568205, guid: a351d6f8274a84e9bb8d48ea9f31b290, type: 3}
+    - {fileID: -1505471383403432660, guid: f08014c00ece44db0979829416e19d48, type: 3}
+    attack:
+    - {fileID: -206670225839568205, guid: 909acc276894547d59e3a46cfa0d64d3, type: 3}
+    - {fileID: -1505471383403432660, guid: 98ae979af02ff41f4984e464e60c827c, type: 3}
+    hurt:
+    - {fileID: -206670225839568205, guid: eba06ede51def40f4ac833072e0b123a, type: 3}
+    - {fileID: -1505471383403432660, guid: 1eb4eb41d62964623b77a3dab8ab38f7, type: 3}
+    down:
+    - {fileID: -206670225839568205, guid: 0c06bcaa3da914165902fb80a043fea2, type: 3}
+    - {fileID: -1505471383403432660, guid: f9b5ded7d750f464c9fccbb383a98b60, type: 3}
+    defend:
+    - {fileID: -206670225839568205, guid: 42d177443bd4f4b89ae2d4a5e3b76856, type: 3}
+    - {fileID: -1505471383403432660, guid: fb17ddcf9e17f4cd585f70d6e2448e3e, type: 3}
+    falling: []
   script: {fileID: 4900000, guid: c1fe8c4c0456e446c8d6c253171406ac, type: 3}

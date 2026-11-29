@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A prova narrativa inclui exploração point-and-click da vila até a abertura do portal da Torre da Perdição.
+RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A campanha narrativa inclui exploração point-and-click da Vila Maldita até o desfecho no Recanto da Morte.
 
 ## Referência
 
@@ -94,7 +94,7 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 
 ## Restrições
 
-- Encerrar a prova narrativa na abertura do portal da Torre da Perdição, antes da passagem para a Dimensão Passagem; não registrar esse trecho como campanha completa.
+- Encerrar a primeira campanha narrativa em “O Fim?” após a vitória ou derrota no Recanto, com retorno ao menu. A segunda campanha depende de roteiro finalizado.
 - Na ausência de arte própria, usar placeholder identificado com o objeto que ocupará o lugar.
 - Não instalar dependências sem aprovação.
 - Não colocar regras de combate em componentes de UI ou animação.
@@ -144,7 +144,7 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 - Continuação: floresta fria, seis túmulos, Esqueleto, carta, saque, visão do castelo e retorno opcional aos túmulos restantes. Com Cristal, o Esqueleto ocupa sozinho o túmulo vazio; sem Cristal, surge entre a 4ª e a 6ª abertura inédita, substituindo o conteúdo desse túmulo.
 - `StoryRun` valida exploração, inventário e checkpoints no `Core`; `StoryEncounter` reaproveita `Battle` e `DropTable`. A apresentação envia escolhas e reproduz eventos, sem calcular dano.
 - `StorySaveStore` mantém um checkpoint local com dois slots alternados e checksum; carregar durante combate reinicia o encontro com a mesma configuração, não o turno intermediário. No navegador, o progresso pertence à origem e ao perfil usados, sem sincronização entre dispositivos.
-- Encerrar a prova não conclui a campanha de sete encontros. A variante narrativa da segunda campanha está descrita em conteúdo/modelo, mas sua seleção automática depende da futura integração com o histórico da campanha completa.
+- A campanha narrativa e a demonstração clássica têm sequências de encontros próprias. A versão narrativa usa os atributos do Bestiário no trecho final.
 - Arte recebida é referenciada sem sobrescrever PNGs. Sprites recortados por alpha ficam em assets derivados; poses mantêm proporção. Itens usam nomes/descrições na interface enquanto sua arte específica não estiver integrada.
 - A prova usa `opening_title_image`, narração inicial sobre preto, a faixa de contexto para diálogos e descrições, com os close-ups disponíveis, barras de HP e sons; a interface usa sprites CC0.
 - Continuação autorizada: Ponte das Dores, Pátio dos Caídos, Antessala Efêmera e Salão Carnal. Caminhos ainda não definidos são bloqueados com aviso de desenvolvimento.

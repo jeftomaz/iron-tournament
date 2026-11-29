@@ -450,7 +450,7 @@ namespace IronTournament.Core
             run.Validate();
         }
 
-        private static void RestoreResources(CombatantState player, int health, int scrolls, int horns, bool armed)
+        internal static void RestoreResources(CombatantState player, int health, int scrolls, int horns, bool armed)
         {
             var availableHorns = player.GuardianHorns + (player.IsGuardianArmed ? 1 : 0);
             if (health <= 0 || health > player.Stats.MaximumHealth || scrolls > player.HopeScrolls || horns + (armed ? 1 : 0) > availableHorns)

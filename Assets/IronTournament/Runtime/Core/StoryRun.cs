@@ -14,7 +14,8 @@ namespace IronTournament.Core
         SoulsPrison, SoulsCell, PrisonerIntro, DevourerIntro, DevourerChoice, DevourerLastLine, DevourerBattle, DevourerAfter,
         ReunificationEntrance, TreasureEntrance, GuardianQuestions, GuardianJudgment, GuardianBattle, GuardianAfter, TreasureExplore, TreasureFinished,
         LibraryEntrance, Library, LibraryShelf, LibraryTable, VampireIntro, VampireBattle, VampireAfter, VampireDecision, LibraryExit, AnteroomAfterLibrary,
-        TowerEntrance, TowerPuzzle, TowerPortal }
+        TowerEntrance, TowerPuzzle, TowerPortal, PassageIntro, PassageThreat, PassageVictory, TowerReturn,
+        DeathDenChapter, DeathDenAnteroom, DeathDenCorridor, FinaleIntro, FinaleBattle, FinaleReward, FinaleDialogue, FinaleCard }
     public enum ChildFate { Saved, Dying, Dead, Absent }
     public enum GraveContent { LucyLetter, SamuelLetter, Rosary, Doll, Cat, Empty, Skeleton }
     public enum CageContent { Remains, LetterAndAmulet, RedKey, MirrorShield, Flint, BlueKey, IceBlast, ForbiddenGuillotine }
@@ -160,18 +161,21 @@ namespace IronTournament.Core
         public bool vampireGuardianArmed;
         public int guardianHealth;
         public int towerLayout;
+        public bool finaleShortcut, finaleGuardianArmed, finaleWon, finaleClosed;
+        public int finaleStage, finaleHealth, finaleScrolls, finaleHorns, finaleFlask;
+        public ItemId[] finaleRewards;
 
         public const int TowerFloorCount = 5;
         public const int TowerPaintingCount = 3;
-        private const int InitialTowerLayout = 242;
+        private const int SolvedTowerLayout = 0;
         private static readonly int[] TowerPlaces = { 1, 3, 9, 27, 81 };
         private static readonly int[,] TowerMoves =
         {
-            {  1, -1,  0, -1,  0 },
-            {  0,  1, -1,  0,  1 },
-            {  1,  0,  1,  0, -1 },
-            { -1, -1, -1,  1,  0 },
-            { -1,  0, -1,  1,  1 }
+            {  1,  0,  0, -1,  0 },
+            {  0,  1,  0,  0, -1 },
+            {  0,  0,  1,  0,  1 },
+            {  0,  0, -1,  1,  0 },
+            { -1,  0,  0,  0,  1 }
         };
 
         public void EnterTower()
@@ -187,7 +191,7 @@ namespace IronTournament.Core
         {
             if (page != StoryPage.TowerEntrance) throw new InvalidOperationException("The tower puzzle is not available.");
             Validate();
-            towerLayout = InitialTowerLayout;
+            towerLayout = ShuffleTower();
             page = StoryPage.TowerPuzzle;
         }
 
@@ -195,7 +199,17 @@ namespace IronTournament.Core
         {
             if (page != StoryPage.TowerPuzzle) throw new InvalidOperationException("The tower puzzle is not active.");
             Validate();
-            towerLayout = InitialTowerLayout;
+            towerLayout = ShuffleTower();
+        }
+
+        private int ShuffleTower()
+        {
+            var random = new SeededRandomSource(seed ^ 0x5e6bc41f);
+            var layout = SolvedTowerLayout;
+            // The five rows are independent modulo three, so each floor must be turned to undo this shuffle.
+            for (var floor = 0; floor < TowerFloorCount; floor++)
+                layout = MoveTower(layout, floor, random.Next(0, 2) == 0 ? -1 : 1);
+            return layout;
         }
 
         public int TowerRotation(int floor)
@@ -211,7 +225,7 @@ namespace IronTournament.Core
             if (direction != -1 && direction != 1) throw new ArgumentOutOfRangeException(nameof(direction));
             Validate();
             towerLayout = MoveTower(towerLayout, floor, direction);
-            if (towerLayout == 0) page = StoryPage.TowerPortal;
+            if (towerLayout == SolvedTowerLayout) page = StoryPage.TowerPortal;
         }
 
         private static int MoveTower(int layout, int floor, int direction)
@@ -1007,11 +1021,15 @@ namespace IronTournament.Core
                 if (!mazeStarted || (mazePassages & ~allowed) != 0)
                     throw new ArgumentException("Invalid maze passages.");
             }
+            var atFinale = page >= StoryPage.PassageIntro;
+            StoryFinale.ValidateCheckpoint(this, atFinale);
             var atTower = page is StoryPage.TowerEntrance or StoryPage.TowerPuzzle or StoryPage.TowerPortal;
+            var beyondTower = atFinale && !finaleShortcut;
             var afterGuardian = page is StoryPage.GuardianAfter or StoryPage.TreasureExplore or StoryPage.TreasureFinished ||
-                atTower && guardianResolved;
-            if ((page == StoryPage.TowerPuzzle ? towerLayout <= 0 || towerLayout >= TowerPlaces[^1] * TowerPaintingCount : towerLayout != 0) ||
-                (atTower && (goldKey || greenKey || dialogue != 0 || (bridgeFell ? !guardianResolved : !vampireDefeated))))
+                (atTower || beyondTower) && guardianResolved;
+            if ((page == StoryPage.TowerPuzzle ? towerLayout <= SolvedTowerLayout || towerLayout >= TowerPlaces[^1] * TowerPaintingCount : towerLayout != SolvedTowerLayout) ||
+                ((atTower || atFinale) && (goldKey || greenKey || (atTower && dialogue != 0) ||
+                    (bridgeFell ? !guardianResolved : !vampireDefeated))))
                 throw new ArgumentException("Invalid tower checkpoint.");
             var atGuardian = page == StoryPage.GuardianQuestions || page == StoryPage.GuardianJudgment || page == StoryPage.GuardianBattle || afterGuardian;
             if (guardianAnswers != null)
@@ -1022,7 +1040,7 @@ namespace IronTournament.Core
             var hasLibrary = libraryShelves != null && libraryShelves.Length != 0;
             var atLibrary = page == StoryPage.LibraryEntrance || page == StoryPage.Library || page == StoryPage.LibraryShelf || page == StoryPage.LibraryTable ||
                 page == StoryPage.VampireIntro || page == StoryPage.VampireBattle || page == StoryPage.VampireAfter || page == StoryPage.VampireDecision ||
-                page == StoryPage.LibraryExit || page == StoryPage.AnteroomAfterLibrary || (!bridgeFell && (page == StoryPage.ReunificationEntrance || page == StoryPage.TreasureEntrance || atGuardian || atTower));
+                page == StoryPage.LibraryExit || page == StoryPage.AnteroomAfterLibrary || (!bridgeFell && (page == StoryPage.ReunificationEntrance || page == StoryPage.TreasureEntrance || atGuardian || atTower || atFinale));
             if (hasLibrary)
             {
                 if (libraryShelves.Length != 7) throw new ArgumentException("Invalid library layout.");

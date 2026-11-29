@@ -188,7 +188,7 @@ namespace IronTournament.Presentation
             image.color = background == null ? Ink : Color.white;
             image.raycastTarget = false;
 
-            var chapterName = chapter == 5 ? "Capítulo IV · O Caminho para Revelação" :
+            var chapterName = chapter == 6 ? "Capítulo V · Aquele Que Traz a Noite" : chapter == 5 ? "Capítulo IV · O Caminho para Revelação" :
                 chapter == 4 ? "Capítulo III A · O Templo da Morte" : chapter == 3 ? "Capítulo III B · As Catacumbas do Desespero" :
                 chapter == 2 ? "Capítulo II · A Entrada do Abismo" : "Capítulo I · O Caminho para o Fim do Mundo";
             if (Portrait) chapterName = chapterName.Split('·')[0].TrimEnd();
@@ -1078,10 +1078,19 @@ namespace IronTournament.Presentation
             }
         }
 
-        public void SceneTitle(string message, float y = .38f)
+        public Text SceneTitle(string message, float y = .38f)
         {
             var title = Label(scene, message, .08f, y, .84f, .25f, Portrait ? 26 : 44, Gold);
             title.font = titleFont; title.alignment = TextAnchor.MiddleCenter;
+            return title;
+        }
+
+        public Image FinaleOverlay(Color color)
+        {
+            var image = Rect("FinaleOverlay", scene, 0, 0, 1, 1).gameObject.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            return image;
         }
 
         private Text Label(Transform parent, string message, float x, float y, float w, float h, int size, Color color, Font selectedFont = null)
