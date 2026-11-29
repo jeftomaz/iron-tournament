@@ -73,6 +73,16 @@ namespace IronTournament.Core.Tests
             return run;
         }
 
+        private static StoryRun TowerEntranceReady()
+        {
+            var run = GuardianReady();
+            for (var i = 0; i < run.GuardianQuestionCount; i++) run.AnswerGuardian(GuardianDisposition.Pragmatic);
+            run.AcceptGuardianPassage();
+            run.LeaveTreasureRoom();
+            run.EnterTower();
+            return run;
+        }
+
         private static StoryRun LibraryReady()
         {
             var run = HallReady();
@@ -154,18 +164,14 @@ namespace IronTournament.Core.Tests
             Assert.Throws<InvalidOperationException>(() => run.OpenTreasureWithGoldKey());
         }
 
-        [TestCase(0, new[] { 1, 2, 0, 2, 0 })]
-        [TestCase(1, new[] { 0, 1, 2, 0, 1 })]
-        [TestCase(2, new[] { 1, 0, 1, 0, 2 })]
-        [TestCase(3, new[] { 2, 2, 2, 1, 0 })]
-        [TestCase(4, new[] { 2, 0, 2, 1, 1 })]
+        [TestCase(0, new[] { 1, 0, 0, 2, 0 })]
+        [TestCase(1, new[] { 0, 1, 0, 0, 2 })]
+        [TestCase(2, new[] { 0, 0, 1, 0, 1 })]
+        [TestCase(3, new[] { 0, 0, 2, 1, 0 })]
+        [TestCase(4, new[] { 2, 0, 0, 0, 1 })]
         public void TurningAFloorAppliesItsRowAndTheReverseOpensThePortal(int floor, int[] rotations)
         {
-            var run = GuardianReady();
-            for (var i = 0; i < run.GuardianQuestionCount; i++) run.AnswerGuardian(GuardianDisposition.Pragmatic);
-            run.AcceptGuardianPassage();
-            run.LeaveTreasureRoom();
-            run.EnterTower();
+            var run = TowerEntranceReady();
             run.BeginTowerPuzzle();
             var place = 1;
             run.towerLayout = 0;
@@ -188,11 +194,7 @@ namespace IronTournament.Core.Tests
         [Test]
         public void TowerStartsFiveMovesAwayAndResetRestoresTheInitialLayout()
         {
-            var run = GuardianReady();
-            for (var i = 0; i < run.GuardianQuestionCount; i++) run.AnswerGuardian(GuardianDisposition.Pragmatic);
-            run.AcceptGuardianPassage();
-            run.LeaveTreasureRoom();
-            run.EnterTower();
+            var run = TowerEntranceReady();
             run.BeginTowerPuzzle();
             var initial = run.towerLayout;
             run.TurnTowerFloor(0, 1);
@@ -227,6 +229,136 @@ namespace IronTournament.Core.Tests
             Assert.Throws<ArgumentException>(run.Validate);
             run.towerLayout = 0;
             Assert.Throws<ArgumentException>(run.Validate);
+        }
+
+        [Test]
+        public void TowerShuffleVariesWithTheRunSeed()
+        {
+            var run = TowerEntranceReady();
+            var layouts = new System.Collections.Generic.HashSet<int>();
+            for (var seed = 0; seed < 16; seed++)
+            {
+                run.seed = seed;
+                run.page = StoryPage.TowerEntrance;
+                run.towerLayout = 0;
+                run.BeginTowerPuzzle();
+                run.Validate();
+                layouts.Add(run.towerLayout);
+            }
+            Assert.That(layouts.Count, Is.GreaterThan(1));
+        }
+
+        [Test]
+        public void PassageSkeletonsAttackInOrderAndReversionRestoresAllTargets()
+        {
+            var run = TowerEntranceReady();
+            run.page = StoryPage.TowerPortal;
+            var heroConfig = TestContent.Hero(CombatantId.Warrior, new CombatantStats(120, 80, 23),
+                AbilityId.BasicAttack, AbilityId.RevertTurn);
+            var hero = new CombatantState(heroConfig, heroConfig.BaseStats);
+            StoryFinale.Enter(run, hero, false);
+            run.page = StoryPage.FinaleBattle;
+            var skeleton = TestContent.Enemy(CombatantId.Skeleton, 50, 20, 20);
+            var battle = (Battle)StoryFinale.StartBattle(run, hero, skeleton);
+
+            var result = battle.Submit(AbilityId.BasicAttack, CombatantId.PassageSkeletonDiagonal);
+            Assert.That(result.IsAccepted, Is.True);
+            Assert.That(result.Events.OfType<AbilityUsedEvent>().Select(action => action.Actor), Is.EqualTo(new[]
+            {
+                CombatantId.Warrior, CombatantId.PassageSkeletonFront, CombatantId.PassageSkeletonSide
+            }));
+            Assert.That(battle.State.Opponents[1].IsDefeated, Is.True);
+            Assert.That(battle.Submit(AbilityId.BasicAttack, CombatantId.PassageSkeletonDiagonal).IsAccepted, Is.False);
+
+            Assert.That(battle.Submit(AbilityId.RevertTurn).IsAccepted, Is.True);
+            Assert.That(battle.State.Opponents.Select(enemy => enemy.CurrentHealth), Is.EqualTo(new[] { 50, 50, 50 }));
+            Assert.That(hero.CurrentHealth, Is.EqualTo(120));
+        }
+
+        [Test]
+        public void FinaleFlasksAreExclusiveAndTheirEffectsAreDeterministic()
+        {
+            var heroConfig = TestContent.Warrior();
+            var healed = new int[2];
+            for (var flask = 1; flask <= 2; flask++)
+            {
+                var run = TowerEntranceReady();
+                run.page = StoryPage.TowerPortal;
+                var hero = new CombatantState(heroConfig, heroConfig.BaseStats);
+                StoryFinale.Enter(run, hero, false);
+                run.page = StoryPage.DeathDenAnteroom;
+                run.finaleStage = 2;
+                run.finaleHealth = 1;
+                StoryFinale.RestoreHero(run, hero, Array.Empty<ItemConfiguration>());
+                StoryFinale.Drink(run, hero, flask);
+                Assert.That(run.finaleFlask, Is.EqualTo(flask));
+                Assert.Throws<InvalidOperationException>(() => StoryFinale.Drink(run, hero, 3 - flask));
+                healed[flask - 1] = run.finaleHealth;
+            }
+            Assert.That(healed, Is.EquivalentTo(new[] { 61, 120 }));
+        }
+
+        [Test]
+        public void FinaleKeepsRewardsAndClosesOnlyAfterTheSecondForm()
+        {
+            var run = TowerEntranceReady();
+            run.page = StoryPage.TowerPortal;
+            var heroConfig = TestContent.Hero(CombatantId.Warrior, new CombatantStats(120, 1000, 200), AbilityId.BasicAttack);
+            CombatantState Hero() => new(heroConfig, heroConfig.BaseStats);
+            var skeleton = TestContent.Enemy(CombatantId.Skeleton, 50, 20, 20);
+            var pool = new[]
+            {
+                TestContent.Item(ItemId.HealingPotion, 1), TestContent.Item(ItemId.LifeElixir, 1)
+            };
+            StoryFinale.Enter(run, Hero(), false);
+            for (var stage = 0; stage <= 6; stage++)
+            {
+                run.page = StoryPage.FinaleBattle;
+                var battle = StoryFinale.StartBattle(run, StoryFinale.RestoreHero(run, Hero(), pool), skeleton);
+                foreach (var opponent in battle.State.Opponents)
+                    Assert.That(((Battle)battle).Submit(AbilityId.BasicAttack, opponent.Id).IsAccepted, Is.True);
+                StoryFinale.RecordBattle(run, battle);
+                run.Validate();
+                if (stage is >= 2 and <= 5)
+                {
+                    Assert.That(run.page, Is.EqualTo(StoryPage.FinaleReward));
+                    var hero = StoryFinale.RestoreHero(run, Hero(), pool);
+                    var experienceWins = Math.Min(stage, 4);
+                    Assert.That(hero.Stats.Defense, Is.EqualTo(200 + 5 * experienceWins));
+                    var reward = StoryFinale.Rewards(run, pool, run.finaleStage)[0].Id;
+                    StoryFinale.TakeReward(run, hero, pool, reward);
+                    Assert.That(run.finaleRewards[stage - 2], Is.EqualTo(reward));
+                    Assert.That(run.page, Is.EqualTo(StoryPage.FinaleIntro));
+                }
+            }
+            Assert.That(run.finaleWon, Is.True);
+            Assert.That(run.page, Is.EqualTo(StoryPage.FinaleDialogue));
+            Assert.That(run.secondCampaign, Is.False);
+        }
+
+        [TestCase(5, AbilityId.DemonicSpear, AbilityId.MalignantMirror)]
+        [TestCase(6, AbilityId.BasicAttack, AbilityId.DeathReflection)]
+        public void DemonKingUsesTheAbilitiesOfHisCurrentForm(int stage, AbilityId first, AbilityId second)
+        {
+            var run = TowerEntranceReady();
+            run.page = StoryPage.TowerPortal;
+            var heroConfig = TestContent.Hero(CombatantId.Warrior, new CombatantStats(500, stage == 5 ? 74 : 121, 200), AbilityId.BasicAttack);
+            var hero = new CombatantState(heroConfig, heroConfig.BaseStats);
+            StoryFinale.Enter(run, hero, false);
+            run.page = StoryPage.FinaleBattle;
+            run.finaleStage = stage;
+            for (var i = 0; i < stage - 2; i++) run.finaleRewards[i] = ItemId.HealingPotion;
+            var battle = StoryFinale.StartBattle(run, hero, TestContent.Enemy(CombatantId.Skeleton, 50, 20, 20));
+
+            AbilityUsedEvent OpponentAction(ActionResult result) =>
+                result.Events.OfType<AbilityUsedEvent>().Single(action => action.Actor != CombatantId.Warrior);
+            var firstTurn = battle.Submit(AbilityId.BasicAttack);
+            var secondTurn = battle.Submit(AbilityId.BasicAttack);
+            Assert.That(OpponentAction(firstTurn).Ability, Is.EqualTo(first));
+            Assert.That(OpponentAction(secondTurn).Ability, Is.EqualTo(second));
+            if (stage == 5)
+                Assert.That(battle.Submit(AbilityId.BasicAttack).Events.OfType<DamageDealtEvent>()
+                    .Any(damage => damage.Target == CombatantId.Warrior && damage.Kind == DamageKind.Reflection), Is.True);
         }
 
         [TestCase(1, 10)]

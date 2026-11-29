@@ -15,7 +15,9 @@ namespace IronTournament.Core
         GreaterSpecter,
         Serpentarium,
         HumanDevourer,
-        TreasureGuardian
+        TreasureGuardian,
+        PassageSkeletonFront, PassageSkeletonDiagonal, PassageSkeletonSide, MortalProjection,
+        LionStatue, LambStatue, EagleStatue, DemonKingFinal
     }
 
     public enum CombatantSide
@@ -38,7 +40,8 @@ namespace IronTournament.Core
         IceBlast,
         ForbiddenGuillotine,
         ArcaneLightning,
-        SecretRiposte
+        SecretRiposte,
+        StatueBarrier, EagleScream, DemonicSpear, MalignantMirror, DeathReflection
     }
 
     public enum AbilityTarget

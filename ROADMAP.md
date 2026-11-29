@@ -89,7 +89,9 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 - `todo` `JL` Entregar o Pergaminho e o Chifre na cela da Prisão de Almas quando a segunda campanha estiver integrada.
 - `doing` `JT` Validar build WebGL e integrar a jornada até o encerramento da Câmara das Relíquias.
 - `done` Implementar o acesso à Torre da Perdição, o quebra-cabeça dos cinco andares e a abertura do portal.
-- `done` Fixar o início do puzzle a cinco movimentos da solução e oferecer reinício do tabuleiro.
+- `done` Aplicar a matriz de movimentos da torre e embaralhar a partir da solução, a cinco movimentos do portal, com opção de reinício.
+- `done` Completar a Dimensão Passagem e o Recanto da Morte, incluindo o atalho da Chave Ébano e os dois desfechos.
+- `todo` Implementar a segunda campanha após a finalização do roteiro.
 
 ## Melhorias futuras — não prioritárias
 
@@ -100,7 +102,7 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 - `done` Unificar a tipografia, ampliar a barra lateral no desktop e incluir a opção Texto grande.
 - `done` Aplicar a identidade visual de ferro e bronze à campanha e à demonstração clássica.
 - `todo` `JL` Definir e implementar o ataque de sucção de vida do Vampiro após atualização do roteiro.
-- `todo` `JL` Aplicar os efeitos de combate dos itens lendários nos encontros posteriores à Câmara das Relíquias.
+- `done` Aplicar os efeitos de combate dos itens lendários nos encontros posteriores à Câmara das Relíquias.
 
 - `doing` `JL` Validar os atributos atualizados e as defesas propostas para a primeira campanha no caminho principal.
 - `done` `JT` Atualizar os atributos dos assets canônicos e preservar checkpoints narrativos anteriores.

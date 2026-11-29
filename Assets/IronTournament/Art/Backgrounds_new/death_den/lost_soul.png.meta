@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: b6f5a8d89d0d1420d861ad27780d48ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3720215163177513019
+    second: lost_soul_0
+  - first:
+      213: 7134586655851649100
+    second: lost_soul_1
+  - first:
+      213: 5042063980626148835
+    second: lost_soul_2
+  - first:
+      213: -8629422825445164825
+    second: lost_soul_3
+  - first:
+      213: 5730297839450714566
+    second: lost_soul_4
+  - first:
+      213: -2188715296293698224
+    second: lost_soul_5
+  - first:
+      213: 1309462854080604627
+    second: lost_soul_6
+  - first:
+      213: 766863617640156841
+    second: lost_soul_7
+  - first:
+      213: 4183398196794041876
+    second: lost_soul_8
+  - first:
+      213: -8146333002062588276
+    second: lost_soul_9
+  - first:
+      213: 1339252153430677896
+    second: lost_soul_10
+  - first:
+      213: 7919926729136484627
+    second: lost_soul_11
+  - first:
+      213: -8744842684092760390
+    second: lost_soul_12
+  - first:
+      213: 3776044971464197893
+    second: lost_soul_13
+  - first:
+      213: 2208941413074815907
+    second: lost_soul_14
+  - first:
+      213: 5719506537671569791
+    second: lost_soul_15
+  - first:
+      213: 5870916297603741698
+    second: lost_soul_16
+  - first:
+      213: 6909645608618995985
+    second: lost_soul_17
+  - first:
+      213: -3935445925845704975
+    second: lost_soul_18
+  - first:
+      213: 5243157271777059161
+    second: lost_soul_19
+  - first:
+      213: -6062709196232096327
+    second: lost_soul_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lost_soul_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 23
+        width: 1175
+        height: 1215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30b739fafbd0a330800000000000000
+      internalID: 3720215163177513019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_1
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 1237
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48974943c4230360800000000000000
+      internalID: 7134586655851649100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_2
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 1198
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed7304f97209f540800000000000000
+      internalID: 5042063980626148835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_3
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1189
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e871b039a12e3880800000000000000
+      internalID: -8629422825445164825
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_4
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1171
+        width: 33
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1f5a9468b168f40800000000000000
+      internalID: 5730297839450714566
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_5
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 779
+        width: 72
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05543f9c80f10a1e0800000000000000
+      internalID: -2188715296293698224
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_6
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 824
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d92b0827852c2210800000000000000
+      internalID: 1309462854080604627
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_7
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 803
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aecc90b56274aa00800000000000000
+      internalID: 766863617640156841
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_8
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 760
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4162be1de7a6e0a30800000000000000
+      internalID: 4183398196794041876
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_9
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 744
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c869406bb4962fe80800000000000000
+      internalID: -8146333002062588276
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_10
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 763
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88999e5ecbaf59210800000000000000
+      internalID: 1339252153430677896
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_11
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 749
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3113d49066b39ed60800000000000000
+      internalID: 7919926729136484627
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_12
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 642
+        width: 76
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe3af539e314a680800000000000000
+      internalID: -8744842684092760390
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_13
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 731
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507060c25e4376430800000000000000
+      internalID: 3776044971464197893
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_14
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 720
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab49fff28cb7ae10800000000000000
+      internalID: 2208941413074815907
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_15
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 702
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71307c84e4cf5f40800000000000000
+      internalID: 5719506537671569791
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_16
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 594
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208f8b8644fa97150800000000000000
+      internalID: 5870916297603741698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_17
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 558
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111b299721ef3ef50800000000000000
+      internalID: 6909645608618995985
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_18
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 505
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe553508cc7269c0800000000000000
+      internalID: -3935445925845704975
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_19
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 466
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95127cd52cf63c840800000000000000
+      internalID: 5243157271777059161
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lost_soul_20
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 54
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5871e8b1eecdba0800000000000000
+      internalID: -6062709196232096327
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lost_soul_0: 3720215163177513019
+      lost_soul_1: 7134586655851649100
+      lost_soul_10: 1339252153430677896
+      lost_soul_11: 7919926729136484627
+      lost_soul_12: -8744842684092760390
+      lost_soul_13: 3776044971464197893
+      lost_soul_14: 2208941413074815907
+      lost_soul_15: 5719506537671569791
+      lost_soul_16: 5870916297603741698
+      lost_soul_17: 6909645608618995985
+      lost_soul_18: -3935445925845704975
+      lost_soul_19: 5243157271777059161
+      lost_soul_2: 5042063980626148835
+      lost_soul_20: -6062709196232096327
+      lost_soul_3: -8629422825445164825
+      lost_soul_4: 5730297839450714566
+      lost_soul_5: -2188715296293698224
+      lost_soul_6: 1309462854080604627
+      lost_soul_7: 766863617640156841
+      lost_soul_8: 4183398196794041876
+      lost_soul_9: -8146333002062588276
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -35,7 +35,9 @@ namespace IronTournament.Bootstrap
             (StoryPage.Courtyard, "Pátio, antessala e salão"),
             (StoryPage.LibraryEntrance, "Biblioteca Viva e Vampiro"),
             (StoryPage.ReunificationEntrance, "Relíquias e Máscara"),
-            (StoryPage.TowerEntrance, "Torre da Perdição")
+            (StoryPage.TowerEntrance, "Torre da Perdição"),
+            (StoryPage.PassageIntro, "Dimensão Passagem"),
+            (StoryPage.DeathDenChapter, "Recanto da Morte")
         };
         private readonly StoryDevelopmentScenario development = new StoryDevelopmentScenario();
         private bool developmentRun;
@@ -288,6 +290,10 @@ namespace IronTournament.Bootstrap
         private string DevelopmentVariant => development.Page switch
         {
             StoryPage.MindMaze => ((MazeLocation)development.Variant).ToString(),
+            StoryPage.FinaleBattle or StoryPage.FinaleIntro or StoryPage.FinaleReward =>
+                new[] { "Três esqueletos", "Projeção Mortal", "Leão", "Cordeiro", "Águia", "Rei Demônio I", "Rei Demônio II" }
+                    [development.Variant + (development.Page == StoryPage.FinaleBattle ? 0 : 2)],
+            StoryPage.FinaleDialogue or StoryPage.FinaleCard => development.Variant == 0 ? "Derrota" : "Vitória",
             StoryPage.BridgeFall => development.Variant == 0 ? "Na ponte" : "Sobre o lago",
             StoryPage.Courtyard => development.Variant == 0 ? "Chegada" : "Cavaleiro",
             StoryPage.AnteroomAfterLibrary => development.Variant == 0 ? "Estátua" : "Portas",

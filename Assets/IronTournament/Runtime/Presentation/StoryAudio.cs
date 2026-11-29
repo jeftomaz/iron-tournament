@@ -61,7 +61,9 @@ namespace IronTournament.Presentation
                 AbilityId.IceBlast or AbilityId.RevertTurn or AbilityId.RevertBattle => "Magic",
                 AbilityId.ArcaneLightning => "Lightning",
                 AbilityId.ForbiddenGuillotine => "HeavyBlade",
-                AbilityId.Fury => "Rage",
+                AbilityId.Fury or AbilityId.EagleScream => "Rage",
+                AbilityId.MalignantMirror or AbilityId.StatueBarrier => "Shield",
+                AbilityId.DemonicSpear or AbilityId.DeathReflection => "Arcane",
                 _ => null
             });
         }
@@ -70,12 +72,12 @@ namespace IronTournament.Presentation
         {
             CombatantId.Mage => "Arcane",
             CombatantId.Goblin => "GoblinAttack",
-            CombatantId.Skeleton => "SkeletonAttack",
+            CombatantId.Skeleton or CombatantId.PassageSkeletonFront or CombatantId.PassageSkeletonDiagonal or CombatantId.PassageSkeletonSide => "SkeletonAttack",
             CombatantId.Knight => "HeavyBlade",
             CombatantId.Werewolf => "WerewolfAttack",
             CombatantId.Vampire => "VampireAttack",
             CombatantId.Necromancer => "Lightning",
-            CombatantId.DemonKing => "Rage",
+            CombatantId.DemonKing or CombatantId.DemonKingFinal => "Rage",
             CombatantId.GreaterSpecter => "SpecterAttack",
             CombatantId.Serpentarium => "SerpentAttack",
             CombatantId.HumanDevourer => "DevourerAttack",

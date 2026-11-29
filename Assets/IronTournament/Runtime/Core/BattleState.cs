@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace IronTournament.Core
 {
@@ -14,35 +16,23 @@ namespace IronTournament.Core
     {
         public const int RevertChargesPerEncounter = 1;
 
-        public BattleState(CombatantState hero, CombatantState opponent)
+        private readonly CombatantState[] opponents;
+        private int opponentIndex;
+
+        public BattleState(CombatantState hero, CombatantState opponent) : this(hero, new[] { opponent }) { }
+
+        internal BattleState(CombatantState hero, CombatantState[] opponents)
         {
-            if (hero == null)
-            {
-                throw new ArgumentNullException(nameof(hero));
-            }
-
-            if (opponent == null)
-            {
-                throw new ArgumentNullException(nameof(opponent));
-            }
-
-            if (hero.Side != CombatantSide.Player)
-            {
-                throw new ArgumentException("The hero must be a player.", nameof(hero));
-            }
-
-            if (opponent.Side != CombatantSide.Enemy)
-            {
-                throw new ArgumentException("The opponent must be an enemy.", nameof(opponent));
-            }
-
-            if (hero.Id == opponent.Id)
-            {
-                throw new ArgumentException("Combatants must be distinct.", nameof(opponent));
-            }
+            if (hero == null) throw new ArgumentNullException(nameof(hero));
+            if (hero.Side != CombatantSide.Player) throw new ArgumentException("The hero must be a player.", nameof(hero));
+            if (opponents.Length == 0 || opponents.Any(opponent => opponent == null ||
+                opponent.Side != CombatantSide.Enemy || opponent.Id == hero.Id) ||
+                opponents.Select(opponent => opponent.Id).Distinct().Count() != opponents.Length)
+                throw new ArgumentException("Invalid opponents.", nameof(opponents));
 
             Hero = hero;
-            Opponent = opponent;
+            this.opponents = (CombatantState[])opponents.Clone();
+            Opponents = Array.AsReadOnly(this.opponents);
             Phase = BattlePhase.PlayerTurn;
             Round = 1;
             RevertCharges = hero.HasAbility(AbilityId.RevertTurn) || hero.HasAbility(AbilityId.RevertBattle)
@@ -53,7 +43,10 @@ namespace IronTournament.Core
         private BattleState(BattleState source)
         {
             Hero = source.Hero.Clone();
-            Opponent = source.Opponent.Clone();
+            opponents = source.opponents.Select(opponent => opponent.Clone()).ToArray();
+            Opponents = Array.AsReadOnly(opponents);
+            opponentIndex = source.opponentIndex;
+            RestoreOpponentAbilities(source);
             Phase = source.Phase;
             Round = source.Round;
             RevertCharges = source.RevertCharges;
@@ -66,7 +59,28 @@ namespace IronTournament.Core
 
         public CombatantState Hero { get; }
 
-        public CombatantState Opponent { get; }
+        public CombatantState Opponent => opponents[opponentIndex];
+        public IReadOnlyList<CombatantState> Opponents { get; }
+        internal bool OpponentsDefeated => Array.TrueForAll(opponents, opponent => opponent.IsDefeated);
+        internal void SetOpponent(int index) => opponentIndex = index;
+        internal int OpponentIndex => opponentIndex;
+
+        internal int SpecialReady, MirrorReady, BlockPercent, ReflectPercent, HeroAttackPercent = 100;
+        internal readonly Dictionary<AbilityId, int> ReceivedAbilities = new();
+        internal readonly Dictionary<AbilityId, int> ReflectedReady = new();
+
+        private void RestoreOpponentAbilities(BattleState source)
+        {
+            SpecialReady = source.SpecialReady;
+            MirrorReady = source.MirrorReady;
+            BlockPercent = source.BlockPercent;
+            ReflectPercent = source.ReflectPercent;
+            HeroAttackPercent = source.HeroAttackPercent;
+            ReceivedAbilities.Clear();
+            foreach (var entry in source.ReceivedAbilities) ReceivedAbilities.Add(entry.Key, entry.Value);
+            ReflectedReady.Clear();
+            foreach (var entry in source.ReflectedReady) ReflectedReady.Add(entry.Key, entry.Value);
+        }
 
         public BattlePhase Phase { get; private set; }
 
@@ -113,7 +127,9 @@ namespace IronTournament.Core
         internal void RestoreFrom(BattleState snapshot)
         {
             Hero.CopyFrom(snapshot.Hero);
-            Opponent.CopyFrom(snapshot.Opponent);
+            for (var i = 0; i < opponents.Length; i++) opponents[i].CopyFrom(snapshot.opponents[i]);
+            opponentIndex = snapshot.opponentIndex;
+            RestoreOpponentAbilities(snapshot);
             Phase = snapshot.Phase;
             Round = snapshot.Round;
             StoryAbilityCooldown = snapshot.StoryAbilityCooldown;

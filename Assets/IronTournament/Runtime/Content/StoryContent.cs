@@ -96,7 +96,12 @@ namespace IronTournament.Content
         public CombatantDefinition treasureGuardian;
         public CombatantDefinition vampireStory;
         public Sprite[] libraryScenes;
-        public Sprite towerArch, towerWall;
+        public Sprite towerArch, towerWall, towerPortalHand;
+        public Sprite passageFrontal, passageArena, projectionCloseUp, projectionLeftHand, projectionRightHand;
+        public Sprite deathDenAnteroom, deathDenCorridor, deathDenWhole, deathDenCracked, deathDenDimension;
+        public Sprite hoodedStatue, finalFlask, deathDenFire, deathDenSoul, deathDenMark, deathDenRock;
+        public Sprite lionCloseUp, lambCloseUp, eagleCloseUp, kingCloseUp, kingFinalCloseUp;
+        public Sprite passageSkeletonFront, passageSkeletonSide;
         public Sprite towerStar, towerVertical, towerHorizontal, towerDiagonal, towerEagle, towerLamb, towerLion;
         public Sprite village;
         public Sprite distantVillage;

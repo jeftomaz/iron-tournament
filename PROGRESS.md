@@ -1,5 +1,11 @@
 # Progresso
 
+- 2026-11-29 — Integrados o final da primeira campanha, o atalho da Chave Ébano e o retorno ao menu após “O Fim?”. Alegreya Sans Medium passa a compor os textos da interface de jogo. Passaram 203 testes EditMode, 72 PlayMode e o build WebGL, com revisão em 360 × 640 e 1280 × 720.
+
+- 2026-11-28 — Corrigidos os efeitos cruzados dos cinco andares conforme a matriz revisada. Passaram EditMode e PlayMode, com revisão dos giros e da abertura do portal em 360 × 640 e 1280 × 720.
+
+- 2026-11-28 — Atualizada a matriz da Torre da Perdição. O tabuleiro parte da moldura resolvida e recebe cinco giros sorteados pela semente da partida. Passaram 198 testes EditMode e 71 PlayMode, com revisão visual em 360 × 640 e 1280 × 720.
+
 - 2026-11-27 — Chegada e rua passaram a compartilhar o Tilemap. A prévia abre com câmera de acompanhamento e recebeu ruínas do portão, névoa e novos detalhes nos quintais e na praça. Os 71 testes PlayMode passaram, com revisão visual em 1280 × 720 e 360 × 640. O teste do Dungeon Architect depende do pacote licenciado.
 
 - 2026-11-27 — Migrado o chão da rua de Desenvolvimento para um prefab Tilemap com paleta de pedra, terra e grama. Validados a gravação pelo pincel, a atualização das bordas, os 71 testes PlayMode, as duas resoluções de referência e o build WebGL.

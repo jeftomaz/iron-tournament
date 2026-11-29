@@ -16,6 +16,93 @@
   "vampireDiary": "No começo, foi estranho. Acordei com dores pelo corpo todo, sem entender direito onde estava.\nMinha fome crescia a cada segundo.\nVi ratos correndo pelo lugar, mas consegui afastar a vontade da minha cabeça.\nTentei me distrair e li alguns dos livros. Eram tantos.\nUm dia, a porta se abriu e uma pessoa entrou.\nFiquei escondido, não sabia se estava lá atrás de mim, perdida ou em busca de algo.\nAlgumas horas se passaram e aquela pessoa continuava andando aqui, mas logo entendi que estava procurando uma saída.\nEu sabia que a única forma era por aquela porta, que nunca se abria, ou, talvez, por uma abertura no teto; a qual eu nunca poderia alcançar.\nNão demorou muito mais para eu decidir o que iria fazer. A fome era grande demais.\nAinda me lembro dela chorando, implorando por sua vida.",
   "joanaLetter": "Meu amor,\n\nNão posso mais viver dessa forma.\nDepois que nossos filhos se foram, vivemos apenas aguardando seus retornos na sombra dessa montanha amaldiçoada.\nEsse lugar já foi uma vila linda e onde eu tinha certeza que passaria os últimos dos meus dias feliz ao lado de vocês.\nAgora, tudo se foi.\nVou até o castelo tentar dar um fim nesse pesadelo, pelo bem de todos.\nRobert irá comigo. Com sua armadura, sei que ninguém será capaz de parar ele.\nKlaus ficará na vila. Se algo acontecer, vá até sua casa. Ele irá proteger todos que ficaram.\nNossos mantimentos poderão te manter bem até retornarmos.\nEspere por nós.\n\nCom amor,\n\nAdam.",
   "dialogues": [
+    { "id": "passageIntro", "lines": [
+      {"speaker": "Narrador", "text": "Você desperta numa ilha de terra suspensa no vazio. Ossadas colossais emergem da névoa, e há outras ilhas ao longe."},
+      {"speaker": "Projeção Mortal", "text": "[classe do protagonista], você já foi longe demais"},
+      {"speaker": "Protagonista", "text": "Isso significa que estou próximo do meu objetivo, criatura"},
+      {"speaker": "Projeção Mortal", "text": "Ainda acha que é capaz de enfrentar Ele?"},
+      {"speaker": "Projeção Mortal", "text": "Sua arrogância é maior do que imaginei"},
+      {"speaker": "Protagonista", "text": "Minha causa é justa."},
+      {"speaker": "Protagonista", "text": "Vencerei, nem que custe minha vida"},
+      {"speaker": "Projeção Mortal", "text": "Sábias palavras."},
+      {"speaker": "Projeção Mortal", "text": "Sua jornada acaba aqui"}
+    ] },
+    { "id": "passageThreat", "lines": [
+      {"speaker": "Projeção Mortal", "text": "[classe do protagonista] maldito! Se recusa a morrer?"},
+      {"speaker": "Protagonista", "text": "Eu já lhe disse. Minha missão ainda não está cumprida."},
+      {"speaker": "Projeção Mortal", "text": "Você fará parte do meu exército."}
+    ] },
+    { "id": "passageVictory", "lines": [
+      {"speaker": "Projeção Mortal", "text": "Arrrgghhh! [classe do protagonista], você vai pagar por sua insistência. Se é um fim doloroso que busca, assim o terá!"}
+    ] },
+    { "id": "towerReturn", "lines": [
+      {"speaker": "Leão", "text": "Você chegou mais longe do que imaginei, [classe do protagonista]"},
+      {"speaker": "Cordeiro", "text": "Sim, mesmo com tantos desafios"},
+      {"speaker": "Águia", "text": "Está pronto?"},
+      {"speaker": "Protagonista", "text": "Ainda não entendo o que vocês querem de mim."},
+      {"speaker": "Protagonista", "text": "Por que me ajudam?"},
+      {"speaker": "Cordeiro", "text": "Sua visão ainda é limitada"},
+      {"speaker": "Águia", "text": "Mas logo irá entender esse caminho que está trilhando"},
+      {"speaker": "Leão", "text": "Venha. Esperamos por você."}
+    ] },
+    { "id": "denIntro", "lines": [
+      {"speaker": "Rei Demônio", "text": "Que fim acha que sua coragem te levará, [classe do protagonista]?"},
+      {"speaker": "Protagonista", "text": "Se eu for bem sucedido, levará ao seu fim, demônio"},
+      {"speaker": "Rei Demônio", "text": "Sua coragem é admirável, especialmente para alguém prestes a encontrar seu fim."},
+      {"speaker": "Rei Demônio", "text": "Se deseja tanto assim sua morte, recebe-a de bom grado!"}
+    ] },
+    { "id": "afterLion", "lines": [
+      {"speaker": "Rei Demônio", "text": "Pronto para se render, [classe do protagonista]?"},
+      {"speaker": "Protagonista", "text": "Pensei em dizer o mesmo, demônio"},
+      {"speaker": "Rei Demônio", "text": "Vejo que sua inocência ainda não te deixa enxergar a realidade dessa situação"},
+      {"speaker": "Rei Demônio", "text": "Vou te dar mais uma chance para pensar"}
+    ] },
+    { "id": "afterLamb", "lines": [
+      {"speaker": "Rei Demônio", "text": "Sua hora se aproxima, [classe do protagonista]"},
+      {"speaker": "Rei Demônio", "text": "Podemos tornar isso menos doloroso"},
+      {"speaker": "Protagonista", "text": "Não cheguei até aqui para desistir, demônio"},
+      {"speaker": "Protagonista", "text": "Seus monstros não significam nada para mim"},
+      {"speaker": "Rei Demônio", "text": "Pois repense suas palavras"}
+    ] },
+    { "id": "afterEagle", "lines": [
+      {"speaker": "Rei Demônio", "text": "Chega! Sua insistência já me custa tempo demais!"},
+      {"speaker": "Protagonista", "text": "Eu já disse, não irei desistir. Seu fim está próximo."},
+      {"speaker": "Rei Demônio", "text": "Sua arrogância será paga com dor, [classe do protagonista]. Vou arrancar a carne de seus ossos eu mesmo!"}
+    ] },
+    { "id": "afterKing", "lines": [
+      {"speaker": "Rei Demônio", "text": "Arrgghh!!"},
+      {"speaker": "Protagonista", "text": "Finalmente mostra seu verdadeiro rosto, demônio"},
+      {"speaker": "Rei Demônio", "text": "Sim. Agora você pode ver aquele que dará fim à sua vida"},
+      {"speaker": "Rei Demônio", "text": "Suas palavras não me assustam"},
+      {"speaker": "Protagonista", "text": "Prepare-se para o seu fim"},
+      {"speaker": "Rei Demônio", "text": "Sua coragem e estupidez o levaram longe"},
+      {"speaker": "Rei Demônio", "text": "Vamos terminar isso. Até que o último caia"}
+    ] },
+    { "id": "kingWins", "lines": [
+      {"speaker": "Rei Demônio", "text": "Humano tolo"},
+      {"speaker": "Rei Demônio", "text": "Não nego que fiquei curioso do quão longe conseguiria ir, e você não me decepcionou"},
+      {"speaker": "Protagonista", "text": "Arrrghh…"},
+      {"speaker": "Protagonista", "text": "Seu fim irá chegar, demônio."},
+      {"speaker": "Rei Demônio", "text": "Ah, sim"},
+      {"speaker": "Rei Demônio", "text": "Sei bem que você não é o único que busca me destruir. Mas hoje, é você quem vai sentir a dor da derrota, [classe do protagonista]"},
+      {"speaker": "Protagonista", "text": "Acabe logo com isso"},
+      {"speaker": "Rei Demônio", "text": "Acabar?"},
+      {"speaker": "Rei Demônio", "text": "De forma alguma. Tenho planos maiores para você. Mas, até lá, vai pagar com sangue por sua insolência"}
+    ] },
+    { "id": "heroWins", "lines": [
+      {"speaker": "Rei Demônio", "text": "Arrrghh…"},
+      {"speaker": "Rei Demônio", "text": "Você não sabe o que faz, [classe do protagonista]."},
+      {"speaker": "Protagonista", "text": "Seu terror sobre essas terras termina aqui, demônio"},
+      {"speaker": "Protagonista", "text": "Tanto sofrimento, tantas vidas destruídas"},
+      {"speaker": "Rei Demônio", "text": "Sim. E ainda são poucas"},
+      {"speaker": "Rei Demônio", "text": "Se não fosse por mim"},
+      {"speaker": "Protagonista", "text": "O quê?!"},
+      {"speaker": "Protagonista", "text": "Ainda ousa ridicularizar essas pessoas? Sua morte será um livramento para esse mundo"},
+      {"speaker": "Rei Demônio", "text": "Não será"},
+      {"speaker": "Rei Demônio", "text": "Minha morte será o fim desse mundo"},
+      {"speaker": "Protagonista", "text": "Suas palavras não podem me enganar"},
+      {"speaker": "Protagonista", "text": "Morra, criatura maldita!"}
+    ] },
     { "id": "libraryExit", "lines": [
       { "speaker": "Narrador", "text": "O protagonista se vira para o corredor e caminha em direção à saída. A porta está aberta, mas não é possível ver o que há do outro lado." }
     ] },
