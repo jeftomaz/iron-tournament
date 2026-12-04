@@ -1,0 +1,1456 @@
+fileFormatVersion: 2
+guid: 6c11eb34ae3544fe099355bb76596be9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4512523221006784971
+    second: crystal_red_c5_0
+  - first:
+      213: -2213526423200797816
+    second: crystal_red_c5_1
+  - first:
+      213: 4863338768422008978
+    second: crystal_red_c5_2
+  - first:
+      213: -7476823952528052692
+    second: crystal_red_c5_3
+  - first:
+      213: 5026709261744163477
+    second: crystal_red_c5_4
+  - first:
+      213: -3250110230615167951
+    second: crystal_red_c5_5
+  - first:
+      213: -70878597829331920
+    second: crystal_red_c5_6
+  - first:
+      213: -6025613154752855088
+    second: crystal_red_c5_7
+  - first:
+      213: -1232256807257705423
+    second: crystal_red_c5_8
+  - first:
+      213: 541175677763369762
+    second: crystal_red_c5_9
+  - first:
+      213: -7829548701157152719
+    second: crystal_red_c5_10
+  - first:
+      213: -8847530894327521405
+    second: crystal_red_c5_11
+  - first:
+      213: 2452120885957358011
+    second: crystal_red_c5_12
+  - first:
+      213: -2768893760781590852
+    second: crystal_red_c5_13
+  - first:
+      213: -7193806676247797620
+    second: crystal_red_c5_14
+  - first:
+      213: -2629981602920014573
+    second: crystal_red_c5_15
+  - first:
+      213: 2582627665406919246
+    second: crystal_red_c5_16
+  - first:
+      213: 5294191892919775697
+    second: crystal_red_c5_17
+  - first:
+      213: -6661139780593386256
+    second: crystal_red_c5_18
+  - first:
+      213: 5094749350017230109
+    second: crystal_red_c5_19
+  - first:
+      213: -3516116989564360128
+    second: crystal_red_c5_20
+  - first:
+      213: -3409118401484313321
+    second: crystal_red_c5_21
+  - first:
+      213: -8644648528273262365
+    second: crystal_red_c5_22
+  - first:
+      213: -5794287399921664546
+    second: crystal_red_c5_23
+  - first:
+      213: -3351065928393898509
+    second: crystal_red_c5_24
+  - first:
+      213: -5850646987213472432
+    second: crystal_red_c5_25
+  - first:
+      213: 2402368569257518787
+    second: crystal_red_c5_26
+  - first:
+      213: -2085203329799870066
+    second: crystal_red_c5_27
+  - first:
+      213: 461212962264538417
+    second: crystal_red_c5_28
+  - first:
+      213: -4665824805889152753
+    second: crystal_red_c5_29
+  - first:
+      213: 196165116818087479
+    second: crystal_red_c5_30
+  - first:
+      213: -3800449518338319874
+    second: crystal_red_c5_31
+  - first:
+      213: 8800153044285609041
+    second: crystal_red_c5_32
+  - first:
+      213: 8154390570433542349
+    second: crystal_red_c5_33
+  - first:
+      213: -5807980740615667919
+    second: crystal_red_c5_34
+  - first:
+      213: 8577441830637722952
+    second: crystal_red_c5_35
+  - first:
+      213: 1799441259124182148
+    second: crystal_red_c5_36
+  - first:
+      213: -4142822134492951808
+    second: crystal_red_c5_37
+  - first:
+      213: -4872386422066894784
+    second: crystal_red_c5_38
+  - first:
+      213: -1778268107911096125
+    second: crystal_red_c5_39
+  - first:
+      213: -2904867039142821832
+    second: crystal_red_c5_40
+  - first:
+      213: -8793346377859296060
+    second: crystal_red_c5_41
+  - first:
+      213: -8198433193111022036
+    second: crystal_red_c5_42
+  - first:
+      213: 2202135710705028232
+    second: crystal_red_c5_43
+  - first:
+      213: 6991043031067844051
+    second: crystal_red_c5_44
+  - first:
+      213: -2170704865528886468
+    second: crystal_red_c5_45
+  - first:
+      213: -1649667267764429509
+    second: crystal_red_c5_46
+  - first:
+      213: 8569608592771914601
+    second: crystal_red_c5_47
+  - first:
+      213: -3650931583545717426
+    second: crystal_red_c5_48
+  - first:
+      213: -8386440564968672324
+    second: crystal_red_c5_49
+  - first:
+      213: 4352424299048004339
+    second: crystal_red_c5_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crystal_red_c5_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 0
+        width: 1202
+        height: 1239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc99fcc06f3bf9e30800000000000000
+      internalID: 4512523221006784971
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_1
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 789
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bec242279f741e0800000000000000
+      internalID: -2213526423200797816
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_2
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 794
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298fd22c7dc0e7340800000000000000
+      internalID: 4863338768422008978
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_3
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 763
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2eee65aa3cfc3890800000000000000
+      internalID: -7476823952528052692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_4
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 728
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a4d6fd07572c540800000000000000
+      internalID: 5026709261744163477
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 719
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ce15f07f945e2d0800000000000000
+      internalID: -3250110230615167951
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_6
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 728
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03474327a40340ff0800000000000000
+      internalID: -70878597829331920
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_7
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 717
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d30905c2c8b06ca0800000000000000
+      internalID: -6025613154752855088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_8
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 708
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134f85b66f426eee0800000000000000
+      internalID: -1232256807257705423
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_9
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 626
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22bba226964a28700800000000000000
+      internalID: 541175677763369762
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_10
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 588
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13828e360fad75390800000000000000
+      internalID: -7829548701157152719
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_11
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 579
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f50502781473580800000000000000
+      internalID: -8847530894327521405
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_12
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 553
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1fdc134fea70220800000000000000
+      internalID: 2452120885957358011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_13
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 530
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe51d77bc9e299d0800000000000000
+      internalID: -2768893760781590852
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_14
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 485
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c80aa6f31f67a2c90800000000000000
+      internalID: -7193806676247797620
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_15
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 436
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31dd3289aad608bd0800000000000000
+      internalID: -2629981602920014573
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_16
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 425
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e420da7ad2657d320800000000000000
+      internalID: 2582627665406919246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_17
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 409
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d17c3e0a7fb87940800000000000000
+      internalID: 5294191892919775697
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_18
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 409
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fcf18a69a0ee83a0800000000000000
+      internalID: -6661139780593386256
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_19
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 391
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15ed6b6a8f24b640800000000000000
+      internalID: 5094749350017230109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_20
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 385
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04aec482a3e343fc0800000000000000
+      internalID: -3516116989564360128
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_21
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 377
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71da74a40e060b0d0800000000000000
+      internalID: -3409118401484313321
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_22
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 329
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e83b2007f9080880800000000000000
+      internalID: -8644648528273262365
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_23
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 345
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eddb5292f4e869fa0800000000000000
+      internalID: -5794287399921664546
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_24
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 351
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5ca27fa4f9e71d0800000000000000
+      internalID: -3351065928393898509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_25
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 336
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d7eec20935ecea0800000000000000
+      internalID: -5850646987213472432
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_26
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 312
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c668264c7de65120800000000000000
+      internalID: 2402368569257518787
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_27
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 304
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8921d29e9edf03e0800000000000000
+      internalID: -2085203329799870066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_28
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 297
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d559ddebe866600800000000000000
+      internalID: 461212962264538417
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_29
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 288
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0965c44f09af3fb0800000000000000
+      internalID: -4665824805889152753
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_30
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 244
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ed349622be8b200800000000000000
+      internalID: 196165116818087479
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_31
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 248
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9d3a87c47124bc0800000000000000
+      internalID: -3800449518338319874
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_32
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 231
+        width: 38
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15457bd819c602a70800000000000000
+      internalID: 8800153044285609041
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_33
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 244
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc87c7e15073a2170800000000000000
+      internalID: 8154390570433542349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_34
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 233
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ffa45d948e56fa0800000000000000
+      internalID: -5807980740615667919
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_35
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 200
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ddcb456e1390770800000000000000
+      internalID: 8577441830637722952
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_36
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 216
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c47449a46e8f810800000000000000
+      internalID: 1799441259124182148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_37
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 206
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b0ce1e73db186c0800000000000000
+      internalID: -4142822134492951808
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_38
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 152
+        width: 33
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04824483d5ec16cb0800000000000000
+      internalID: -4872386422066894784
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_39
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 199
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c89d88d3925257e0800000000000000
+      internalID: -1778268107911096125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_40
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 176
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830c62c81d6dfa7d0800000000000000
+      internalID: -2904867039142821832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_41
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 182
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c49ab8fe02c7f580800000000000000
+      internalID: -8793346377859296060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_42
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 176
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2698d1b270593e80800000000000000
+      internalID: -8198433193111022036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_43
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 132
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c86cfe2ce8f8e10800000000000000
+      internalID: 2202135710705028232
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_44
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 122
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ddd44cb89c250160800000000000000
+      internalID: 6991043031067844051
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_45
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 117
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b40f9fc6b10e1e0800000000000000
+      internalID: -2170704865528886468
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_46
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 98
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ddf4b3c543b19e0800000000000000
+      internalID: -1649667267764429509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_47
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b1e448c9d5de670800000000000000
+      internalID: 8569608592771914601
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_48
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 87
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4dc0877119455dc0800000000000000
+      internalID: -3650931583545717426
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_49
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 61
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3bd1b4db06d9b80800000000000000
+      internalID: -8386440564968672324
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_red_c5_50
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 0
+        width: 58
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fae88007dae66c30800000000000000
+      internalID: 4352424299048004339
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crystal_red_c5_0: 4512523221006784971
+      crystal_red_c5_1: -2213526423200797816
+      crystal_red_c5_10: -7829548701157152719
+      crystal_red_c5_11: -8847530894327521405
+      crystal_red_c5_12: 2452120885957358011
+      crystal_red_c5_13: -2768893760781590852
+      crystal_red_c5_14: -7193806676247797620
+      crystal_red_c5_15: -2629981602920014573
+      crystal_red_c5_16: 2582627665406919246
+      crystal_red_c5_17: 5294191892919775697
+      crystal_red_c5_18: -6661139780593386256
+      crystal_red_c5_19: 5094749350017230109
+      crystal_red_c5_2: 4863338768422008978
+      crystal_red_c5_20: -3516116989564360128
+      crystal_red_c5_21: -3409118401484313321
+      crystal_red_c5_22: -8644648528273262365
+      crystal_red_c5_23: -5794287399921664546
+      crystal_red_c5_24: -3351065928393898509
+      crystal_red_c5_25: -5850646987213472432
+      crystal_red_c5_26: 2402368569257518787
+      crystal_red_c5_27: -2085203329799870066
+      crystal_red_c5_28: 461212962264538417
+      crystal_red_c5_29: -4665824805889152753
+      crystal_red_c5_3: -7476823952528052692
+      crystal_red_c5_30: 196165116818087479
+      crystal_red_c5_31: -3800449518338319874
+      crystal_red_c5_32: 8800153044285609041
+      crystal_red_c5_33: 8154390570433542349
+      crystal_red_c5_34: -5807980740615667919
+      crystal_red_c5_35: 8577441830637722952
+      crystal_red_c5_36: 1799441259124182148
+      crystal_red_c5_37: -4142822134492951808
+      crystal_red_c5_38: -4872386422066894784
+      crystal_red_c5_39: -1778268107911096125
+      crystal_red_c5_4: 5026709261744163477
+      crystal_red_c5_40: -2904867039142821832
+      crystal_red_c5_41: -8793346377859296060
+      crystal_red_c5_42: -8198433193111022036
+      crystal_red_c5_43: 2202135710705028232
+      crystal_red_c5_44: 6991043031067844051
+      crystal_red_c5_45: -2170704865528886468
+      crystal_red_c5_46: -1649667267764429509
+      crystal_red_c5_47: 8569608592771914601
+      crystal_red_c5_48: -3650931583545717426
+      crystal_red_c5_49: -8386440564968672324
+      crystal_red_c5_5: -3250110230615167951
+      crystal_red_c5_50: 4352424299048004339
+      crystal_red_c5_6: -70878597829331920
+      crystal_red_c5_7: -6025613154752855088
+      crystal_red_c5_8: -1232256807257705423
+      crystal_red_c5_9: 541175677763369762
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

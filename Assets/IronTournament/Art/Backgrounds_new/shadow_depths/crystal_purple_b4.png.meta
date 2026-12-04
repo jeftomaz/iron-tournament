@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: bfd8050acc3e14fd494cefb41f31911a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2530255683517441887
+    second: crystal_purple_b4_0
+  - first:
+      213: 4401413652916077370
+    second: crystal_purple_b4_1
+  - first:
+      213: 3581633682478151398
+    second: crystal_purple_b4_2
+  - first:
+      213: 7034378923405421192
+    second: crystal_purple_b4_3
+  - first:
+      213: 1009468681506077920
+    second: crystal_purple_b4_4
+  - first:
+      213: -7550578451297596016
+    second: crystal_purple_b4_5
+  - first:
+      213: 5553645298611496349
+    second: crystal_purple_b4_6
+  - first:
+      213: 5273949745314721771
+    second: crystal_purple_b4_7
+  - first:
+      213: -3924263809088393405
+    second: crystal_purple_b4_8
+  - first:
+      213: 8714645725107813095
+    second: crystal_purple_b4_9
+  - first:
+      213: -106921182729965980
+    second: crystal_purple_b4_10
+  - first:
+      213: 115748381118769044
+    second: crystal_purple_b4_11
+  - first:
+      213: -5097155105347161365
+    second: crystal_purple_b4_12
+  - first:
+      213: 1135160578063550198
+    second: crystal_purple_b4_13
+  - first:
+      213: 4473961624344742929
+    second: crystal_purple_b4_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crystal_purple_b4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1235
+        height: 1225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a897099cd9b2ecd0800000000000000
+      internalID: -2530255683517441887
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_1
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 383
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a330e9bc566f41d30800000000000000
+      internalID: 4401413652916077370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 348
+        width: 27
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e63faf9bd484b130800000000000000
+      internalID: 3581633682478151398
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_3
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 326
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a23117c522f9160800000000000000
+      internalID: 7034378923405421192
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_4
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ec3d0dda6a520e00800000000000000
+      internalID: 1009468681506077920
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_5
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 312
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d00b937e4f63790800000000000000
+      internalID: -7550578451297596016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_6
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 293
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95a14089f2821d40800000000000000
+      internalID: 5553645298611496349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_7
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 292
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: befeebcc955d03940800000000000000
+      internalID: 5273949745314721771
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_8
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 292
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f6d567bd63a89c0800000000000000
+      internalID: -3924263809088393405
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_9
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 246
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea7d646d14a0f870800000000000000
+      internalID: 8714645725107813095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_10
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 252
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46e6a6430c3248ef0800000000000000
+      internalID: -106921182729965980
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 208
+        width: 19
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49729e31a883b9100800000000000000
+      internalID: 115748381118769044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_12
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 168
+        width: 33
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2b6b400744349b0800000000000000
+      internalID: -5097155105347161365
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 176
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6418a0886e0cf00800000000000000
+      internalID: 1135160578063550198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_purple_b4_14
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 0
+        width: 58
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c4ccda464b61e30800000000000000
+      internalID: 4473961624344742929
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crystal_purple_b4_0: -2530255683517441887
+      crystal_purple_b4_1: 4401413652916077370
+      crystal_purple_b4_10: -106921182729965980
+      crystal_purple_b4_11: 115748381118769044
+      crystal_purple_b4_12: -5097155105347161365
+      crystal_purple_b4_13: 1135160578063550198
+      crystal_purple_b4_14: 4473961624344742929
+      crystal_purple_b4_2: 3581633682478151398
+      crystal_purple_b4_3: 7034378923405421192
+      crystal_purple_b4_4: 1009468681506077920
+      crystal_purple_b4_5: -7550578451297596016
+      crystal_purple_b4_6: 5553645298611496349
+      crystal_purple_b4_7: 5273949745314721771
+      crystal_purple_b4_8: -3924263809088393405
+      crystal_purple_b4_9: 8714645725107813095
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

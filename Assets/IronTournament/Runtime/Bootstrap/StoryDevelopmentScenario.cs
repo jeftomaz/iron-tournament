@@ -12,6 +12,9 @@ namespace IronTournament.Bootstrap
         internal CombatantId Hero = CombatantId.Warrior;
         internal StoryPage Page = StoryPage.Village;
         internal int Variant;
+        internal bool SecondCampaign;
+        internal int VillageHistory;
+        internal ShadowDepthsStage ShadowStage;
         internal int Health = 100;
         internal bool PrisonRoute = true;
         internal GuardianDisposition Guardian = GuardianDisposition.Just;
@@ -29,7 +32,8 @@ namespace IronTournament.Bootstrap
             StoryPage.House => 8,
             StoryPage.SoulsCell or StoryPage.Cauldron => 5,
             StoryPage.Grave or StoryPage.CatacombsCrack => 6,
-            StoryPage.BridgeCage or StoryPage.LibraryShelf => 7,
+            StoryPage.BridgeCage => 7,
+            StoryPage.LibraryShelf => SecondCampaign ? 6 : 7,
             StoryPage.Courtyard or StoryPage.BridgeFall or StoryPage.AnteroomAfterLibrary => 2,
             StoryPage.MindMaze => 13,
             StoryPage.FinaleBattle => 7,
@@ -84,27 +88,109 @@ namespace IronTournament.Bootstrap
             (StoryPage.FinaleDialogue, "Desfecho"), (StoryPage.FinaleCard, "O Fim?")
         };
 
+        internal static readonly (string Label, (StoryPage Page, ShadowDepthsStage Shadow, string Label)[] Scenes)[] SecondAreas =
+        {
+            ("Vila Maldita", new[]
+            {
+                (StoryPage.Arrival, ShadowDepthsStage.None, "Chegada à vila"),
+                (StoryPage.Village, ShadowDepthsStage.None, "Vila Maldita"),
+                (StoryPage.House, ShadowDepthsStage.None, "Casa na vila"),
+                (StoryPage.Approach, ShadowDepthsStage.None, "Caminho pela floresta"),
+                (StoryPage.Rescue, ShadowDepthsStage.None, "Encontro na floresta"),
+                (StoryPage.Battle, ShadowDepthsStage.None, "Combate na floresta"),
+                (StoryPage.AfterBattle, ShadowDepthsStage.None, "Após o combate na floresta"),
+                (StoryPage.Reward, ShadowDepthsStage.None, "Saque da floresta")
+            }),
+            ("Floresta e cemitério", new[]
+            {
+                (StoryPage.ColdForest, ShadowDepthsStage.None, "Floresta fria"),
+                (StoryPage.Graveyard, ShadowDepthsStage.None, "Clareira dos túmulos"),
+                (StoryPage.Grave, ShadowDepthsStage.None, "Dentro do túmulo"),
+                (StoryPage.SkeletonEmergence, ShadowDepthsStage.None, "Aparição do Amálgama"),
+                (StoryPage.SkeletonBattle, ShadowDepthsStage.None, "Combate · Amálgama de Ossos"),
+                (StoryPage.SkeletonLetter, ShadowDepthsStage.None, "Carta no túmulo"),
+                (StoryPage.SkeletonReward, ShadowDepthsStage.None, "Saque · Amálgama de Ossos"),
+                (StoryPage.Castle, ShadowDepthsStage.None, "Castelo ao longe")
+            }),
+            ("Ponte, lago e ruínas", new[]
+            {
+                (StoryPage.Bridge, ShadowDepthsStage.None, "Ponte das Dores"),
+                (StoryPage.BridgeCage, ShadowDepthsStage.None, "Gaiola da ponte"),
+                (StoryPage.BridgeFall, ShadowDepthsStage.None, "Queda da ponte"),
+                (StoryPage.LakeOfTears, ShadowDepthsStage.None, "Lago das Lágrimas"),
+                (StoryPage.WanderersStairs, ShadowDepthsStage.None, "Escadarias dos Vagantes"),
+                (StoryPage.GreaterSpecterIntro, ShadowDepthsStage.None, "Aparição do Colosso"),
+                (StoryPage.GreaterSpecterBattle, ShadowDepthsStage.None, "Combate · Colosso de Pedra"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.None, "Após o Colosso")
+            }),
+            ("Profundezas Sombrias e Kraken", new[]
+            {
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.Tunnel, "Túnel das Profundezas"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.Cavern, "Caverna dos cristais"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.Collapse, "Desabamento"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.Cemetery, "Cemitério da Luz"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.Melody, "Melodia dos cristais"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.KrakenIntro, "Aparição do Kraken"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.KrakenBattle, "Combate · Kraken de Cristal"),
+                (StoryPage.GreaterSpecterAfter, ShadowDepthsStage.Bridge, "Ponte de cristal")
+            }),
+            ("Pátio, antessala e salão", new[]
+            {
+                (StoryPage.Courtyard, ShadowDepthsStage.None, "Pátio dos Caídos"),
+                (StoryPage.KnightBattle, ShadowDepthsStage.None, "Combate · Armadura Espectral"),
+                (StoryPage.KnightReward, ShadowDepthsStage.None, "Saque · Armadura Espectral"),
+                (StoryPage.Anteroom, ShadowDepthsStage.None, "Antessala Efêmera"),
+                (StoryPage.CarnalHall, ShadowDepthsStage.None, "Salão Carnal"),
+                (StoryPage.Cauldron, ShadowDepthsStage.None, "Caldeirão"),
+                (StoryPage.WerewolfEmergence, ShadowDepthsStage.None, "Aparição da Besta Lupina"),
+                (StoryPage.WerewolfBattle, ShadowDepthsStage.None, "Combate · Besta Lupina"),
+                (StoryPage.WerewolfReward, ShadowDepthsStage.None, "Saque · Besta Lupina")
+            }),
+            ("Biblioteca Viva e Vampiro Primordial", new[]
+            {
+                (StoryPage.LibraryEntrance, ShadowDepthsStage.None, "Entrada da biblioteca"),
+                (StoryPage.Library, ShadowDepthsStage.None, "Biblioteca Viva"),
+                (StoryPage.LibraryShelf, ShadowDepthsStage.None, "Estante da biblioteca"),
+                (StoryPage.LibraryTable, ShadowDepthsStage.None, "Mesa da biblioteca"),
+                (StoryPage.VampireIntro, ShadowDepthsStage.None, "Aparição do Vampiro Primordial"),
+                (StoryPage.VampireBattle, ShadowDepthsStage.None, "Combate · Vampiro Primordial"),
+                (StoryPage.VampireAfter, ShadowDepthsStage.None, "Após o Vampiro Primordial"),
+                (StoryPage.LibraryExit, ShadowDepthsStage.None, "Saída da biblioteca"),
+                (StoryPage.AnteroomAfterLibrary, ShadowDepthsStage.None, "Retorno à antessala")
+            })
+        };
+
         internal bool AtTower => Page >= StoryPage.TowerEntrance;
         internal bool Shared => Page >= StoryPage.ReunificationEntrance && Page <= StoryPage.TreasureFinished || AtTower;
         internal bool IsPrisonRoute => Shared ? PrisonRoute : Page == StoryPage.BridgeFall || Page >= StoryPage.LakeOfTears && Page <= StoryPage.DevourerAfter;
         internal bool HasBridge => Page >= StoryPage.Bridge;
-        internal bool HasCracks => IsPrisonRoute && (Shared || Page >= StoryPage.CatacombsCracks);
+        internal bool HasCracks => !SecondCampaign && IsPrisonRoute && (Shared || Page >= StoryPage.CatacombsCracks);
         internal bool HasLibrary => !IsPrisonRoute && (Shared || Page >= StoryPage.LibraryEntrance);
         internal bool HasPrison => IsPrisonRoute && (Shared || Page >= StoryPage.SoulsPrison);
         internal bool HasHall => !IsPrisonRoute && (Shared || Page >= StoryPage.LibraryEntrance ||
             Page is StoryPage.CarnalHall or StoryPage.Cauldron or StoryPage.WerewolfEmergence or StoryPage.WerewolfBattle or StoryPage.WerewolfReward);
-        internal bool HasChildOutcome => Page is StoryPage.Approach or StoryPage.Rescue or StoryPage.Battle or StoryPage.AfterBattle or StoryPage.Reward;
+        internal bool HasChildOutcome => !SecondCampaign && Page is StoryPage.Approach or StoryPage.Rescue or StoryPage.Battle or StoryPage.AfterBattle or StoryPage.Reward;
 
         internal IReadOnlyList<ItemConfiguration> RewardChoices(StoryContent content, int index)
         {
-            var run = StoryRun.Create(Hero, Seed);
+            var run = CreateRun();
             return index switch
             {
-                0 => StoryEncounter.Rewards(run, ContentMapper.BuildEncounter(content.goblin)),
-                1 => StoryEncounter.SkeletonRewards(run, ContentMapper.BuildEncounter(content.skeleton)),
-                2 => StoryEncounter.LaterRewards(run, ContentMapper.BuildEncounter(content.knight)),
-                _ => StoryEncounter.LaterRewards(run, ContentMapper.BuildEncounter(content.werewolf))
+                0 => StoryEncounter.Rewards(run, StoryProofController.StoryEncounterFor(content, content.goblin, run.FirstOpponent)),
+                1 => StoryEncounter.SkeletonRewards(run, StoryProofController.StoryEncounterFor(content, content.skeleton, run.GraveOpponent)),
+                2 => StoryEncounter.LaterRewards(run, StoryProofController.StoryEncounterFor(content, content.knight, run.CourtyardOpponent)),
+                _ => StoryEncounter.LaterRewards(run, StoryProofController.StoryEncounterFor(content, content.werewolf, run.HallOpponent))
             };
+        }
+
+        private StoryRun CreateRun()
+        {
+            if (!SecondCampaign) return StoryRun.Create(Hero, Seed);
+            var previousHero = Hero == CombatantId.Warrior ? CombatantId.Mage : CombatantId.Warrior;
+            var run = StoryRun.Create(Hero, Seed, previousHero, childSaved: VillageHistory != 2, completion: 1);
+            run.previousVampireSpared = VillageHistory == 0;
+            run.previousGraveyardExplored = true;
+            return run;
         }
 
         private ItemId Reward(IReadOnlyList<ItemConfiguration> choices, int index) => choices[Rewards[index] % choices.Count].Id;
@@ -128,13 +214,19 @@ namespace IronTournament.Bootstrap
         private StoryRun BuildCheckpoint(StoryContent content)
         {
             var hero = ContentMapper.BuildCombatant(Hero == CombatantId.Warrior ? content.warrior : content.mage);
-            var goblin = ContentMapper.BuildEncounter(content.goblin);
-            var skeleton = ContentMapper.BuildEncounter(content.skeleton);
-            var run = StoryRun.Create(Hero, Seed);
+            var run = CreateRun();
+            var goblin = StoryProofController.StoryEncounterFor(content, content.goblin, run.FirstOpponent);
+            var skeleton = StoryProofController.StoryEncounterFor(content, content.skeleton, run.GraveOpponent);
             run.equipment = Has(Item.Equipment);
             run.food = run.foodCollected = Has(Item.Food);
             var childInjured = Page == StoryPage.Burial || HasChildOutcome && InjuredChild;
-            run.crystal = Has(Item.Crystal) && !childInjured;
+            run.crystal = !SecondCampaign && Has(Item.Crystal) && !childInjured;
+            if (SecondCampaign && run.previousVampireSpared && Page is not (StoryPage.Arrival or StoryPage.Village or StoryPage.House))
+            {
+                run.page = StoryPage.Village;
+                run.villageChildMet = run.villageVampireMet = true;
+                run.ReuniteVillageFamily();
+            }
             if (childInjured) run.visited = 7;
             if (Page == StoryPage.Food) run.food = run.foodCollected = true;
             if (Page == StoryPage.House)
@@ -223,7 +315,7 @@ namespace IronTournament.Bootstrap
             run.courtyardTalked = true;
             At(run, StoryPage.KnightBattle);
             if (Page == StoryPage.KnightBattle) return run;
-            var knight = ContentMapper.BuildEncounter(content.knight);
+            var knight = StoryProofController.StoryEncounterFor(content, content.knight, run.CourtyardOpponent);
             var player = StoryEncounter.CreateKnight(run, hero, goblin, skeleton, knight).State.Hero;
             run.knightDefeated = true; run.knightHealth = player.CurrentHealth;
             run.knightScrolls = player.HopeScrolls; run.knightHorns = player.GuardianHorns;
@@ -244,7 +336,7 @@ namespace IronTournament.Bootstrap
             if (Page == StoryPage.WerewolfEmergence) return At(run, Page);
             At(run, StoryPage.WerewolfBattle);
             if (Page == StoryPage.WerewolfBattle) return run;
-            var werewolf = ContentMapper.BuildEncounter(content.werewolf);
+            var werewolf = StoryProofController.StoryEncounterFor(content, content.werewolf, run.HallOpponent);
             player = StoryEncounter.CreateWerewolf(run, hero, goblin, skeleton, knight, werewolf).State.Hero;
             run.werewolfDefeated = true; run.werewolfHealth = player.CurrentHealth;
             run.werewolfScrolls = player.HopeScrolls; run.werewolfHorns = player.GuardianHorns;
@@ -259,7 +351,7 @@ namespace IronTournament.Bootstrap
                 run.libraryVisited |= 1 << (mage ? 4 : 5);
                 run.arcaneLightning = mage; run.secretRiposte = !mage;
             }
-            if (Has(Item.Bestiary)) { run.bestiary = true; run.libraryVisited |= 1 << 6; }
+            if (!SecondCampaign && Has(Item.Bestiary)) { run.bestiary = true; run.libraryVisited |= 1 << 6; }
             if (Has(Item.GoldKey) || Shared) { run.goldKey = true; run.libraryVisited |= 1 << 1; }
             if (Has(Item.GreenKey)) { run.greenKey = true; run.purpleKey = false; }
             run.ebonyKey = Has(Item.EbonyKey) && (Shared || Page == StoryPage.AnteroomAfterLibrary);
@@ -272,19 +364,31 @@ namespace IronTournament.Bootstrap
                 run.EnterLibraryShelf(Array.IndexOf(run.libraryShelves, Variant));
                 return run;
             }
-            run.BeginVampire(run.werewolfHealth);
+            if (SecondCampaign) run.EnterLibraryShelf(Array.IndexOf(run.libraryShelves, 6));
+            else run.BeginVampire(run.werewolfHealth);
             if (Page is StoryPage.VampireIntro or StoryPage.VampireBattle) return At(run, Page);
             run.vampireDefeated = true; run.vampireScrolls = run.werewolfScrolls; run.vampireHorns = run.werewolfHorns;
             At(run, StoryPage.VampireAfter);
             if (Page == StoryPage.VampireAfter) return run;
-            run.FinishVampireDialogue();
-            if (Page == StoryPage.VampireDecision) return run;
-            run.ResolveVampire(false);
+            if (SecondCampaign)
+            {
+                if (run.villageReunited)
+                    StoryEncounter.ChoosePrimordialReward(run, goblin, StoryEncounter.PrimordialRewards(run, goblin)[0].Id);
+                else run.legionAllies |= LegionAlly.Werewolf;
+                run.FinishVampireDialogue();
+                At(run, StoryPage.LibraryExit);
+            }
+            else
+            {
+                run.FinishVampireDialogue();
+                if (Page == StoryPage.VampireDecision) return run;
+                run.ResolveVampire(false);
+            }
             if (Page == StoryPage.LibraryExit) return run;
             run.ReturnFromLibrary();
             if (Page == StoryPage.AnteroomAfterLibrary)
             {
-                if (Variant == 1) run.dialogue = content.Dialogue("anteroomAfterLibrary").Length;
+                if (Variant == 1) run.dialogue = content.Dialogue(SecondCampaign ? "secondAnteroomAfterLibrary" : "anteroomAfterLibrary").Length;
                 return run;
             }
             run.OpenTreasureWithGoldKey();
@@ -304,12 +408,29 @@ namespace IronTournament.Bootstrap
             if (Page == StoryPage.GreaterSpecterIntro) return run;
             At(run, StoryPage.GreaterSpecterBattle);
             if (Page == StoryPage.GreaterSpecterBattle) return run;
-            var specter = ContentMapper.BuildCombatant(content.greaterSpecter);
+            var specter = ContentMapper.BuildCombatant(SecondCampaign ? content.stoneColossus : content.greaterSpecter);
             var player = StoryEncounter.CreateGreaterSpecter(run, hero, goblin, skeleton, specter).State.Hero;
             run.specterDefeated = true; run.specterHealth = player.CurrentHealth;
+            if (SecondCampaign) run.legionAllies |= LegionAlly.LakeLady;
             run.specterScrolls = player.HopeScrolls; run.specterHorns = player.GuardianHorns;
             At(run, StoryPage.GreaterSpecterAfter);
-            if (Page == StoryPage.GreaterSpecterAfter) return run;
+            if (Page == StoryPage.GreaterSpecterAfter)
+            {
+                if (ShadowStage >= ShadowDepthsStage.Tunnel) run.AdvanceShadowDepths(ShadowDepthsStage.Tunnel);
+                if (ShadowStage >= ShadowDepthsStage.Cavern)
+                {
+                    run.AdvanceShadowDepths(ShadowDepthsStage.Cavern);
+                    if (Has(Item.Potion)) run.CollectShadowCrystal(1);
+                    if (Has(Item.WhiteKey)) run.CollectShadowCrystal(2);
+                    if (Has(Item.IndigoKey)) run.CollectShadowCrystal(5);
+                }
+                if (ShadowStage >= ShadowDepthsStage.Collapse) run.CollectShadowCrystal(4);
+                for (var stage = ShadowDepthsStage.Cemetery; stage <= ShadowStage; stage++)
+                    run.AdvanceShadowDepths(stage);
+                if (ShadowStage == ShadowDepthsStage.Bridge)
+                    run.FinishSecondCampaignExcerpt(SecondCampaignStop.CrystalBridge);
+                return run;
+            }
             run.EnterCatacombs();
             if (Page == StoryPage.CatacombsEntrance) return run;
             run.BeginCrackExploration();

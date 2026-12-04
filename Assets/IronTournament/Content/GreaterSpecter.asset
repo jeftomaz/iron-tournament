@@ -16,8 +16,8 @@ MonoBehaviour:
   side: 2
   displayName: Espectro Maior
   baseStats:
-    maximumHealth: 130
-    attack: 35
+    maximumHealth: 110
+    attack: 28
     defense: 30
   abilities:
   - {fileID: 11400000, guid: d9800e89631625a448a01de68c5f263b, type: 2}

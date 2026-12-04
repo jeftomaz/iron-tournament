@@ -16,14 +16,15 @@ namespace IronTournament.Bootstrap
         private const string DenTitle = "Recanto da Morte";
         private readonly Dictionary<CombatantId, Image> finaleEnemies = new();
         private CombatantId finaleTarget;
+        private Image projectionLeftHand, projectionRightHand;
 
         internal static CombatantState FinaleEntryHero(StoryRun run, StoryContent content)
         {
-            var hero = ContentMapper.BuildCombatant(run.hero == CombatantId.Warrior ? content.warrior : content.mage);
-            var goblin = ContentMapper.BuildEncounter(content.goblin);
-            var skeleton = ContentMapper.BuildEncounter(content.skeleton);
-            var knight = ContentMapper.BuildEncounter(content.knight);
-            var werewolf = ContentMapper.BuildEncounter(content.werewolf);
+            var hero = ContentMapper.BuildCombatant(run.hero == CombatantId.Warrior ? content.warrior : content.mage, story: true);
+            var goblin = ContentMapper.BuildEncounter(content.goblin, story: true);
+            var skeleton = ContentMapper.BuildEncounter(content.skeleton, story: true);
+            var knight = ContentMapper.BuildEncounter(content.knight, story: true);
+            var werewolf = ContentMapper.BuildEncounter(content.werewolf, story: true);
             return run.guardianDefeated ? StoryEncounter.RestoreGuardianVictory(run, hero, goblin, skeleton, knight, werewolf)
                 : run.bridgeFell ? StoryEncounter.RestoreDevourerVictory(run, hero, goblin, skeleton)
                 : StoryEncounter.RestoreVampireVictory(run, hero, goblin, skeleton, knight, werewolf);
@@ -36,19 +37,20 @@ namespace IronTournament.Bootstrap
 
         private IEnumerator TowerHand()
         {
+            const float approachDuration = 1.8f;
             busy = true;
             foreach (var button in view.GetComponentsInChildren<Button>()) button.interactable = false;
             var hand = view.Actor(content.towerPortalHand, .5f, .31f, .24f);
             var rect = hand.rectTransform;
             var fromMin = rect.anchorMin;
             var fromMax = rect.anchorMax;
-            var fade = view.FinaleOverlay(Color.black);
-            for (var elapsed = 0f; elapsed < .85f; elapsed += Time.unscaledDeltaTime)
+            var fade = view.FinaleOverlay(Color.clear, fullScreen: true);
+            for (var elapsed = 0f; elapsed < approachDuration; elapsed += Time.unscaledDeltaTime)
             {
-                var progress = Mathf.SmoothStep(0, 1, elapsed / .85f);
+                var progress = Mathf.SmoothStep(0, 1, elapsed / approachDuration);
                 rect.anchorMin = Vector2.Lerp(fromMin, new Vector2(-1.2f, -.55f), progress);
                 rect.anchorMax = Vector2.Lerp(fromMax, new Vector2(2.2f, 2.5f), progress);
-                fade.color = new Color(0, 0, 0, Mathf.InverseLerp(.68f, .99f, progress));
+                fade.color = new Color(0, 0, 0, Mathf.InverseLerp(.58f, .80f, progress));
                 yield return null;
             }
             fade.color = Color.black;
@@ -56,6 +58,7 @@ namespace IronTournament.Bootstrap
             EnterFinale(false);
             busy = false;
             Save();
+            view.RevealAfterBlackout();
             Render();
         }
 
@@ -136,12 +139,13 @@ namespace IronTournament.Bootstrap
         {
             busy = true;
             foreach (var button in view.GetComponentsInChildren<Button>()) button.interactable = false;
-            var flash = view.FinaleOverlay(color);
+            var flash = view.FinaleOverlay(color, fullScreen: true);
             for (var elapsed = 0f; elapsed < .55f; elapsed += Time.unscaledDeltaTime)
             {
                 flash.color = Color.Lerp(color, Color.black, elapsed / .55f);
                 yield return null;
             }
+            view.RevealAfterBlackout();
             busy = false;
             Go(next);
         }
@@ -154,7 +158,33 @@ namespace IronTournament.Bootstrap
             yield return new WaitForSecondsRealtime(1);
             title.text = "O Fim?";
             busy = false;
-            view.Choice("Menu principal", () => { run.finaleClosed = true; Save(); Home(); });
+            if (run.finaleWon)
+                view.Choice("Continuar", () => FinishFirstCampaign(continueCampaign: true), 0, 2);
+            view.Choice("Menu principal", () => FinishFirstCampaign(continueCampaign: false),
+                run.finaleWon ? 1 : 0, run.finaleWon ? 2 : 1, StoryButtonStyle.Secondary);
+        }
+
+        private void FinishFirstCampaign(bool continueCampaign)
+        {
+            run.finaleClosed = true;
+            if (run.finaleWon && !completedCampaign.Save(run))
+            {
+                run.finaleClosed = false;
+                Message("Salvamento", completedCampaign.LastError, Render);
+                return;
+            }
+
+            var next = continueCampaign
+                ? StoryRun.CreateFromCompletion(OtherProtagonist(run.hero), Environment.TickCount, run)
+                : run;
+            if (!saves.Save(next))
+            {
+                run.finaleClosed = false;
+                Message("Salvamento", saves.LastError, Render);
+                return;
+            }
+            if (continueCampaign) BeginRun(next);
+            else Home();
         }
 
         private void DrawDeathDenAnteroom()
@@ -171,10 +201,13 @@ namespace IronTournament.Bootstrap
                 view.Actor(content.finalFlask, x + (i == 1 ? .035f : -.035f), y + .115f, .045f);
                 view.Hotspot($"Frasco {i}", x, y - .07f, () =>
                 {
-                    StoryFinale.Drink(run, RestoreFinaleHero(run), flask);
+                    var player = RestoreFinaleHero(run);
+                    var before = player.CurrentHealth;
+                    StoryFinale.Drink(run, player, flask);
                     view.PlaySound("Heal");
                     Save();
                     Render();
+                    view.ShowGain("Frasco de cura", HealingDetail(player.CurrentHealth - before));
                 }, display: "Beber", investigation: false);
             }
             view.SetContext(run.finaleFlask == 0 ? "Duas estátuas oferecem frascos de cura." :
@@ -186,7 +219,7 @@ namespace IronTournament.Bootstrap
         private void DrawFinaleReward()
         {
             Draw(FinaleArena(run.finaleStage), DenTitle);
-            view.SetContext(run.finaleStage < 5 ? "Experiência: ATQ +10 · DEF +5. Escolha um saque." : "Escolha um saque.");
+            view.SetContext("Escolha um saque.");
             var rewards = StoryFinale.Rewards(run, Encounter.DropPool, run.finaleStage);
             for (var i = 0; i < rewards.Count; i++)
             {
@@ -194,9 +227,12 @@ namespace IronTournament.Bootstrap
                 var detail = reward.Id == ItemId.HealingPotion ? "Recupera 50% do HP máximo" : DescribeItem(reward);
                 view.RewardChoice(reward.DisplayName, detail, () =>
                 {
-                    StoryFinale.TakeReward(run, RestoreFinaleHero(run), Encounter.DropPool, reward.Id);
+                    var player = RestoreFinaleHero(run);
+                    var before = player.CurrentHealth;
+                    StoryFinale.TakeReward(run, player, Encounter.DropPool, reward.Id);
                     Save();
                     Render();
+                    ShowReward(reward, player.CurrentHealth - before);
                 }, i, rewards.Count);
             }
         }
@@ -207,15 +243,15 @@ namespace IronTournament.Bootstrap
             {
                 view.Effect("anteroom-portal", .50f, .419f, .16f, loop: true, heightScale: 1.52f);
                 view.Actor(HeroPoses[1], .49f, .22f, .18f);
-                foreach (var (statue, name, x, y) in new[]
+                foreach (var (statue, name, x, y, height, glowX) in new[]
                 {
-                    (CombatantId.LionStatue, "Leão", .23f, .34f),
-                    (CombatantId.LambStatue, "Cordeiro", .74f, .34f),
-                    (CombatantId.EagleStatue, "Águia", .68f, .25f)
+                    (content.towerLionStatue, "Leão", .20f, .25f, .34f, .17f),
+                    (content.towerLambStatue, "Cordeiro", .73f, .29f, .24f, .68f),
+                    (content.towerEagleStatue, "Águia", .88f, .16f, .29f, .86f)
                 })
                 {
-                    view.Actor(EnemyArt(statue).idle[0], x, y, .16f);
-                    if (name == speaker) view.Effect("violet-glow", x, y + .13f, .055f, loop: true);
+                    view.Actor(statue, x, y, height);
+                    if (name == speaker) view.Effect("violet-glow", glowX, y + height * .78f, .055f, loop: true);
                 }
                 return;
             }
@@ -232,10 +268,20 @@ namespace IronTournament.Bootstrap
             }
             var player = id == "kingWins" ? Pose(HeroArt?.down, 0, HeroPoses[1]) : HeroPoses[1];
             view.Actor(player, .30f, .25f, .18f);
-            if (id is "afterKing" or "heroWins" or "kingWins")
+            if (run.page == StoryPage.FinaleIntro)
             {
-                var king = id == "heroWins" || run.finaleStage == 6 && id != "afterKing"
-                    ? CombatantId.DemonKingFinal : CombatantId.DemonKing;
+                var opponent = StoryFinale.Opponent(run);
+                var height = opponent switch
+                {
+                    CombatantId.DemonKing => .33f,
+                    CombatantId.DemonKingFinal => .38f,
+                    _ => .24f
+                };
+                view.Actor(EnemyArt(opponent).combat[1], .66f, .42f, height);
+            }
+            else if (id is "heroWins" or "kingWins")
+            {
+                var king = run.finaleStage == 6 ? CombatantId.DemonKingFinal : CombatantId.DemonKing;
                 var art = EnemyArt(king);
                 view.Actor(id == "kingWins" ? art.idle[0] : art.hurt[1], .67f, .41f, .28f);
             }
@@ -252,13 +298,23 @@ namespace IronTournament.Bootstrap
 
         private void DrawFinaleBattle(BattleState state)
         {
-            Draw(FinaleArena(run.finaleStage), run.finaleStage < 2 ? PassageTitle : DenTitle);
+            var stage = run.finaleStage;
+            var projection = stage == 1;
+            Draw(BattleBackground(StoryFinale.Opponent(run)), stage < 2 ? PassageTitle : DenTitle, combat: true);
             finaleEnemies.Clear();
             var opponents = state.Opponents;
             var target = opponents.FirstOrDefault(enemy => !enemy.IsDefeated && enemy.Id == finaleTarget)
                 ?? opponents.FirstOrDefault(enemy => !enemy.IsDefeated) ?? state.Opponent;
             finaleTarget = target.Id;
-            heroImage = view.Actor(Pose(HeroArt?.combat, 0, HeroPoses[3]), .29f, .27f, .17f);
+            var (heroX, heroY, heroHeight) = stage switch
+            {
+                0 => (.29f, .22f, .28f),
+                1 => (.28f, .15f, .24f),
+                5 => (.28f, .23f, .20f),
+                6 => (.30f, .22f, .20f),
+                _ => (.29f, .25f, .22f)
+            };
+            heroImage = view.Actor(Pose(HeroArt?.combat, 0, HeroPoses[3]), heroX, heroY, heroHeight);
             for (var i = 0; i < opponents.Count; i++)
             {
                 var enemy = opponents[i];
@@ -269,13 +325,25 @@ namespace IronTournament.Bootstrap
                     CombatantId.PassageSkeletonSide => content.passageSkeletonSide,
                     _ => art.combat[1]
                 };
-                var x = opponents.Count == 1 ? .68f : .49f + .14f * i;
-                var y = opponents.Count == 1 ? .41f : i == 1 ? .48f : .35f;
+                var (x, y) = enemy.Id switch
+                {
+                    CombatantId.PassageSkeletonFront => (.60f, .48f),
+                    CombatantId.PassageSkeletonDiagonal => (.72f, .61f),
+                    CombatantId.PassageSkeletonSide => (.83f, .51f),
+                    CombatantId.MortalProjection => (.68f, .51f),
+                    CombatantId.DemonKing => (.72f, .51f),
+                    CombatantId.DemonKingFinal => (.68f, .48f),
+                    _ => (.72f, .54f)
+                };
                 var height = enemy.Id switch
                 {
-                    CombatantId.MortalProjection => .25f,
-                    CombatantId.DemonKing or CombatantId.DemonKingFinal => .31f,
-                    _ => .18f
+                    CombatantId.PassageSkeletonFront => .19f,
+                    CombatantId.PassageSkeletonDiagonal => .16f,
+                    CombatantId.PassageSkeletonSide => .18f,
+                    CombatantId.MortalProjection => .44f,
+                    CombatantId.DemonKing => .32f,
+                    CombatantId.DemonKingFinal => .38f,
+                    _ => .22f
                 };
                 finaleEnemies.Add(enemy.Id, view.Actor(sprite, x, y, height));
                 if (!enemy.IsDefeated && opponents.Count > 1)
@@ -285,10 +353,11 @@ namespace IronTournament.Bootstrap
                         BattleScreen();
                     }, display: (enemy.Id == finaleTarget ? "› " : "") + (i + 1), investigation: false);
             }
-            if (target.Id == CombatantId.MortalProjection)
+            if (projection)
             {
-                view.Actor(content.projectionRightHand, .47f, .40f, .15f);
-                view.Actor(content.projectionLeftHand, .87f, .39f, .15f);
+                projectionRightHand = view.Actor(content.projectionRightHand, .29f, .44f, .47f);
+                projectionRightHand.rectTransform.localRotation = Quaternion.Euler(0, 0, -22);
+                projectionLeftHand = view.Actor(content.projectionLeftHand, .87f, .26f, .30f);
             }
             if (target.Id == CombatantId.DemonKing)
             {
@@ -327,6 +396,8 @@ namespace IronTournament.Bootstrap
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (developmentRun && battle is Battle developmentBattle) developmentBattle.ClearDevelopmentConsumables();
 #endif
+            var victory = battle.State.Phase == BattlePhase.Victory;
+            var before = battle.State.Hero.Stats;
             StoryFinale.RecordBattle(run, battle);
             battle = null;
             Save();
@@ -340,7 +411,14 @@ namespace IronTournament.Bootstrap
             else if (run.page == StoryPage.FinaleDialogue)
                 StartCoroutine(FinaleFlash(run.finaleWon ? Color.white : new Color(.7f, .035f, .06f), StoryPage.FinaleDialogue));
             else
+            {
                 Render();
+                if (victory)
+                {
+                    var after = RestoreFinaleHero(run).Stats;
+                    ShowExperience(new ExperienceGain(after.Attack - before.Attack, after.Defense - before.Defense));
+                }
+            }
         }
     }
 }

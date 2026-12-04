@@ -16,6 +16,7 @@ namespace IronTournament.Bootstrap
         private const int AllAreas = -1;
         private const int InterfacePreview = -2;
         private const int IsometricPreview = -3;
+        private const int CombatPreview = -4;
         private static readonly (StoryPage Page, string Label)[] InterfaceScenes =
         {
             (StoryPage.Village, "Exploração · Vila Maldita"),
@@ -40,6 +41,7 @@ namespace IronTournament.Bootstrap
             (StoryPage.DeathDenChapter, "Recanto da Morte")
         };
         private readonly StoryDevelopmentScenario development = new StoryDevelopmentScenario();
+        private StoryDevelopmentScenario activeDevelopment;
         private bool developmentRun;
         private int developmentTab, developmentListPage, developmentArea = AllAreas;
         private string developmentError;
@@ -58,8 +60,16 @@ namespace IronTournament.Bootstrap
                 ShowIsometricPreview();
                 return;
             }
+            if (developmentArea == CombatPreview)
+            {
+                ShowCombatPreview();
+                return;
+            }
             resizeScreen = ShowDevelopment;
-            var scene = StoryDevelopmentScenario.Scenes.Single(x => x.Page == development.Page);
+            var sceneLabel = development.SecondCampaign
+                ? StoryDevelopmentScenario.SecondAreas.SelectMany(area => area.Scenes)
+                    .Single(scene => scene.Page == development.Page && scene.Shadow == development.ShadowStage).Label
+                : StoryDevelopmentScenario.Scenes.Single(scene => scene.Page == development.Page).Label;
             var rows = new List<(string Label, Action Select)>();
             if (developmentTab == 0)
             {
@@ -72,6 +82,9 @@ namespace IronTournament.Bootstrap
                     development.Hero = development.Hero == CombatantId.Warrior ? CombatantId.Mage : CombatantId.Warrior));
                 if (development.Variants > 1)
                     rows.Add(($"Variação · {DevelopmentVariant}", () => development.Variant = (development.Variant + 1) % development.Variants));
+                if (development.SecondCampaign)
+                    rows.Add(("Histórico da vila · " + new[] { "Reencontro da família", "Charles salvo", "Charles morreu" }[development.VillageHistory],
+                        () => development.VillageHistory = (development.VillageHistory + 1) % 3));
                 if (development.HasChildOutcome)
                     rows.Add(("Criança · " + (development.InjuredChild ? "Ferida" : "Salva"), () => development.InjuredChild = !development.InjuredChild));
                 if (development.Shared)
@@ -94,16 +107,16 @@ namespace IronTournament.Bootstrap
             var start = developmentListPage * rowCount;
             var visible = rows.Skip(start).Take(rowCount).ToArray();
             var selectedLabel = developmentArea == InterfacePreview
-                ? Array.Find(InterfaceScenes, entry => entry.Page == development.Page).Label : scene.Label;
+                ? Array.Find(InterfaceScenes, entry => entry.Page == development.Page).Label : sceneLabel;
             var selected = developmentTab == 0 ? Array.FindIndex(visible, row => row.Label == selectedLabel) : -1;
-            var detail = developmentError ?? scene.Label +
+            var detail = developmentError ?? sceneLabel +
                 (development.Variants > 1 ? " · " + DevelopmentVariant : "") +
                 "\n\n" + (developmentTab == 1
                     ? "Toque para incluir ou remover. A cena acrescenta os itens necessários à progressão."
                     : developmentArea == InterfacePreview && developmentTab == 0
                     ? "Escolha um momento e inicie o teste. Use Configurar teste na cena para trocar de momento."
                     : "Escolha uma cena e ajuste os itens e o estado antes de iniciar. A sessão de teste fica na memória.");
-            view.Inventory(DevelopmentHero + " · " + scene.Label, developmentTab, visible.Select(row => row.Label).ToArray(),
+            view.Inventory($"Campanha {(development.SecondCampaign ? 2 : 1)} · {DevelopmentHero} · {sceneLabel}", developmentTab, visible.Select(row => row.Label).ToArray(),
                 selected, developmentListPage, pages, detail, tab =>
                 {
                     developmentTab = tab;
@@ -120,23 +133,42 @@ namespace IronTournament.Bootstrap
         {
             if (developmentArea == AllAreas)
             {
-                rows.Add(("Prévia de interface", () =>
+                rows.Add(($"Campanha {(development.SecondCampaign ? 2 : 1)} · Trocar campanha", () =>
                 {
-                    developmentArea = InterfacePreview;
-                    developmentListPage = 0;
+                    development.SecondCampaign = !development.SecondCampaign;
                     SelectDevelopmentScene(StoryPage.Village);
+                    developmentListPage = 0;
                 }));
-                rows.Add(("Vila Maldita isométrica", () =>
+                if (development.SecondCampaign)
                 {
-                    developmentArea = IsometricPreview;
-                    isometricArea = IsometricVillageScene.Area.Arrival;
-                    isometricHouse = isometricVisited = isometricInspected = 0;
-                    isometricPositions.Clear();
-                }));
-                for (var i = 0; i < DevelopmentAreas.Length; i++)
+                    for (var i = 0; i < StoryDevelopmentScenario.SecondAreas.Length; i++)
+                    {
+                        var area = i;
+                        rows.Add((StoryDevelopmentScenario.SecondAreas[area].Label,
+                            () => { developmentArea = area; developmentListPage = 0; }));
+                    }
+                }
+                else
                 {
-                    var area = i;
-                    rows.Add((DevelopmentAreas[area].Label, () => { developmentArea = area; developmentListPage = 0; }));
+                    rows.Add(("Prévia de interface", () =>
+                    {
+                        developmentArea = InterfacePreview;
+                        developmentListPage = 0;
+                        SelectDevelopmentScene(StoryPage.Village);
+                    }));
+                    rows.Add(("Validação de combate", () => developmentArea = CombatPreview));
+                    rows.Add(("Vila Maldita isométrica", () =>
+                    {
+                        developmentArea = IsometricPreview;
+                        isometricArea = IsometricVillageScene.Area.Arrival;
+                        isometricHouse = isometricVisited = isometricInspected = 0;
+                        isometricPositions.Clear();
+                    }));
+                    for (var i = 0; i < DevelopmentAreas.Length; i++)
+                    {
+                        var area = i;
+                        rows.Add((DevelopmentAreas[area].Label, () => { developmentArea = area; developmentListPage = 0; }));
+                    }
                 }
                 return;
             }
@@ -148,16 +180,49 @@ namespace IronTournament.Bootstrap
             }
             rows.Add(("Todas as áreas", () =>
             {
-                developmentListPage = developmentArea == InterfacePreview ? 0 : (developmentArea + 2) / view.InventoryPageSize;
+                developmentListPage = developmentArea == InterfacePreview ? 0 : (developmentArea + (development.SecondCampaign ? 1 : 4)) / view.InventoryPageSize;
                 developmentArea = AllAreas;
             }));
             if (developmentArea == InterfacePreview) return;
+            if (development.SecondCampaign)
+            {
+                foreach (var entry in StoryDevelopmentScenario.SecondAreas[developmentArea].Scenes)
+                    rows.Add((entry.Label, () => SelectDevelopmentScene(entry.Page, entry.Shadow)));
+                return;
+            }
             var scenes = StoryDevelopmentScenario.Scenes;
             var first = Array.FindIndex(scenes, entry => entry.Page == DevelopmentAreas[developmentArea].Start);
             var last = developmentArea + 1 == DevelopmentAreas.Length ? scenes.Length
                 : Array.FindIndex(scenes, entry => entry.Page == DevelopmentAreas[developmentArea + 1].Start);
             foreach (var entry in scenes.Skip(first).Take(last - first))
                 rows.Add((entry.Label, () => SelectDevelopmentScene(entry.Page)));
+        }
+
+        private void ShowCombatPreview()
+        {
+            resizeScreen = ShowCombatPreview;
+            view.Inventory("", 0, new[] { "Ruínas dos Esquecidos · Mago", "Dimensão Passagem · Guerreiro" },
+                -1, 0, 1, developmentError ?? "Selecione um combate para testar a arena, os personagens e as ações.",
+                _ => { }, index =>
+                {
+                    var ruins = index == 0;
+                    var preview = new StoryDevelopmentScenario
+                    {
+                        Page = ruins ? StoryPage.GreaterSpecterBattle : StoryPage.FinaleBattle,
+                        Variant = ruins ? 0 : 1,
+                        Hero = ruins ? CombatantId.Mage : CombatantId.Warrior
+                    };
+                    preview.Items[(int)Item.BridgeSkill] = true;
+                    preview.Items[(int)Item.Equipment] = ruins;
+                    preview.Items[(int)Item.LateSkill] = !ruins;
+                    developmentError = null;
+                    StartDevelopmentScenario(preview);
+                }, _ => { }, () =>
+                {
+                    developmentArea = AllAreas;
+                    developmentListPage = 0;
+                    ShowDevelopment();
+                }, "VALIDAÇÃO DE COMBATE", Array.Empty<string>());
         }
 
         private void ShowIsometricPreview()
@@ -279,9 +344,10 @@ namespace IronTournament.Bootstrap
             ShowDevelopment();
         }
 
-        private void SelectDevelopmentScene(StoryPage page)
+        private void SelectDevelopmentScene(StoryPage page, ShadowDepthsStage shadow = ShadowDepthsStage.None)
         {
             development.Page = page;
+            development.ShadowStage = shadow;
             development.Variant = 0;
         }
 
@@ -295,7 +361,7 @@ namespace IronTournament.Bootstrap
                     [development.Variant + (development.Page == StoryPage.FinaleBattle ? 0 : 2)],
             StoryPage.FinaleDialogue or StoryPage.FinaleCard => development.Variant == 0 ? "Derrota" : "Vitória",
             StoryPage.BridgeFall => development.Variant == 0 ? "Na ponte" : "Sobre o lago",
-            StoryPage.Courtyard => development.Variant == 0 ? "Chegada" : "Cavaleiro",
+            StoryPage.Courtyard => development.Variant == 0 ? "Chegada" : development.SecondCampaign ? "Armadura Espectral" : "Cavaleiro",
             StoryPage.AnteroomAfterLibrary => development.Variant == 0 ? "Estátua" : "Portas",
             StoryPage.BridgeCage => DevCages[development.Variant],
             StoryPage.CatacombsCrack => DevCracks[development.Variant],
@@ -326,20 +392,21 @@ namespace IronTournament.Bootstrap
             var mage = development.Hero == CombatantId.Mage;
             Add(Item.Equipment, mage ? "Manto de Chamas" : "Espada do Caos");
             Add(Item.Food, "Porção de comida", development.Page != StoryPage.Food);
-            Add(Item.Crystal, "Cristal do Destino", development.Page != StoryPage.Burial &&
+            Add(Item.Crystal, "Cristal do Destino", !development.SecondCampaign && development.Page != StoryPage.Burial &&
                 !(development.HasChildOutcome && development.InjuredChild));
             Add(Item.BridgeEquipment, mage ? "Amuleto Ametista" : "Escudo Espelho", development.HasBridge);
             Add(Item.BridgeSkill, mage ? "Rajada de Gelo" : "Guilhotina Proibida", development.HasBridge);
             Add(Item.RedKey, "Chave Rubra", development.HasBridge && !development.HasHall);
             Add(Item.Flint, "Pederneira", development.HasBridge);
             Add(Item.Stake, "Estaca de madeira", development.HasHall);
-            Add(Item.WhiteKey, "Chave Alva", development.HasCracks);
-            Add(Item.IndigoKey, "Chave Índigo", development.HasCracks && !development.Has(Item.LateSkill));
-            Add(Item.Potion, "Poção de cura", development.HasCracks);
+            var shadowItems = development.ShadowStage >= ShadowDepthsStage.Cavern;
+            Add(Item.WhiteKey, "Chave Alva", development.HasCracks || shadowItems);
+            Add(Item.IndigoKey, "Chave Índigo", development.HasCracks && !development.Has(Item.LateSkill) || shadowItems);
+            Add(Item.Potion, "Poção de cura", development.HasCracks || shadowItems);
             Add(Item.Flask, "Frasco vazio", development.HasCracks && development.Page != StoryPage.DevourerChoice);
             Add(Item.Venom, "Frasco de veneno", development.HasPrison && development.Page != StoryPage.DevourerChoice);
             Add(Item.LateSkill, mage ? "Relâmpago Arcano" : "Riposta Secreta", development.HasPrison || development.HasLibrary);
-            Add(Item.Bestiary, "Bestiário", development.HasLibrary);
+            Add(Item.Bestiary, "Bestiário", development.HasLibrary && !development.SecondCampaign);
             Add(Item.GoldKey, "Chave Áurea", development.HasLibrary && !development.Shared);
             Add(Item.GreenKey, "Chave Virente", development.HasLibrary && !development.Shared);
             Add(Item.EbonyKey, "Chave Ébano", development.HasLibrary &&
@@ -358,38 +425,44 @@ namespace IronTournament.Bootstrap
                     development.Rewards[index] = (development.Rewards[index] + 1) % choices.Count));
             }
 
-            AddReward(0, "Saque do Goblin", development.Page >= StoryPage.ColdForest ||
+            AddReward(0, development.SecondCampaign ? "Saque da floresta" : "Saque do Goblin", development.Page >= StoryPage.ColdForest ||
                 development.Page is StoryPage.Food or StoryPage.Farewell or StoryPage.Exit or StoryPage.Finished);
-            AddReward(1, "Saque do Esqueleto", development.HasBridge ||
+            AddReward(1, development.SecondCampaign ? "Saque do Amálgama" : "Saque do Esqueleto", development.HasBridge ||
                 development.Page is StoryPage.Castle or StoryPage.SkeletonFinished);
-            AddReward(2, "Saque do Cavaleiro", development.HasHall || development.Page == StoryPage.Anteroom);
-            AddReward(3, "Saque do Lobisomem", development.HasLibrary);
+            AddReward(2, development.SecondCampaign ? "Saque da Armadura Espectral" : "Saque do Cavaleiro", development.HasHall || development.Page == StoryPage.Anteroom);
+            AddReward(3, development.SecondCampaign ? "Saque da Besta Lupina" : "Saque do Lobisomem", development.HasLibrary);
         }
 
-        private void LaunchDevelopment()
+        private void LaunchDevelopment() => StartDevelopmentScenario(development);
+
+        private void StartDevelopmentScenario(StoryDevelopmentScenario settings)
         {
             StoryRun scenario;
             try
             {
-                scenario = development.Build(content);
+                scenario = settings.Build(content);
                 scenario.Validate();
                 if (!ValidSave(scenario)) throw new InvalidOperationException("Invalid scenario checkpoint.");
             }
             catch (Exception error) when (error is InvalidOperationException || error is ArgumentException)
             {
-                Debug.LogWarning($"Não foi possível iniciar {development.Page}: {error}");
+                Debug.LogWarning($"Não foi possível iniciar {settings.Page}: {error}");
                 developmentError = "A combinação selecionada não pôde ser iniciada.";
                 ShowDevelopment();
                 return;
             }
 
             developmentRun = true;
+            activeDevelopment = settings;
             run = scenario;
             battle = null;
             inventoryReturn = null;
             notice = null;
             mazeAcidDamage = 0;
             cryResponse = false;
+            melody.Clear();
+            selectedNotes = 0;
+            krakenEmerging = false;
             atHome = false;
             view.OpenDevelopment = ShowDevelopment;
             Render();

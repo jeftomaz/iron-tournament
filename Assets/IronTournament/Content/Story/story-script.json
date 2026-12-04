@@ -1,4 +1,27 @@
 {
+  "secondBestiary": [
+    {"id": "Goblin", "title": "GOBLIN", "text": "Verde, pequeno e não muito inteligente."},
+    {"id": "LesserSpecter", "title": "ESPECTRO MENOR", "text": "Força vital de um ser pequeno."},
+    {"id": "Skeleton", "title": "ESQUELETO", "text": "Restos mortais reanimados."},
+    {"id": "BoneAmalgamation", "title": "AMALGAMA DE OSSOS", "text": "Restos não dormentes."},
+    {"id": "Knight", "title": "CAVALEIRO (GUERREIRO CORROMPIDO)", "text": "Um antigo herói caído."},
+    {"id": "GreaterSpecter", "title": "ESPECTRO MAIOR", "text": "Força vital de um ser pleno."},
+    {"id": "SpectralArmor", "title": "ARMADURA ESPECTRAL", "text": "Peças de armadura unidas e reanimadas por espíritos vagantes."},
+    {"id": "StoneColossus", "title": "COLOSSO DE PEDRA", "text": "Criatura gigante feita de blocos de pedra reanimados pela Dama do Lago."},
+    {"id": "Werewolf", "title": "LOBISOMEM", "text": "Fera chamada pela lua."},
+    {"id": "LupineBeast", "title": "BESTA LUPINA", "text": "Uma fera gigante de pelo escuro e dentes afiados."},
+    {"id": "Serpentarium", "title": "SERPENTÁRIO", "text": "Víbora mutante."},
+    {"id": "CrystalKraken", "title": "KRAKEN DE CRISTAL", "text": "Ser primitivo que habita as profundezas da montanha."},
+    {"id": "PrimordialVampire", "title": "VAMPIRO PRIMORDIAL", "text": "Sem origem conhecida, a criatura vaga pela noite caçando suas presas, porém também protegendo o castelo."},
+    {"id": "Vampire", "title": "VAMPIRO", "text": "Criatura da noite e do sangue."},
+    {"id": "HumanDevourer", "title": "DEVORADOR DE HUMANOS", "text": "Resquício de seres quase humanos."},
+    {"id": "MortalProjection", "title": "PROJEÇÃO MORTAL", "text": "Um crânio colossal com mãos espectrais."},
+    {"id": "Necromancer", "title": "NECROMANTE", "text": "Mestre das artes arcanas corrompido."},
+    {"id": "DemonKing", "title": "REI DEMÔNIO", "text": "Manifestação de dor e punição."},
+    {"id": "LionStatue", "title": "ESTÁTUA DO LEÃO", "text": "A pedra irradia calor."},
+    {"id": "LambStatue", "title": "ESTÁTUA DO CORDEIRO", "text": "A estátua se fecha em defesa."},
+    {"id": "EagleStatue", "title": "ESTÁTUA DA ÁGUIA", "text": "Seu grito desorienta quem o ouve."}
+  ],
   "missionLetter": "[saudação],\n\nChegou ao nosso conhecimento de que uma região, nos confins do norte, está sendo assolada por trevas jamais vistas.\nNossos membros não se comunicam há meses, o que nos leva a crer que pereceram para o que quer que esteja causando esse sofrimento…\nInvestigue a região, começando por uma vila isolada aos pés da montanha de Hoback.\nDescubra o que está acontecendo, recupere as relíquias lá perdidas e liberte esse lugar.\n\n[lema].\n\n[ordem].",
   "legionDiary": "[saudação],\n\nNa noite passada, um objeto foi encontrado no topo da montanha.\nEle se assemelha à uma coroa, porém distorcida.\nAinda não temos certeza do que se trata, porém alguns magos suspeitam de possuir capacidades sobrenaturais.\nUm mago e um guerreiro foram designados para descer e vigiar a vila enquanto não identificamos o que esse objeto é capaz.\n\n[lema].\n\n[ordem].",
   "guardianQuestions": [
@@ -15,7 +38,276 @@
   "warriorDiary": "Já perdi as contas de quanto tempo estou andando nesse maldito salão.\nFicou ouvindo sons do lado de fora, como se estivessem arranhando as paredes.\nPior ainda, fico ouvindo sons vindo do teto.\nNão sei o que é, mas tenho certeza que tem algo me observando de cima.\nSeja o que for, não pronto para mim.\nCom minha armadura, nada poderá me parar.",
   "vampireDiary": "No começo, foi estranho. Acordei com dores pelo corpo todo, sem entender direito onde estava.\nMinha fome crescia a cada segundo.\nVi ratos correndo pelo lugar, mas consegui afastar a vontade da minha cabeça.\nTentei me distrair e li alguns dos livros. Eram tantos.\nUm dia, a porta se abriu e uma pessoa entrou.\nFiquei escondido, não sabia se estava lá atrás de mim, perdida ou em busca de algo.\nAlgumas horas se passaram e aquela pessoa continuava andando aqui, mas logo entendi que estava procurando uma saída.\nEu sabia que a única forma era por aquela porta, que nunca se abria, ou, talvez, por uma abertura no teto; a qual eu nunca poderia alcançar.\nNão demorou muito mais para eu decidir o que iria fazer. A fome era grande demais.\nAinda me lembro dela chorando, implorando por sua vida.",
   "joanaLetter": "Meu amor,\n\nNão posso mais viver dessa forma.\nDepois que nossos filhos se foram, vivemos apenas aguardando seus retornos na sombra dessa montanha amaldiçoada.\nEsse lugar já foi uma vila linda e onde eu tinha certeza que passaria os últimos dos meus dias feliz ao lado de vocês.\nAgora, tudo se foi.\nVou até o castelo tentar dar um fim nesse pesadelo, pelo bem de todos.\nRobert irá comigo. Com sua armadura, sei que ninguém será capaz de parar ele.\nKlaus ficará na vila. Se algo acontecer, vá até sua casa. Ele irá proteger todos que ficaram.\nNossos mantimentos poderão te manter bem até retornarmos.\nEspere por nós.\n\nCom amor,\n\nAdam.",
+  "kingDiary": "O cerco continua.\nNão sei por mais quanto tempo vamos resistir, mas cada vez mais coisas estranhas ocorrem ao redor daquela coroa.\nPrimeiro, foram os animais, agora até o chão tem se alterado, exibindo blocos de pedra negra.\nNenhum de nossos magos conseguiu interagir com o objeto sem que isso os… não gosto de pensar nisso.\nPreciso voltar ao palácio ou o povo começar a suspeitar que há algo de muito errado aqui.\nA vila abaixo é o ponto mais vulnerável atualmente, com muitos camponeses.\nSei que será necessário tomar uma decisão em breve, mas… estou com receio do que talvez teremos que fazer",
   "dialogues": [
+    {
+      "id": "secondVillageVampire",
+      "lines": [
+        { "speaker": "Vampiro", "text": "Você, [classe do protagonista]. O que busca nesse lugar?" },
+        { "speaker": "Protagonista", "text": "Vim destruir o mal que assola essas terras. Você busca me impedir?" },
+        { "speaker": "Vampiro", "text": "Não mais. Eu já estive sob o controle do Rei, mas estou livre. Agora busco apenas encontrar meu filho." },
+        { "speaker": "Protagonista", "text": "Como ele se chama?" },
+        { "speaker": "Vampiro", "text": "Charles. Tem cerca de oito anos. Espero que esteja bem…" }
+      ]
+    },
+    {
+      "id": "secondCharles",
+      "lines": [
+        { "speaker": "Criança", "text": "Quem é você?" },
+        { "speaker": "Protagonista", "text": "Sou um [classe do protagonista]. Vim libertar essa região." },
+        { "speaker": "Criança", "text": "Outro como você já veio, mas… acho que não sobreviveu." },
+        { "speaker": "Protagonista", "text": "Entendo. Não se preocupe. Como você se chama?" },
+        { "speaker": "Criança", "text": "Eu sou Charles." },
+        { "speaker": "Protagonista", "text": "Você está sozinho aqui?" },
+        { "speaker": "Criança", "text": "Meu pai e outras pessoas da vila foram para a montanha tentar parar o que está acontecendo lá. Depois, minha mãe foi também. Ninguém voltou." },
+        { "speaker": "Protagonista", "text": "[resposta a Charles]" }
+      ]
+    },
+    {
+      "id": "secondReunion",
+      "lines": [
+        { "speaker": "Criança", "text": "Ah! Um vampiro…" },
+        { "speaker": "Protagonista", "text": "Esse é…?" },
+        { "speaker": "Vampiro", "text": "Charles… Meu filho, me desculpe." },
+        { "speaker": "Criança", "text": "P-pai? É você?" },
+        { "speaker": "Vampiro", "text": "Eu falhei, mas não irei te abandonar." },
+        { "speaker": "Narrador", "text": "Charles se aproxima e abraça o pai." },
+        { "speaker": "Vampiro", "text": "Obrigado, [classe do protagonista]. Devo proteger meu filho, mas tenho uma dívida com você. Se precisar de mim, conte comigo." },
+        { "speaker": "Protagonista", "text": "Obrigado. Devo seguir minha jornada." },
+        { "speaker": "Vampiro", "text": "Antes de ir, leve o Cristal do Destino. Vai te ajudar a tomar a decisão certa." }
+      ]
+    },
+    {
+      "id": "secondGoblin",
+      "lines": [
+        { "speaker": "Goblin", "text": "Malditos! Vão morrer, sim…" },
+        { "speaker": "Narrador", "text": "O Goblin se vira ao lado do corpo que ficou na clareira." },
+        { "speaker": "Goblin", "text": "Você! Vocês vão pagar por isso!" },
+        { "speaker": "Protagonista", "text": "Teve o final que merecia." },
+        { "speaker": "Goblin", "text": "Vou cuidar de você. Sim, o Rei vai me recompensar…" }
+      ]
+    },
+    {
+      "id": "secondSpecter",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Quantas perdas esse lugar já sofreu?" },
+        { "speaker": "Narrador", "text": "O túmulo treme. Um fantasma atravessa a terra." },
+        { "speaker": "Espectro Menor", "text": "Ahh… Onde estou?" },
+        { "speaker": "Protagonista", "text": "Um fantasma…" },
+        { "speaker": "Espectro Menor", "text": "O quê? Eu? Eu morri? Por quê?" },
+        { "speaker": "Protagonista", "text": "Eu não sei. Me desculpe." },
+        { "speaker": "Espectro Menor", "text": "Mas onde eles estão? Eles prometeram que iam voltar!" },
+        { "speaker": "Protagonista", "text": "Quem?" },
+        { "speaker": "Espectro Menor", "text": "Meus pais… O que você fez com eles?" },
+        { "speaker": "Protagonista", "text": "Eu? Não…" },
+        { "speaker": "Narrador", "text": "O espectro lança um ataque." }
+      ]
+    },
+    {
+      "id": "secondSpecterAfter",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Desculpe, não sei o que houve aqui." },
+        { "speaker": "Espectro Menor", "text": "Eu estou me lembrando. Procurava comida quando um Goblin me atacou. Então, um [classe anterior] chegou, mas acho que já era tarde. Não lembro de mais nada." },
+        { "speaker": "Protagonista", "text": "Sinto muito por isso." }
+      ]
+    },
+    {
+      "id": "secondSpecterAfterMet",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Desculpe, não sei o que houve aqui." },
+        { "speaker": "Espectro Menor", "text": "Eu estou me lembrando. Procurava comida quando um Goblin me atacou. Então, um [classe anterior] chegou, mas acho que já era tarde. Não lembro de mais nada." },
+        { "speaker": "Protagonista", "text": "Eu entendo. Como você se chama?" },
+        { "speaker": "Espectro Menor", "text": "Charles." },
+        { "speaker": "Protagonista", "text": "Tenho certeza de que seus pais vão te encontrar." }
+      ]
+    },
+    {
+      "id": "secondSpecterSoup",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Fique com isso." },
+        { "speaker": "Espectro Menor", "text": "Obrigado. Não consigo pegar, mas pode deixar aqui. Antes de ir, por favor, abra meu túmulo." },
+        { "speaker": "Narrador", "text": "Entre os restos no caixão repousa um cristal branco." },
+        { "speaker": "Espectro Menor", "text": "Leve esse cristal com você. Ele ajuda a fazer a coisa certa." }
+      ]
+    },
+    {
+      "id": "secondAmalgamation",
+      "lines": [
+        { "speaker": "Narrador", "text": "Diversos ossos saem da terra e se reúnem numa criatura disforme." }
+      ]
+    },
+    {
+      "id": "secondArmor",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Arghh…" },
+        { "speaker": "Armadura Espectral", "text": "…" },
+        { "speaker": "Protagonista", "text": "Para trás, seja lá o que você for." },
+        { "speaker": "Armadura Espectral", "text": "N o v o   i n v a s o r… M o r r a…" }
+      ]
+    },
+    {
+      "id": "secondBridgeFall",
+      "lines": [
+        { "speaker": "Narrador", "text": "A Armadura Espectral arremessa o protagonista para fora da ponte." },
+        { "speaker": "Narrador", "text": "A queda termina nas águas do lago." }
+      ]
+    },
+    {
+      "id": "secondLake",
+      "lines": [
+        { "speaker": "Narrador", "text": "Ao amanhecer, o protagonista desperta à beira do lago. Uma figura pálida flutua sobre a água." },
+        { "speaker": "Protagonista", "text": "Onde estou?" },
+        { "speaker": "Dama do lago", "text": "Está na entrada do mundo inferior." },
+        { "speaker": "Protagonista", "text": "Eu morri?" },
+        { "speaker": "Dama do lago", "text": "Ainda não. Mas ainda é fraco para continuar, [classe do protagonista]." },
+        { "speaker": "Protagonista", "text": "Não tenho escolha. Outros já falharam nesse caminho, não é?" },
+        { "speaker": "Dama do lago", "text": "Sim, outros como você." },
+        { "speaker": "Protagonista", "text": "Pode me ajudar?" },
+        { "speaker": "Dama do lago", "text": "Não da forma como você gostaria, mas sim. Avance pelo caminho entre as árvores até encontrar as ruínas." },
+        { "speaker": "Narrador", "text": "O protagonista avança para o caminho indicado." }
+      ]
+    },
+    {
+      "id": "secondStairs",
+      "lines": [
+        { "speaker": "Narrador", "text": "O caminho entre ossadas leva a uma área circular, ao pé das escadarias." },
+        { "speaker": "Dama do lago", "text": "Está pronto?" },
+        { "speaker": "Protagonista", "text": "Comece." },
+        { "speaker": "Narrador", "text": "O chão treme e blocos de pedra se unem em uma criatura colossal." }
+      ]
+    },
+    {
+      "id": "secondColossus",
+      "lines": [
+        { "speaker": "Dama do lago", "text": "Você precisa estar pronto para inimigos maiores e mais fortes do que você, [classe do protagonista]." },
+        { "speaker": "Protagonista", "text": "Preciso viver para isso." },
+        { "speaker": "Dama do lago", "text": "Sobreviva e sua recompensa o fará chegar mais longe. Prepare-se." }
+      ]
+    },
+    {
+      "id": "secondColossusAfter",
+      "lines": [
+        { "speaker": "Dama do lago", "text": "Muito bem, [classe do protagonista]. Sua força ainda não é suficiente, mas está melhorando." },
+        { "speaker": "Protagonista", "text": "Apesar da dor, agradeço a ajuda. Como posso entrar no castelo agora?" },
+        { "speaker": "Dama do lago", "text": "O último dos seus utilizou a passagem pelas montanhas, porém essa já não existe mais. Você terá que trilhar um caminho diferente." },
+        { "speaker": "Narrador", "text": "O círculo de pedra se desfaz, revelando uma coluna e uma escadaria em espiral." },
+        { "speaker": "Narrador", "text": "O protagonista desce as escadarias rumo à escuridão." }
+      ]
+    },
+    {
+      "id": "secondCourtyard",
+      "lines": [
+        { "speaker": "Leão", "text": "Sua jornada não será nada fácil, estranho." },
+        { "speaker": "Protagonista", "text": "De fato, estátua. Devo me preocupar com você também?" },
+        { "speaker": "Leão", "text": "No momento certo, talvez. Imagino que esteja buscando seu companheiro." },
+        { "speaker": "Protagonista", "text": "O que aconteceu?" },
+        { "speaker": "Leão", "text": "O que acontece com todos que são arrogantes demais para pararem. Coragem excessiva nem sempre é uma virtude." },
+        { "speaker": "Protagonista", "text": "Agradeço o conselho, mas devo continuar." },
+        { "speaker": "Leão", "text": "Cautela. Se não há dúvida em seu coração, talvez você já esteja trilhando um caminho que não deseja." },
+        { "speaker": "Narrador", "text": "Os olhos da estátua se apagam. Um som ecoa do outro lado do pátio." }
+      ]
+    },
+    {
+      "id": "secondAnteroom",
+      "lines": [
+        { "speaker": "Cordeiro", "text": "Vocês têm se mostrado seres mais ingênuos do que eu imaginava." },
+        { "speaker": "Protagonista", "text": "Outros já vieram a esse lugar?" },
+        { "speaker": "Cordeiro", "text": "Sim, muitos. Tentei avisar parte deles, mas foram teimosos, assim como você." },
+        { "speaker": "Protagonista", "text": "Temos uma missão a cumprir. E algo me diz que você faz mais parte dela do que parece." },
+        { "speaker": "Cordeiro", "text": "Não se preocupe, [classe do protagonista]. Nos encontraremos de novo." }
+      ]
+    },
+    {
+      "id": "secondAnteroomReturn",
+      "lines": [
+        { "speaker": "Narrador", "text": "Ao sair do Salão Carnal, o protagonista volta ao pátio e olha para a entrada do castelo." },
+        { "speaker": "Narrador", "text": "Ao se virar, vê novamente a entrada da Antessala Efêmera no lugar da saída do salão." },
+        { "speaker": "Cordeiro", "text": "Vejo que ainda não morreu, [classe do protagonista]." },
+        { "speaker": "Protagonista", "text": "Você disse isso da última vez, não?" },
+        { "speaker": "Cordeiro", "text": "Seu companheiro disse a mesma coisa, sabia?" },
+        { "speaker": "Protagonista", "text": "Onde ele está? O que vocês fizeram com ele?" },
+        { "speaker": "Cordeiro", "text": "Não se preocupe com isso. Você irá se encontrar com ele em breve." },
+        { "speaker": "Protagonista", "text": "Diga e serei misericordioso." },
+        { "speaker": "Cordeiro", "text": "Há! Ainda mais arrogante? Seu destino será interessante." }
+      ]
+    },
+    {
+      "id": "secondLupine",
+      "lines": [
+        { "speaker": "Narrador", "text": "A criatura observa o protagonista, mostrando as presas." },
+        { "speaker": "Protagonista", "text": "Para trás, criatura." }
+      ]
+    },
+    {
+      "id": "secondLupineAfter",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Obrigado. Como chegou aqui?" },
+        { "speaker": "Vampiro", "text": "Mesmo que o controle do Rei tenha cessado, nós, criaturas, ainda lembramos como este lugar funciona." },
+        { "speaker": "Protagonista", "text": "Eu entendo. Você deve voltar para cuidar de seu filho, não?" },
+        { "speaker": "Vampiro", "text": "No final, ajudar a derrotar esse mal irá salvar a todos. Tenha cuidado no caminho e leve este fragmento do Amuleto da Legião." },
+        { "speaker": "Narrador", "text": "O Vampiro voa para a escuridão." }
+      ]
+    },
+    {
+      "id": "secondPrimordialReunited",
+      "lines": [
+        { "speaker": "Vampiro", "text": "Cuidado. É uma armadilha." },
+        { "speaker": "Protagonista", "text": "Obrigado. Esconde algo de útil?" },
+        { "speaker": "Vampiro", "text": "Escondia. Aqui, leve o bestiário. Espero que ajude em sua jornada." },
+        { "speaker": "Protagonista", "text": "Irá, com certeza." },
+        { "speaker": "Vampiro", "text": "Já encontrou a chave? Deve encontrar para sair desse lu…" },
+        { "speaker": "Narrador", "text": "O Vampiro Primordial ataca em pleno voo e o arremessa para longe." },
+        { "speaker": "Protagonista", "text": "Não!" },
+        { "speaker": "Vampiro Primordial", "text": "Fraco!" },
+        { "speaker": "Protagonista", "text": "Vai pagar por isso, criatura!" }
+      ]
+    },
+    {
+      "id": "secondPrimordial",
+      "lines": [
+        { "speaker": "Narrador", "text": "Rosas envolvem um bestiário na estante. A Besta Lupina salta das sombras e afasta o protagonista." },
+        { "speaker": "Protagonista", "text": "Afasta-se, besta!" },
+        { "speaker": "Besta Lupina", "text": "Não…" },
+        { "speaker": "Protagonista", "text": "Saia do meu caminho." },
+        { "speaker": "Besta Lupina", "text": "É… uma… armadilha…" },
+        { "speaker": "Protagonista", "text": "O quê? Onde?" },
+        { "speaker": "Besta Lupina", "text": "Ele está vin…" },
+        { "speaker": "Narrador", "text": "A Besta se esquiva do Vampiro Primordial e fica ao lado do protagonista." }
+      ]
+    },
+    {
+      "id": "secondPrimordialAfterReunited",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Obrigado." },
+        { "speaker": "Besta Lupina", "text": "Vá… Ainda há o que ser feito…" },
+        { "speaker": "Narrador", "text": "A Besta avança para as sombras na direção do Vampiro. Entre os restos do Primordial há um fragmento do Amuleto da Legião." }
+      ]
+    },
+    {
+      "id": "secondPrimordialAfter",
+      "lines": [
+        { "speaker": "Protagonista", "text": "Obrigado. Não teria conseguido sozinho." },
+        { "speaker": "Besta Lupina", "text": "[classe do protagonista]… Vá. Há muito o que fazer. Leve…" },
+        { "speaker": "Narrador", "text": "A Besta entrega um fragmento do Amuleto da Legião." }
+      ]
+    },
+    {
+      "id": "secondAnteroomAfterLibrary",
+      "lines": [
+        { "speaker": "Cordeiro", "text": "Ainda busca sua morte, [classe do protagonista]?" },
+        { "speaker": "Protagonista", "text": "Busco destruir o mal que aqui habita." },
+        { "speaker": "Cordeiro", "text": "Sim. É o que todos dizem." },
+        { "speaker": "Protagonista", "text": "O que houve aqui, antes de mim?" },
+        { "speaker": "Cordeiro", "text": "Muitos vieram com a mesma missão que você carrega. Todos falharam." },
+        { "speaker": "Protagonista", "text": "É por isso que estou aqui. Darei fim a esse pesadelo." },
+        { "speaker": "Cordeiro", "text": "E o que te faz acreditar que irá conseguir?" },
+        { "speaker": "Protagonista", "text": "Não estou sozinho." },
+        { "speaker": "Cordeiro", "text": "Isso nós veremos. Mas não deixe minhas palavras te desencorajarem. Aqui, use isso." },
+        { "speaker": "Narrador", "text": "Uma chave negra surge na boca da estátua." },
+        { "speaker": "Protagonista", "text": "Uma chave? Cada uma delas me levou para um lugar pior deste castelo amaldiçoado." },
+        { "speaker": "Cordeiro", "text": "Foram feitas para enganar invasores. São armadilhas que vão te prender aqui para sempre. Leve esta. Irá te levar para onde realmente deseja ir." }
+      ]
+    },
     { "id": "passageIntro", "lines": [
       {"speaker": "Narrador", "text": "Você desperta numa ilha de terra suspensa no vazio. Ossadas colossais emergem da névoa, e há outras ilhas ao longe."},
       {"speaker": "Projeção Mortal", "text": "[classe do protagonista], você já foi longe demais"},
@@ -757,19 +1049,22 @@
           "text": "Ao fim, uma clareira iluminada pelos frios raios de sol."
         }
       ]
-    }
+    },
+    {"id": "secondShadowTunnel", "lines": [{"speaker": "Dama do lago", "text": "Não tenha medo, [classe do protagonista]."}, {"speaker": "Protagonista", "text": "O que é esse lugar?"}, {"speaker": "Dama do lago", "text": "Essa montanha é mais antiga do que os olhos podem ver. Há um caminho que pode te levar ao local que busca, mas precisará de coragem."}, {"speaker": "Protagonista", "text": "Farei o que for preciso."}, {"speaker": "Profundezas Sombrias", "text": "Você segue em direção a uma luz arroxeada."}, {"speaker": "Profundezas Sombrias", "text": "Uma ametista maior do que você emite uma luz pálida e roxa."}, {"speaker": "Profundezas Sombrias", "text": "Outros cristais se acendem. Rios subterrâneos cruzam a caverna, e vinhas se enrolam nas pedras."}]},
+    {"id": "secondCemetery", "lines": [{"speaker": "Dama do lago", "text": "Levante-se. Ainda está longe…"}, {"speaker": "Protagonista", "text": "Argh… Que lugar é esse? Você está me levando para minha morte, não é?"}, {"speaker": "Dama do lago", "text": "De certa forma, sim. Mas não da forma que teme, [classe do protagonista]."}, {"speaker": "Protagonista", "text": "O que acontece agora? Continuo caindo em um abismo sem fim?"}, {"speaker": "Dama do lago", "text": "Não seja petulante, [classe do protagonista]. Avance. Seus desafios lhe aguardam."}, {"speaker": "Cemitério da Luz", "text": "O chão de cristal começa a brilhar. Sete cristais coloridos cercam a plataforma acima da água escura."}]},
+    {"id": "secondKraken", "lines": [{"speaker": "Protagonista", "text": "Mais um desafio?"}, {"speaker": "Dama do lago", "text": "Sim. Porém esse não está sob meu controle."}]}
   ],
   "houses": [
-    "Uma mesa partida ao meio domina a sala. Os móveis estão destruídos e há manchas de sangue pelo chão.\n\nEntre os destroços, um leve sopro de ar escapa pelas tábuas quebradas.",
-    "A casa ainda guarda o calor das últimas chamas. O fogo se apaga aos poucos entre os móveis quebrados.\n\nUm sopro de ar passa pelas tábuas danificadas do chão.",
-    "O ambiente está destruído, com móveis quebrados e restos da vida que havia ali.\n\nUm rastro de sangue atravessa o chão, levando até um quarto.\n\nO que será que resta lá?",
-    "Sangue e destroços cobrem a sala. Perto de um corpo, há um caldeirão tombado.\n\nAinda resta um pouco de sopa com legumes. Ao lado, uma passagem leva ao quarto.",
-    "Móveis quebrados foram amontoados em um canto da sala.\n\nNo centro, corpos repousam em meio ao sangue. Marcas pelo chão mostram por onde foram arrastados.\n\nAo fundo, há um quarto separado."
+    "Uma mesa partida jaz entre manchas de sangue. Uma corrente de ar passa pelas tábuas do chão.",
+    "Brasas ardem entre os móveis quebrados. Um sopro de ar passa pelas tábuas do chão.",
+    "Um rastro de sangue cruza a sala até o quarto.",
+    "Ao lado dos destroços, ainda resta sopa no caldeirão.",
+    "Há corpos no centro da sala e marcas de arrasto pelo chão."
   ],
   "bedrooms": [
-    "Sobre a cama, repousa um corpo. Outro está preso à parede por uma espada.\n\nO quarto guarda os vestígios de uma luta violenta.",
-    "Uma lança atravessa a cama. Debaixo dela, uma mão imóvel se estende entre manchas de sangue.\n\nAlguém tentou se esconder aqui.",
-    "A cama está manchada de sangue. Ao fundo, um corpo ainda segura uma espada curta, atravessado por lanças.\n\nA resistência terminou aqui."
+    "Há um corpo sobre a cama. Uma espada prende outro à parede.",
+    "Uma lança atravessa a cama. Debaixo dela, há uma mão imóvel.",
+    "Ao fundo, um corpo atravessado por lanças ainda segura uma espada curta."
   ],
   "graves": [
     "Querida Lucy,\n\nNossos corações estão despedaçados.\nAndamos para longe em busca de mantimentos, mas não imaginávamos que esse inverno seria tão longo e tortuoso.\nNão deveríamos ter deixado você e seus irmãos tanto tempo sozinhos.\nQuando chegamos, tentamos acordar vocês, mas somente Charles abriu os olhos.\nSamuel estará ao seu lado para sempre agora.\nSei que você não poderá ler essa carta, mas gostaríamos que soubesse que te amamos e sempre a levaremos conosco em nossa memória.\nPor favor, volte para nós.\n\nAdam.",

@@ -16,9 +16,9 @@ MonoBehaviour:
   side: 2
   displayName: Serpentário
   baseStats:
-    maximumHealth: 160
-    attack: 45
-    defense: 40
+    maximumHealth: 145
+    attack: 29
+    defense: 35
   abilities:
   - {fileID: 11400000, guid: d9800e89631625a448a01de68c5f263b, type: 2}
   portrait: {fileID: -1505471383403432660, guid: dcb340debe7a3443597dfb32ad6232e7, type: 3}

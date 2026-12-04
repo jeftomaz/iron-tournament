@@ -27,6 +27,20 @@ namespace IronTournament.Core
                 && hero.IsHealthAtOrBelow(ThresholdPercent);
         }
 
+        public static int StoryBonus(CombatantState opponent)
+        {
+            if (opponent.HasRaged || (long)opponent.CurrentHealth * 100 >= (long)opponent.Stats.MaximumHealth * ThresholdPercent)
+                return 0;
+            return opponent.Id switch
+            {
+                CombatantId.Werewolf or CombatantId.CrystalKraken or CombatantId.LupineBeast or
+                    CombatantId.Serpentarium or CombatantId.Vampire => 15,
+                CombatantId.PrimordialVampire or CombatantId.HumanDevourer or CombatantId.TreasureGuardian or
+                    CombatantId.MortalProjection or CombatantId.Necromancer => 25,
+                _ => 0
+            };
+        }
+
         public static int Excess(CombatantState target)
         {
             return Math.Max(0, target.CurrentHealth - target.HealthAtPercent(ThresholdPercent));

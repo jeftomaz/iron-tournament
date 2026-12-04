@@ -11,7 +11,9 @@ namespace IronTournament.Content
     [Serializable]
     public sealed class GuardianQuestion { public string prompt; public string[] answers; }
     [Serializable]
-    public sealed class StoryScript { public StoryDialogue[] dialogues; public GuardianQuestion[] guardianQuestions; public string[] houses; public string[] bedrooms; public string[] graves; public string skeletonLetter; public string prisonerLetter; public string missionLetter; public string legionDiary; public string warriorDiary; public string vampireDiary; public string joanaLetter; }
+    public sealed class StoryBestiaryEntry { public string id; public string title; public string text; }
+    [Serializable]
+    public sealed class StoryScript { public StoryDialogue[] dialogues; public GuardianQuestion[] guardianQuestions; public string[] houses; public string[] bedrooms; public string[] graves; public string skeletonLetter; public string prisonerLetter; public string missionLetter; public string legionDiary; public string warriorDiary; public string vampireDiary; public string joanaLetter; public StoryBestiaryEntry[] secondBestiary; public string kingDiary; }
 
     [Serializable]
     public sealed class CombatantArt
@@ -41,6 +43,8 @@ namespace IronTournament.Content
         public Sprite[] mageCloseUps;
         public Sprite goblinCloseUp, childCloseUp, skeletonCloseUp, knightCloseUp, lakeLadyCloseUp, forestCloseUp;
         public Sprite letterOpened;
+        public Sprite goblinCombat, skeletonCombat, knightCombat, werewolfCombat, vampireCombat;
+        public Sprite serpentCombat, devourerCombat, devourerVenomCombat, guardianCombat;
         public Sprite[] graveObjects;
         public Sprite bridgeFar;
         public Sprite cageInterior;
@@ -49,8 +53,9 @@ namespace IronTournament.Content
         public EncounterDefinition werewolf;
         public Sprite bridge;
         public Sprite[] cages;
-        public Sprite[] cagesCollected;
-        public Sprite cageCrow;
+        public Sprite redKeyArt, purpleKeyArt, ebonyKeyArt;
+        public Sprite iceBlastScroll, guillotinePage, guardianMask, destinyCrystal;
+        public Sprite foodPortion, chaosSword, flameCloak;
         public Sprite courtyard;
         public Sprite courtyardEntrance;
         public Sprite courtyardStatue;
@@ -62,7 +67,6 @@ namespace IronTournament.Content
         public Sprite hallCreature, hallRemains, hallChainedRemains;
         public Sprite cauldrons;
         public Sprite[] cauldronContents;
-        public Sprite[] cauldronCollected;
         public Sprite knightPose;
         public Sprite werewolfPose;
         public Sprite werewolfDead;
@@ -72,6 +76,7 @@ namespace IronTournament.Content
         public Sprite ruinsPath;
         public Sprite ruinsBones;
         public Sprite ruinsClearing;
+        public Sprite ruinsCombat;
         public Sprite ruinsStairs;
         public Sprite ruinsCave;
         public CombatantDefinition greaterSpecter;
@@ -97,12 +102,24 @@ namespace IronTournament.Content
         public CombatantDefinition vampireStory;
         public Sprite[] libraryScenes;
         public Sprite towerArch, towerWall, towerPortalHand;
-        public Sprite passageFrontal, passageArena, projectionCloseUp, projectionLeftHand, projectionRightHand;
+        public Sprite towerLionStatue, towerLambStatue, towerEagleStatue;
+        public Sprite passageFrontal, passageArena, passageSkeletonsCombat, passageCombat, projectionCloseUp, projectionLeftHand, projectionRightHand;
+        public Sprite projectionLeftAttack, projectionRightAttack, projectionLeftHurt, projectionRightHurt;
+        public Sprite statuesCombat, kingCombat, kingFinalCombat;
         public Sprite deathDenAnteroom, deathDenCorridor, deathDenWhole, deathDenCracked, deathDenDimension;
         public Sprite hoodedStatue, finalFlask, deathDenFire, deathDenSoul, deathDenMark, deathDenRock;
         public Sprite lionCloseUp, lambCloseUp, eagleCloseUp, kingCloseUp, kingFinalCloseUp;
         public Sprite passageSkeletonFront, passageSkeletonSide;
         public Sprite towerStar, towerVertical, towerHorizontal, towerDiagonal, towerEagle, towerLamb, towerLion;
+        public Sprite secondGoblinArena, secondSkeletonArena, lesserSpecterArena, boneAmalgamationArena;
+        public Sprite spectralArmorArena, stoneColossusArena, lupineBeastArena, primordialVampireArena;
+        public CombatantDefinition lesserSpecter, boneAmalgamation, spectralArmor, stoneColossus, lupineBeast, primordialVampire;
+        public CombatantDefinition crystalKraken;
+        public CombatantArt krakenTentacles;
+        public Sprite[] krakenWeakened, krakenRegenerating;
+        public Sprite shadowEntrance, shadowTunnel, shadowShard, shadowCave, shadowHex, shadowCollapse;
+        public Sprite shadowSquirrel, bronzeBell, crystalDark, crystalBright, crystalResonance, crystalWater, crystalBridge;
+        public Sprite[] crystalNotes;
         public Sprite village;
         public Sprite distantVillage;
         public Sprite forestPath;

@@ -21,6 +21,12 @@ namespace IronTournament.Core
         }
     }
 
+    public sealed class AllyJoinedEvent : BattleEvent
+    {
+        public AllyJoinedEvent(CombatantId ally) => Ally = ConfigurationGuard.Defined(ally, nameof(ally));
+        public CombatantId Ally { get; }
+    }
+
     public sealed class AbilityUsedEvent : BattleEvent
     {
         public AbilityUsedEvent(CombatantId actor, AbilityId ability)

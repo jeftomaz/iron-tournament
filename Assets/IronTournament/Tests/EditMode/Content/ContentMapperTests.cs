@@ -106,14 +106,18 @@ namespace IronTournament.Content.Tests
             var serpent = ContentMapper.BuildCombatant(story.serpentarium);
             var devourer = ContentMapper.BuildCombatant(story.humanDevourer);
             var werewolf = ContentMapper.BuildEncounter(story.werewolf).Opponent;
+            Assert.That(ContentMapper.BuildCombatant(story.warrior, story: true).BaseStats, Is.EqualTo(new CombatantStats(150, 28, 20)));
+            Assert.That(ContentMapper.BuildCombatant(story.mage, story: true).BaseStats, Is.EqualTo(new CombatantStats(120, 30, 5)));
+            Assert.That(ContentMapper.BuildEncounter(story.knight, story: true).Opponent.BaseStats, Is.EqualTo(new CombatantStats(100, 29, 35)));
+            Assert.That(ContentMapper.BuildEncounter(story.knight).Opponent.BaseStats.Attack, Is.EqualTo(35));
             Assert.That(specter.Id, Is.EqualTo(CombatantId.GreaterSpecter));
-            Assert.That(specter.BaseStats, Is.EqualTo(new CombatantStats(130, 35, 30)));
+            Assert.That(specter.BaseStats, Is.EqualTo(new CombatantStats(110, 28, 30)));
             Assert.That(serpent.Id, Is.EqualTo(CombatantId.Serpentarium));
-            Assert.That(serpent.BaseStats, Is.EqualTo(new CombatantStats(160, 45, 40)));
+            Assert.That(serpent.BaseStats, Is.EqualTo(new CombatantStats(145, 29, 35)));
             Assert.That(devourer.Id, Is.EqualTo(CombatantId.HumanDevourer));
-            Assert.That(devourer.BaseStats, Is.EqualTo(new CombatantStats(200, 55, 50)));
+            Assert.That(devourer.BaseStats, Is.EqualTo(new CombatantStats(180, 36, 42)));
             Assert.That(werewolf.Id, Is.EqualTo(CombatantId.Werewolf));
-            Assert.That(werewolf.BaseStats, Is.EqualTo(new CombatantStats(160, 45, 45)));
+            Assert.That(werewolf.BaseStats, Is.EqualTo(new CombatantStats(155, 33, 35)));
             Assert.That(story.Art(CombatantId.GreaterSpecter)?.combat[1], Is.Not.Null);
             Assert.That(story.catacombsScenes.Length, Is.EqualTo(5));
             Assert.That(story.catacombsScenes, Has.All.Not.Null);
@@ -134,8 +138,21 @@ namespace IronTournament.Content.Tests
             Assert.That(story.libraryScenes[10].rect.height, Is.GreaterThan(1000));
             Assert.That(story.treasureScenes[6].rect.height, Is.GreaterThan(1000));
             Assert.That(story.treasureScenes[8].rect.width, Is.GreaterThan(1000));
-            Assert.That(ContentMapper.BuildCombatant(story.vampireStory).BaseStats, Is.EqualTo(new CombatantStats(200, 55, 50)));
-            Assert.That(ContentMapper.BuildCombatant(story.treasureGuardian).BaseStats, Is.EqualTo(new CombatantStats(230, 60, 50)));
+            Assert.That(ContentMapper.BuildCombatant(story.vampireStory).BaseStats, Is.EqualTo(new CombatantStats(180, 35, 42)));
+            Assert.That(ContentMapper.BuildCombatant(story.treasureGuardian).BaseStats, Is.EqualTo(new CombatantStats(210, 39, 45)));
+            Assert.That(ContentMapper.BuildCombatant(story.boneAmalgamation).BaseStats, Is.EqualTo(new CombatantStats(70, 23, 25)));
+            Assert.That(ContentMapper.BuildCombatant(story.spectralArmor).BaseStats, Is.EqualTo(new CombatantStats(120, 30, 50)));
+            Assert.That(ContentMapper.BuildCombatant(story.stoneColossus).BaseStats, Is.EqualTo(new CombatantStats(130, 30, 45)));
+            Assert.That(ContentMapper.BuildCombatant(story.lupineBeast).BaseStats, Is.EqualTo(new CombatantStats(170, 38, 40)));
+            Assert.That(ContentMapper.BuildCombatant(story.primordialVampire).BaseStats, Is.EqualTo(new CombatantStats(195, 35, 45)));
+            Assert.That(ContentMapper.BuildCombatant(story.crystalKraken).BaseStats, Is.EqualTo(new CombatantStats(170, 32, 42)));
+            var krakenHead = story.Art(CombatantId.CrystalKraken);
+            Assert.That(story.crystalKraken.Portrait, Is.EqualTo(krakenHead.combat[1]).And.Not.Null);
+            foreach (var art in new[] { krakenHead, story.krakenTentacles })
+                foreach (var poses in new[] { art.combat, art.attack, art.hurt, art.down })
+                    Assert.That(poses, Has.Length.EqualTo(2).And.All.Not.Null);
+            Assert.That(story.krakenWeakened, Has.Length.EqualTo(3).And.All.Not.Null);
+            Assert.That(story.krakenRegenerating, Has.Length.EqualTo(3).And.All.Not.Null);
             Assert.That(story.Script.warriorDiary, Is.Not.Empty);
             Assert.That(story.Script.vampireDiary, Is.Not.Empty);
             Assert.That(story.Script.joanaLetter, Is.Not.Empty);

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c398143a4d9547a4b2c194933d2b7177, type: 3}
+  m_Name: LupineBeast
+  m_EditorClassIdentifier: IronTournament.Content::IronTournament.Content.CombatantDefinition
+  id: 26
+  side: 2
+  displayName: Besta Lupina
+  baseStats:
+    maximumHealth: 170
+    attack: 38
+    defense: 40
+  abilities:
+  - {fileID: 11400000, guid: d9800e89631625a448a01de68c5f263b, type: 2}
+  portrait: {fileID: -1505471383403432660, guid: f5bf2f02db5b94530a9419b60d1de7aa, type: 3}

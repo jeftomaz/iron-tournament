@@ -1,5 +1,61 @@
 # Progresso
 
+- 2026-12-03 — Adicionado o seletor de campanha ao Desenvolvimento, com pontos de partida da segunda campanha até a ponte de cristal e as portas da Antessala. Os testes podem ajustar o histórico de Charles e da família. Catálogo e caverna conferidos no editor. Passaram os 80 testes PlayMode.
+
+- 2026-12-03 — Enxugados os textos de exploração nas duas campanhas e removidas antecipações nas coletas, na torre e no Bestiário. A comida é identificada como sopa na vila, e a entrega surge no encontro. Coleta conferida no editor em desktop. Passaram 217 testes EditMode e 78 PlayMode.
+
+- 2026-12-03 — Coletas e revelações em fundos compartilhados passaram a usar camadas na Vila, Ponte, Salão, Biblioteca, Antessala e Câmara. O caixão de Charles usa o Cristal separado. As regras confirmadas de convocação e da Gema da União ficaram registradas para o encontro 2.8.
+
+- 2026-12-03 — Auditadas as duas campanhas até o Recanto. Organizados em `Assets` 14 PNGs e cinco estados do PixelLab com oito direções cada. Quatro composições de referência e os ZIPs originais ficam em `ArtSource/Campanha2`.
+
+- 2026-12-02 — Revistas as composições das duas campanhas. Recalibradas as proporções na Prisão de Almas e animados o impacto no portão, a esquiva e a queda no fosso. Passaram 78 testes PlayMode, com revisão visual em 360 × 640 e 1280 × 720.
+
+- 2026-12-02 — Identificadas as fontes de fragmentos das duas rotas e ativado o Amuleto da Legião com dois fragmentos. Vampiro, Lobisomem e Dama do Lago têm fichas no inventário e recrutamento com registro próprio. Passaram 217 testes EditMode e 77 PlayMode, com revisão do inventário em retrato e paisagem.
+
+- 2026-12-02 — O Kraken regenera até 25% do HP e concede 2 XP e um fragmento ao ser repelido. A ponte salva ambos os ganhos sem duplicação. Lampejo, sino e limite de 5 HP validados em 217 testes EditMode e 77 PlayMode. Card e inventário conferidos em retrato e paisagem.
+
+- 2026-12-02 — Integradas a cabeça e os tentáculos do Kraken no Cemitério da Luz, da aparição ao recuo com o sino. A ponte aparece após o recuo e ao retomar o save. Passaram 217 testes EditMode e 77 PlayMode, com revisão da aparição, arena e ponte em 360 × 640 e 1280 × 720.
+
+- 2026-12-02 — Atualizadas as fichas das campanhas narrativas, a fórmula de dano e a Fúria B/A. Saves anteriores do Guerreiro preservam os atributos registrados. Passaram 217 testes EditMode e 77 PlayMode. Ficha e aviso de Fúria conferidos em 360 × 640 e 1280 × 720.
+
+- 2026-12-02 — Registradas no roadmap as diferenças entre as notas revisadas do Obsidian e a implementação atual. As artes do Kraken estão disponíveis localmente e ainda precisam ser vinculadas ao encontro.
+
+- 2026-12-01 — Corrigido o enquadramento dos personagens na segunda campanha. Revisadas as oito arenas e os diálogos com Guerreiro e Mago em 360 × 640 e 1280 × 720. Restauradas as referências às artes das Ruínas dos Esquecidos. Passaram 77 testes PlayMode.
+
+- 2026-12-01 — Vitória na primeira campanha oferece continuar com a outra classe ou voltar ao menu. A rota A chega à decisão Áurea/Ébano, e a rota B salva após a melodia, na chegada do Kraken. O combate aguarda os assets do inimigo.
+
+- 2026-12-01 — Rebalanceados o Guardião e o Rei Demônio após testar HP isoladamente. Em 128 sementes por classe e rota, o Guardião disciplinado no B direto caiu em 81/128 e 128/128, e a Ébano concluiu em 88/128 e 60/128 (Guerreiro e Mago).
+  Na Áurea pragmática, as vitórias sobre o Rei passaram de 2 para 3 ações medianas na primeira forma e de 4 para 6 e de 3 para 4 na forma final. EditMode e PlayMode aprovados. HUD e Bestiário revisados nas duas resoluções.
+
+- 2026-12-01 — Comparadas 11 rotas no Unity a partir das bifurcações, com 128 sementes por classe e rota. Pulando o Serpentário, ambas as classes venceram o Devorador em 128/128.
+  Virente concluiu em 108/77 e Ébano em 85/57 (Guerreiro/Mago, de 128 cada). No caminho B direto, o Guardião disciplinado caiu em 13/75. Esses gargalos passam ao rebalanceamento.
+
+- 2026-12-01 — Alinhados os modificadores do Guardião e a experiência da rota justa ao roteiro 1.6 do Obsidian. O bônus do protagonista é recalculado a partir das respostas salvas. Passaram 205 testes EditMode e 76 PlayMode.
+
+- 2026-12-01 — Recalibrados o protagonista, o prisioneiro e o Devorador nas celas e na vista isométrica da Prisão de Almas. Passaram 76 testes PlayMode, com revisão das duas classes em 360 × 640 e 1280 × 720.
+
+- 2026-12-01 — Refinadas as transições de exploração, capítulos, arenas, cartas e inventário com uGUI e corrotinas. Sincronizados o ataque na ponte e o respingo no lago. Passaram 75 testes PlayMode, com revisão no Unity em 360 × 640 e 1280 × 720.
+
+- 2026-12-01 — O Recanto apresenta cada estátua e cada forma do Rei Demônio nos diálogos antes da arena. Passaram 74 testes PlayMode. As cinco entradas em combate foram revisadas em 360 × 640 e 1280 × 720.
+
+- 2026-12-01 — Integradas as estátuas de `tower_of_doom` ao retorno da Dimensão Passagem e reposicionado o brilho de cada fala. EditMode e 73 testes PlayMode aprovados, com revisão em 360 × 640 e 1280 × 720.
+
+- 2026-12-01 — A Projeção Mortal sorteia uma mão por ataque. As duas mãos e o crânio reagem juntos ao dano do protagonista. EditMode e 73 testes PlayMode aprovados, com revisão em 360 × 640 e 1280 × 720.
+
+- 2026-12-01 — Alongada a aproximação da mão do portal, com escurecimento integral antes do fim do movimento. Passaram 73 testes PlayMode e a transição para a Dimensão Passagem foi revisada em 360 × 640 e 1280 × 720.
+
+- 2026-12-01 — Adicionado card temporário para coletas, habilidades, saques e experiência da campanha. Curas imediatas mostram o HP recuperado. PlayMode aprovado. Card revisado em 360 × 640 e 1280 × 720, com Texto grande ligado e desligado.
+
+- 2026-12-01 — Revisada a escala dos inimigos em combate. Guardião ampliado em 40% com margem para o ataque. Recalibrados Esqueleto, trio da Dimensão Passagem, Vampiro, Serpentário, Devorador, estátuas e as formas do Rei Demônio. PlayMode aprovado. Revisados 17 encontros e variantes com as duas classes em 360 × 640 e 1280 × 720.
+
+- 2026-12-01 — Ajustada a altura das respostas da Máscara ao texto, com mais espaço para as três opções em retrato. Revisão visual em 360 × 640 e 1280 × 720, com Texto grande ligado e desligado. Suíte PlayMode aprovada.
+
+- 2026-11-30 — Integradas as arenas de todos os combates da primeira campanha e recalibradas as posições e escalas dos combatentes. O fundo do Devorador acompanha a escolha de usar o veneno. PlayMode aprovado e 17 encontros e variantes revisados no Unity em 360 × 640 e 1280 × 720.
+
+- 2026-11-30 — Restaurada a arte da floresta fechada e vinculadas as arenas próprias de Goblin, Esqueleto, Espectro Maior, trio de esqueletos e Projeção Mortal na campanha. PlayMode aprovado e cenas revisadas no Unity em 360 × 640 e 1280 × 720.
+
+- 2026-11-29 — Integrados os fundos de combate das Ruínas dos Esquecidos e da Dimensão Passagem. Revisados no Unity os dois confrontos em 360 × 640 e 1280 × 720. Passaram 203 testes EditMode e 73 PlayMode.
+
 - 2026-11-29 — Integrados o final da primeira campanha, o atalho da Chave Ébano e o retorno ao menu após “O Fim?”. Alegreya Sans Medium passa a compor os textos da interface de jogo. Passaram 203 testes EditMode, 72 PlayMode e o build WebGL, com revisão em 360 × 640 e 1280 × 720.
 
 - 2026-11-28 — Corrigidos os efeitos cruzados dos cinco andares conforme a matriz revisada. Passaram EditMode e PlayMode, com revisão dos giros e da abertura do portal em 360 × 640 e 1280 × 720.

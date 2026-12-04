@@ -15,6 +15,12 @@ namespace IronTournament.Core
         {
             switch (opponent)
             {
+                case CombatantId.PrimordialVampire:
+                case CombatantId.LupineBeast:
+                case CombatantId.StoneColossus:
+                case CombatantId.SpectralArmor: return new ExperienceGain(5, 3);
+                case CombatantId.BoneAmalgamation: return new ExperienceGain(3, 2);
+                case CombatantId.LesserSpecter:
                 case CombatantId.Goblin: return new ExperienceGain(2, 1);
                 case CombatantId.Skeleton: return new ExperienceGain(3, 1);
                 case CombatantId.Knight: return new ExperienceGain(3, 2);
