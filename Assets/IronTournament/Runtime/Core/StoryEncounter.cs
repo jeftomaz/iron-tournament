@@ -5,15 +5,23 @@ namespace IronTournament.Core
 {
     public static class StoryEncounter
     {
+        public static (string Name, CombatantStats Stats, int FirstHitHeal) LegionAllyProfile(LegionAlly ally) => ally switch
+        {
+            LegionAlly.Vampire => ("Vampiro fortalecido", new CombatantStats(110, 26, 20), 12),
+            LegionAlly.Werewolf => ("Lobisomem", new CombatantStats(95, 20, 10), 0),
+            LegionAlly.LakeLady => ("Dama do Lago", new CombatantStats(85, 16, 10), 0),
+            _ => throw new ArgumentOutOfRangeException(nameof(ally))
+        };
+
         public static IBattle Create(StoryRun run, CombatantConfiguration hero, EncounterConfiguration encounter)
         {
             run.Validate();
-            if (hero.Id != run.hero || encounter.Opponent.Id != CombatantId.Goblin) throw new ArgumentException("Story encounter mismatch.");
+            if (hero.Id != run.hero || encounter.Opponent.Id != run.FirstOpponent) throw new ArgumentException("Story encounter mismatch.");
             var random = new SeededRandomSource(run.seed);
             var opponent = EncounterSetup.CreateOpponent(encounter.Opponent, encounter.EnemyStatVariancePercent, false, random);
             var player = new CombatantState(hero, hero.BaseStats);
             if (run.equipment) player.EquipStoryEquipment(0);
-            return new Battle(new BattleState(player, opponent), random);
+            return new Battle(new BattleState(player, opponent), random, story: true);
         }
 
         public static IReadOnlyList<ItemConfiguration> Rewards(StoryRun run, EncounterConfiguration encounter)
@@ -42,7 +50,7 @@ namespace IronTournament.Core
         {
             if (run.reward == ItemId.None || run.goblinExperience || hero.Id != run.hero)
                 throw new InvalidOperationException("Experience unavailable.");
-            BattleExperience.Apply(hero, CombatantId.Goblin);
+            BattleExperience.Apply(hero, run.FirstOpponent);
             run.goblinExperience = true;
         }
 
@@ -60,20 +68,20 @@ namespace IronTournament.Core
             EncounterConfiguration goblin, EncounterConfiguration skeleton)
         {
             run.Validate();
-            if (hero.Id != run.hero || goblin.Opponent.Id != CombatantId.Goblin ||
-                skeleton.Opponent.Id != CombatantId.Skeleton || !run.skeletonAppeared || run.skeletonDefeated)
+            if (hero.Id != run.hero || goblin.Opponent.Id != run.FirstOpponent ||
+                skeleton.Opponent.Id != run.GraveOpponent || !run.skeletonAppeared || run.skeletonDefeated)
                 throw new ArgumentException("Story encounter mismatch.");
             var player = RestoreSkeletonHero(run, hero, goblin, false);
             var random = new SeededRandomSource(run.seed ^ 0x1f6d932b);
             var opponent = EncounterSetup.CreateOpponent(skeleton.Opponent, skeleton.EnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random);
+            return new Battle(new BattleState(player, opponent), random, story: true);
         }
 
         public static CombatantState RestoreSkeletonHero(StoryRun run, CombatantConfiguration hero,
             EncounterConfiguration goblin, bool afterBattle)
         {
             run.Validate();
-            if (hero == null || hero.Id != run.hero || goblin == null || goblin.Opponent.Id != CombatantId.Goblin ||
+            if (hero == null || hero.Id != run.hero || goblin == null || goblin.Opponent.Id != run.FirstOpponent ||
                 !run.skeletonAppeared || (afterBattle != run.skeletonDefeated))
                 throw new ArgumentException("Invalid skeleton checkpoint.");
             var health = afterBattle ? run.skeletonHealth : run.victoryHealth;
@@ -98,10 +106,11 @@ namespace IronTournament.Core
         {
             var legacy = hero.Id == CombatantId.Warrior
                 ? new CombatantStats(120, 30, 23) : new CombatantStats(110, 30, 5);
-            foreach (var stats in new[] { hero.BaseStats, legacy })
+            var previous = hero.Id == CombatantId.Warrior ? new CombatantStats(150, 25, 20) : legacy;
+            foreach (var stats in new[] { hero.BaseStats, previous, legacy })
             {
                 var state = new CombatantState(hero, stats);
-                if (run.goblinExperience) BattleExperience.Apply(state, CombatantId.Goblin);
+                if (run.goblinExperience) BattleExperience.Apply(state, run.FirstOpponent);
                 ApplyReward(run, goblin, state);
                 if (state.Stats.Attack == run.rewardAttack && state.Stats.Defense == run.rewardDefense &&
                     health <= state.Stats.MaximumHealth) return state;
@@ -111,7 +120,7 @@ namespace IronTournament.Core
 
         public static IReadOnlyList<ItemConfiguration> SkeletonRewards(StoryRun run, EncounterConfiguration encounter)
         {
-            if (encounter.Opponent.Id != CombatantId.Skeleton) throw new ArgumentException("Invalid encounter.");
+            if (encounter.Opponent.Id != run.GraveOpponent) throw new ArgumentException("Invalid encounter.");
             var pool = ItemRules.Eligible(encounter.DropPool, run.hero);
             pool.RemoveAll(item => item.Id == ItemId.FlameCloak);
             return RollRewards(pool, run.seed ^ 0x55b47119, run.skeletonReward);
@@ -125,7 +134,7 @@ namespace IronTournament.Core
                 if (item.Id == id)
                 {
                     run.skeletonReward = id;
-                    BattleExperience.Apply(hero, CombatantId.Skeleton);
+                    BattleExperience.Apply(hero, run.GraveOpponent);
                     run.skeletonExperience = true;
                     ItemRules.Apply(item, hero); run.skeletonHealth = hero.CurrentHealth;
                     run.skeletonScrolls = hero.HopeScrolls; run.skeletonHorns = hero.GuardianHorns;
@@ -140,12 +149,12 @@ namespace IronTournament.Core
         {
             run.Validate();
             if ((run.page != StoryPage.Courtyard && run.page != StoryPage.KnightBattle) || run.knightDefeated ||
-                knight == null || knight.Opponent.Id != CombatantId.Knight)
+                knight == null || knight.Opponent.Id != run.CourtyardOpponent)
                 throw new ArgumentException("Story encounter mismatch.");
             var player = RestoreKnightEntry(run, hero, goblin, skeleton);
             var random = new SeededRandomSource(run.seed ^ 0x39f6214b);
             var opponent = EncounterSetup.CreateOpponent(knight.Opponent, knight.EnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random);
+            return new Battle(new BattleState(player, opponent), random, story: true);
         }
 
         public static IBattle CreateGreaterSpecter(StoryRun run, CombatantConfiguration hero,
@@ -153,22 +162,23 @@ namespace IronTournament.Core
         {
             run.Validate();
             if (run.page != StoryPage.GreaterSpecterBattle || run.specterDefeated || specter == null ||
-                specter.Id != CombatantId.GreaterSpecter || specter.Side != CombatantSide.Enemy)
+                specter.Id != run.RuinsOpponent || specter.Side != CombatantSide.Enemy)
                 throw new ArgumentException("Story encounter mismatch.");
             var player = RestoreKnightEntry(run, hero, goblin, skeleton);
             var random = new SeededRandomSource(run.seed ^ 0x638a2915);
             var opponent = EncounterSetup.CreateOpponent(specter, EncounterConfiguration.RequiredEnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random);
+            return new Battle(new BattleState(player, opponent), random, story: true);
         }
 
         public static void RecordGreaterSpecterVictory(StoryRun run, IBattle battle)
         {
             run.Validate();
             if (run.page != StoryPage.GreaterSpecterBattle || run.specterDefeated || battle == null ||
-                battle.State.Phase != BattlePhase.Victory || battle.State.Hero.Id != run.hero || battle.State.Opponent.Id != CombatantId.GreaterSpecter)
+                battle.State.Phase != BattlePhase.Victory || battle.State.Hero.Id != run.hero || battle.State.Opponent.Id != run.RuinsOpponent)
                 throw new ArgumentException("Victory is unavailable.");
             var player = battle.State.Hero;
             run.specterDefeated = true; run.specterHealth = player.CurrentHealth;
+            if (run.secondCampaign) run.legionAllies |= LegionAlly.LakeLady;
             run.specterScrolls = player.HopeScrolls; run.specterHorns = player.GuardianHorns;
             run.specterGuardianArmed = player.IsGuardianArmed;
             run.page = StoryPage.GreaterSpecterAfter; run.dialogue = 0; run.Validate();
@@ -180,15 +190,52 @@ namespace IronTournament.Core
             run.Validate();
             if (!run.specterDefeated) throw new ArgumentException("Invalid specter checkpoint.");
             var player = RestoreKnightEntry(run, hero, goblin, skeleton);
-            BattleExperience.Apply(player, CombatantId.GreaterSpecter);
+            BattleExperience.Apply(player, run.RuinsOpponent);
             RestoreResources(player, run.specterHealth, run.specterScrolls, run.specterHorns, run.specterGuardianArmed);
             return player;
+        }
+
+        public static IBattle CreateCrystalKraken(StoryRun run, CombatantConfiguration hero,
+            EncounterConfiguration goblin, EncounterConfiguration skeleton, CombatantConfiguration kraken)
+        {
+            if (run.shadowDepths != ShadowDepthsStage.KrakenBattle || kraken?.Id != CombatantId.CrystalKraken ||
+                kraken.Side != CombatantSide.Enemy)
+                throw new ArgumentException("Invalid Kraken encounter.");
+            var player = RestoreGreaterSpecterVictory(run, hero, goblin, skeleton);
+            var random = new SeededRandomSource(run.seed ^ 0x2fe94153);
+            var opponent = new CombatantState(kraken, kraken.BaseStats);
+            return new Battle(new BattleState(player, opponent), random, story: true);
+        }
+
+        public static void RecordKrakenVictory(StoryRun run, IBattle battle)
+        {
+            run.Validate();
+            if (run.shadowDepths != ShadowDepthsStage.KrakenBattle || battle?.State.Phase != BattlePhase.Victory ||
+                battle.State.Opponent.Id != CombatantId.CrystalKraken || battle.State.Hero.Id != run.hero)
+                throw new ArgumentException("Kraken victory is unavailable.");
+            var player = battle.State.Hero;
+            run.specterHealth = player.CurrentHealth;
+            run.specterScrolls = player.HopeScrolls;
+            run.specterHorns = player.GuardianHorns;
+            run.specterGuardianArmed = player.IsGuardianArmed;
+            run.AdvanceShadowDepths(ShadowDepthsStage.Bridge);
+            run.FinishSecondCampaignExcerpt(SecondCampaignStop.CrystalBridge);
+            run.Validate();
         }
 
         public static bool UseCatacombsPotion(StoryRun run, CombatantConfiguration hero,
             EncounterConfiguration goblin, EncounterConfiguration skeleton)
         {
             run.Validate();
+            if (run.HasShadowCrystal(1) && !run.shadowPotionUsed)
+            {
+                if (run.shadowDepths == ShadowDepthsStage.KrakenBattle) return false;
+                var shadowPlayer = RestoreGreaterSpecterVictory(run, hero, goblin, skeleton);
+                if (shadowPlayer.Heal(ItemRules.HealingPotionAmount) == 0) return false;
+                run.specterHealth = shadowPlayer.CurrentHealth;
+                run.shadowPotionUsed = true;
+                return true;
+            }
             if (!run.healingPotion || (run.page != StoryPage.CatacombsCracks && run.page != StoryPage.CatacombsCrack &&
                 run.page != StoryPage.CatacombsCollapse && run.page != StoryPage.MindMazeEntrance &&
                 run.page != StoryPage.MindMazeAcid && run.page != StoryPage.MindMaze &&
@@ -228,7 +275,7 @@ namespace IronTournament.Core
             var player = RestoreMazeHero(run, hero, goblin, skeleton);
             var random = new SeededRandomSource(run.seed ^ 0x5294c218);
             var opponent = EncounterSetup.CreateOpponent(serpent, EncounterConfiguration.RequiredEnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random, 10, 5);
+            return new Battle(new BattleState(player, opponent), random, story: true, storyPoisonDamage: 5);
         }
 
         public static void RecordSerpentVictory(StoryRun run, IBattle battle)
@@ -265,7 +312,7 @@ namespace IronTournament.Core
             var player = run.serpentDefeated ? RestoreSerpentVictory(run, hero, goblin, skeleton) : RestoreMazeHero(run, hero, goblin, skeleton);
             var random = new SeededRandomSource(run.seed ^ 0x536d4411);
             var opponent = EncounterSetup.CreateOpponent(devourer, EncounterConfiguration.RequiredEnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random, 20);
+            return new Battle(new BattleState(player, opponent), random, story: true);
         }
 
         public static void RecordDevourerVictory(StoryRun run, IBattle battle)
@@ -293,27 +340,47 @@ namespace IronTournament.Core
         }
 
         public static IBattle CreateVampire(StoryRun run, CombatantConfiguration hero, EncounterConfiguration goblin,
-            EncounterConfiguration skeleton, EncounterConfiguration knight, EncounterConfiguration werewolf, CombatantConfiguration vampire)
+            EncounterConfiguration skeleton, EncounterConfiguration knight, EncounterConfiguration werewolf, CombatantConfiguration vampire, CombatantConfiguration ally = null)
         {
             run.Validate();
-            if (run.page != StoryPage.VampireBattle || !run.vampireAppeared || run.vampireDefeated || vampire == null || vampire.Id != CombatantId.Vampire)
+            if (run.page != StoryPage.VampireBattle || !run.vampireAppeared || run.vampireDefeated || vampire == null || vampire.Id != run.LibraryOpponent ||
+                run.secondCampaign && run.werewolfBurned)
                 throw new ArgumentException("Story encounter mismatch.");
             var player = RestoreWerewolfVictory(run, hero, goblin, skeleton, knight, werewolf);
             player.TakeDamage(player.CurrentHealth - run.vampireHealth);
             var random = new SeededRandomSource(run.seed ^ 0x36953bd1);
             var opponent = EncounterSetup.CreateOpponent(vampire, EncounterConfiguration.RequiredEnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random, 10);
+            return new Battle(WithAlly(player, opponent, ally, run.secondCampaign && !run.villageReunited), random, story: true);
         }
 
         public static void RecordVampireVictory(StoryRun run, IBattle battle)
         {
             run.Validate();
             if (run.page != StoryPage.VampireBattle || run.vampireDefeated || battle == null || battle.State.Phase != BattlePhase.Victory ||
-                battle.State.Hero.Id != run.hero || battle.State.Opponent.Id != CombatantId.Vampire) throw new ArgumentException("Victory is unavailable.");
+                battle.State.Hero.Id != run.hero || battle.State.Opponent.Id != run.LibraryOpponent) throw new ArgumentException("Victory is unavailable.");
             var player = battle.State.Hero;
             run.vampireDefeated = true; run.vampireHealth = player.CurrentHealth; run.vampireScrolls = player.HopeScrolls;
+            if (run.secondCampaign && !run.werewolfBurned && battle.State.Ally?.Id == CombatantId.LupineBeast)
+                run.legionAllies |= LegionAlly.Werewolf;
             run.vampireHorns = player.GuardianHorns; run.vampireGuardianArmed = player.IsGuardianArmed;
             run.page = StoryPage.VampireAfter; run.dialogue = 0; run.Validate();
+        }
+
+        public static IReadOnlyList<ItemConfiguration> PrimordialRewards(StoryRun run, EncounterConfiguration first)
+        {
+            var pool = ItemRules.Eligible(first.DropPool, run.hero);
+            pool.RemoveAll(item => item.Id == ItemId.FlameCloak);
+            return RollRewards(pool, run.seed ^ 0x273a72d1, run.primordialReward);
+        }
+
+        public static void ChoosePrimordialReward(StoryRun run, EncounterConfiguration first, ItemId id)
+        {
+            run.Validate();
+            if (run.page != StoryPage.VampireAfter || !run.secondCampaign || !run.villageReunited || run.primordialReward != ItemId.None)
+                throw new InvalidOperationException("Reward unavailable.");
+            foreach (var item in PrimordialRewards(run, first))
+                if (item.Id == id) { run.primordialReward = id; return; }
+            throw new ArgumentException("Reward is not in the offer.");
         }
 
         public static CombatantState RestoreVampireVictory(StoryRun run, CombatantConfiguration hero, EncounterConfiguration goblin,
@@ -321,8 +388,14 @@ namespace IronTournament.Core
         {
             run.Validate(); if (!run.vampireDefeated) throw new ArgumentException("Invalid vampire checkpoint.");
             var player = RestoreWerewolfVictory(run, hero, goblin, skeleton, knight, werewolf);
-            BattleExperience.Apply(player, CombatantId.Vampire);
+            BattleExperience.Apply(player, run.LibraryOpponent);
             RestoreResources(player, run.vampireHealth, run.vampireScrolls, run.vampireHorns, run.vampireGuardianArmed);
+            if (run.primordialReward != ItemId.None)
+            {
+                foreach (var item in PrimordialRewards(run, goblin))
+                    if (item.Id == run.primordialReward) { ItemRules.Apply(item, player); return player; }
+                throw new ArgumentException("Invalid primordial reward.");
+            }
             return player;
         }
 
@@ -341,7 +414,7 @@ namespace IronTournament.Core
                 new List<AbilityConfiguration>(guardian.Abilities));
             var random = new SeededRandomSource(run.seed ^ 0x13b528ab);
             var opponent = EncounterSetup.CreateOpponent(modified, EncounterConfiguration.RequiredEnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random, 20);
+            return new Battle(new BattleState(player, opponent), random, story: true);
         }
 
         public static void RecordGuardianVictory(StoryRun run, IBattle battle)
@@ -378,14 +451,14 @@ namespace IronTournament.Core
             EncounterConfiguration goblin, EncounterConfiguration skeleton)
         {
             if (hero == null || hero.Id != run.hero ||
-                goblin == null || goblin.Opponent.Id != CombatantId.Goblin ||
-                skeleton == null || skeleton.Opponent.Id != CombatantId.Skeleton ||
+                goblin == null || goblin.Opponent.Id != run.FirstOpponent ||
+                skeleton == null || skeleton.Opponent.Id != run.GraveOpponent ||
                 run.skeletonReward == ItemId.None)
                 throw new ArgumentException("Story encounter mismatch.");
 
             var player = RestoreRewardHero(run, hero, goblin, 0);
             if (run.equipment) player.EquipStoryEquipment(2);
-            if (run.skeletonExperience) BattleExperience.Apply(player, CombatantId.Skeleton);
+            if (run.skeletonExperience) BattleExperience.Apply(player, run.GraveOpponent);
             var found = false;
             foreach (var item in SkeletonRewards(run, skeleton))
                 if (item.Id == run.skeletonReward) { ItemRules.Apply(item, player); found = true; break; }
@@ -407,12 +480,12 @@ namespace IronTournament.Core
 
         public static IReadOnlyList<ItemConfiguration> LaterRewards(StoryRun run, EncounterConfiguration encounter)
         {
-            if (encounter == null || (encounter.Opponent.Id != CombatantId.Knight && encounter.Opponent.Id != CombatantId.Werewolf))
+            if (encounter == null || (encounter.Opponent.Id != run.CourtyardOpponent && encounter.Opponent.Id != run.HallOpponent))
                 throw new ArgumentException("Invalid encounter.");
             var pool = ItemRules.Eligible(encounter.DropPool, run.hero);
             pool.RemoveAll(item => item.Id == ItemId.FlameCloak || item.Id == ItemId.MirrorShield || item.Id == ItemId.AmethystAmulet);
-            var salt = encounter.Opponent.Id == CombatantId.Knight ? 0x137c28bd : 0x4a7132c9;
-            return RollRewards(pool, run.seed ^ salt, encounter.Opponent.Id == CombatantId.Knight ? run.knightReward : run.werewolfReward);
+            var salt = encounter.Opponent.Id == run.CourtyardOpponent ? 0x137c28bd : 0x4a7132c9;
+            return RollRewards(pool, run.seed ^ salt, encounter.Opponent.Id == run.CourtyardOpponent ? run.knightReward : run.werewolfReward);
         }
 
         private static IReadOnlyList<ItemConfiguration> RollRewards(List<ItemConfiguration> pool, int seed, ItemId recorded)
@@ -434,13 +507,13 @@ namespace IronTournament.Core
             if (battle == null || battle.State.Phase != BattlePhase.Victory || battle.State.Hero.Id != run.hero)
                 throw new ArgumentException("Victory is unavailable.");
             var player = battle.State.Hero;
-            if (run.page == StoryPage.KnightBattle && battle.State.Opponent.Id == CombatantId.Knight && !run.knightDefeated)
+            if (run.page == StoryPage.KnightBattle && battle.State.Opponent.Id == run.CourtyardOpponent && !run.knightDefeated)
             {
                 run.knightDefeated = true; run.knightHealth = player.CurrentHealth; run.knightScrolls = player.HopeScrolls;
                 run.knightHorns = player.GuardianHorns; run.knightGuardianArmed = player.IsGuardianArmed;
                 run.page = StoryPage.KnightReward;
             }
-            else if (run.page == StoryPage.WerewolfBattle && battle.State.Opponent.Id == CombatantId.Werewolf && !run.werewolfDefeated)
+            else if (run.page == StoryPage.WerewolfBattle && battle.State.Opponent.Id == run.HallOpponent && !run.werewolfDefeated)
             {
                 run.werewolfDefeated = true; run.werewolfHealth = player.CurrentHealth; run.werewolfScrolls = player.HopeScrolls;
                 run.werewolfHorns = player.GuardianHorns; run.werewolfGuardianArmed = player.IsGuardianArmed;
@@ -473,12 +546,12 @@ namespace IronTournament.Core
             EncounterConfiguration goblin, EncounterConfiguration skeleton, EncounterConfiguration knight)
         {
             run.Validate();
-            if (!run.knightDefeated || knight == null || knight.Opponent.Id != CombatantId.Knight)
+            if (!run.knightDefeated || knight == null || knight.Opponent.Id != run.CourtyardOpponent)
                 throw new ArgumentException("Invalid knight checkpoint.");
             var player = RestoreKnightEntry(run, hero, goblin, skeleton);
             if (run.knightReward != ItemId.None)
             {
-                BattleExperience.Apply(player, CombatantId.Knight);
+                BattleExperience.Apply(player, run.CourtyardOpponent);
                 ItemRules.Apply(SelectedLaterReward(run, knight, run.knightReward), player);
                 if (player.Stats.Attack != run.knightAttack || player.Stats.Defense != run.knightDefense)
                     throw new ArgumentException("Invalid knight attributes.");
@@ -488,28 +561,32 @@ namespace IronTournament.Core
         }
 
         public static IBattle CreateWerewolf(StoryRun run, CombatantConfiguration hero, EncounterConfiguration goblin,
-            EncounterConfiguration skeleton, EncounterConfiguration knight, EncounterConfiguration werewolf)
+            EncounterConfiguration skeleton, EncounterConfiguration knight, EncounterConfiguration werewolf, CombatantConfiguration ally = null)
         {
             run.Validate();
             if (run.page != StoryPage.WerewolfBattle || !run.werewolfAppeared || run.werewolfDefeated ||
-                run.knightReward == ItemId.None || werewolf == null || werewolf.Opponent.Id != CombatantId.Werewolf)
+                run.knightReward == ItemId.None || werewolf == null || werewolf.Opponent.Id != run.HallOpponent)
                 throw new ArgumentException("Story encounter mismatch.");
             var player = RestoreKnightVictory(run, hero, goblin, skeleton, knight);
             var random = new SeededRandomSource(run.seed ^ 0x4c2e7791);
             var opponent = EncounterSetup.CreateOpponent(werewolf.Opponent, werewolf.EnemyStatVariancePercent, false, random);
-            return new Battle(new BattleState(player, opponent), random, 10);
+            return new Battle(WithAlly(player, opponent, ally, false), random, story: true);
         }
+
+        private static BattleState WithAlly(CombatantState player, CombatantState opponent, CombatantConfiguration ally, bool present) =>
+            ally == null ? new BattleState(player, opponent) :
+                new BattleState(player, opponent, new CombatantState(ally, ally.BaseStats), present);
 
         public static CombatantState RestoreWerewolfVictory(StoryRun run, CombatantConfiguration hero,
             EncounterConfiguration goblin, EncounterConfiguration skeleton, EncounterConfiguration knight, EncounterConfiguration werewolf)
         {
             run.Validate();
-            if (!run.werewolfDefeated || run.knightReward == ItemId.None || werewolf == null || werewolf.Opponent.Id != CombatantId.Werewolf)
+            if (!run.werewolfDefeated || run.knightReward == ItemId.None || werewolf == null || werewolf.Opponent.Id != run.HallOpponent)
                 throw new ArgumentException("Invalid werewolf checkpoint.");
             var player = RestoreKnightVictory(run, hero, goblin, skeleton, knight);
             if (run.werewolfReward != ItemId.None)
             {
-                BattleExperience.Apply(player, CombatantId.Werewolf);
+                BattleExperience.Apply(player, run.HallOpponent);
                 ItemRules.Apply(SelectedLaterReward(run, werewolf, run.werewolfReward), player);
                 if (player.Stats.Attack != run.werewolfAttack || player.Stats.Defense != run.werewolfDefense)
                     throw new ArgumentException("Invalid werewolf attributes.");
@@ -522,8 +599,8 @@ namespace IronTournament.Core
         {
             run.Validate();
             if (player == null || player.Id != run.hero || encounter == null) throw new ArgumentException("Invalid reward checkpoint.");
-            var knight = run.page == StoryPage.KnightReward && encounter.Opponent.Id == CombatantId.Knight && run.knightReward == ItemId.None;
-            var werewolf = run.page == StoryPage.WerewolfReward && encounter.Opponent.Id == CombatantId.Werewolf && run.werewolfReward == ItemId.None;
+            var knight = run.page == StoryPage.KnightReward && encounter.Opponent.Id == run.CourtyardOpponent && run.knightReward == ItemId.None;
+            var werewolf = run.page == StoryPage.WerewolfReward && encounter.Opponent.Id == run.HallOpponent && run.werewolfReward == ItemId.None;
             if (!knight && !werewolf) throw new InvalidOperationException("Reward unavailable.");
             if (player.CurrentHealth != (knight ? run.knightHealth : run.werewolfHealth) ||
                 player.HopeScrolls != (knight ? run.knightScrolls : run.werewolfScrolls) ||

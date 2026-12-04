@@ -7,15 +7,19 @@ namespace IronTournament.Core
     public sealed class Battle : IBattle
     {
         public const int GuardDamage = 4;
+        public const int KrakenHealthFloor = 5;
+        private const int KrakenRecoveryPercent = 25;
+        private const int GuardianStrikePercent = 45;
+        private const int DeathReflectionDamagePercent = 48;
 
         private readonly IRandomSource random;
-        private readonly int storyFuryPercent;
+        private readonly bool story;
         private readonly int storyPoisonDamage;
         private readonly BattleState encounterStart;
         private readonly bool legendary;
         private BattleState turnStart;
 
-        public Battle(BattleState state, IRandomSource random, int storyFuryPercent = 0, int storyPoisonDamage = 0, bool legendary = false)
+        public Battle(BattleState state, IRandomSource random, bool story = false, int storyPoisonDamage = 0, bool legendary = false)
         {
             if (state == null)
             {
@@ -32,13 +36,11 @@ namespace IronTournament.Core
                 throw new ArgumentException("The battle must start on the player turn.", nameof(state));
             }
 
-            if (storyFuryPercent != 0 && storyFuryPercent != 10 && storyFuryPercent != 20 && storyFuryPercent != 30)
-                throw new ArgumentOutOfRangeException(nameof(storyFuryPercent));
             if (storyPoisonDamage != 0 && storyPoisonDamage != 5) throw new ArgumentOutOfRangeException(nameof(storyPoisonDamage));
 
             State = state;
             this.random = random;
-            this.storyFuryPercent = storyFuryPercent;
+            this.story = story;
             this.storyPoisonDamage = storyPoisonDamage;
             this.legendary = legendary;
             encounterStart = state.Clone();
@@ -140,6 +142,9 @@ namespace IronTournament.Core
 #endif
             }
 
+            if (!State.IsOver && State.Opponent.Id == CombatantId.CrystalKraken)
+                actions.Add(AbilityId.RingBronzeBell);
+
             return new ReadOnlyCollection<AbilityId>(actions);
         }
 
@@ -187,11 +192,28 @@ namespace IronTournament.Core
             var target = State.OpponentIndex;
             events.Add(new AbilityUsedEvent(hero.Id, action));
             State.AdvanceStoryAbilityCooldown();
-            ResolveHeroAction(action, events);
+            var actionPower = State.HeroBlinded ? 50 : 100;
+            var krakenAtThreshold = State.Opponent.Id == CombatantId.CrystalKraken &&
+                State.Opponent.CurrentHealth == KrakenHealthFloor;
+            if (krakenAtThreshold && action == AbilityId.RingBronzeBell)
+            {
+                State.Opponent.TakeDamage(KrakenHealthFloor);
+                Finish(BattlePhase.Victory, events);
+                return;
+            }
+            if (action != AbilityId.RingBronzeBell) ResolveHeroAction(action, actionPower, events);
+            State.HeroBlinded = false;
             if (!hero.IsDefeated)
             {
                 ApplyBurn(events);
                 ApplyLionFire(events);
+            }
+            var ally = State.Ally;
+            if (ally != null && !ally.IsDefeated && !hero.IsDefeated && !State.Opponent.IsDefeated)
+            {
+                var attack = AttackRules.Resolve(ally, State.Opponent, false, random, story: story);
+                events.Add(new AbilityUsedEvent(ally.Id, AbilityId.BasicAttack));
+                Damage(ally, State.Opponent, DamageKind.Attack, attack.Damage, attack.IsCritical, attack.IsPiercing, events);
             }
             var stunned = State.OpponentStunned;
             State.ClearOpponentStun();
@@ -199,14 +221,23 @@ namespace IronTournament.Core
             {
                 State.SetOpponent(i);
                 if (State.Opponent.IsDefeated) continue;
+                if (krakenAtThreshold && i == target)
+                {
+                    var kraken = State.Opponent;
+                    events.Add(new AbilityUsedEvent(kraken.Id, AbilityId.CrystalRoar));
+                    Heal(kraken, kraken.HealthAtPercent(KrakenRecoveryPercent) - kraken.CurrentHealth, events);
+                    continue;
+                }
                 if (!(i == target && stunned))
                 {
-                    ResolveOpponentTurn(events, i == target && State.OpponentWeakened);
+                    ResolveOpponentTurn(events, i == target && State.OpponentWeakened, actionPower);
                     if (!hero.IsDefeated) ApplyLionFire(events);
                 }
                 if (!hero.IsDefeated) ApplyBurn(events);
             }
             State.ClearOpponentWeakness();
+            if (!State.OpponentsDefeated && State.TryDeployAlly())
+                events.Add(new AllyJoinedEvent(State.Ally.Id));
 
             if (hero.IsDefeated) Finish(BattlePhase.Defeat, events);
             else if (State.OpponentsDefeated) Finish(BattlePhase.Victory, events);
@@ -227,31 +258,31 @@ namespace IronTournament.Core
                 StrikeHero(DamageKind.Burn, 3, false, false, events);
         }
 
-        private void ResolveHeroAction(AbilityId action, List<BattleEvent> events)
+        private void ResolveHeroAction(AbilityId action, int power, List<BattleEvent> events)
         {
             var hero = State.Hero;
             switch (action)
             {
                 case AbilityId.BasicAttack:
-                    var outcome = AttackRules.Resolve(hero, State.Opponent, false, random, heroAttackPercent: HeroAttackPower());
-                    HeroStrike(action, outcome, events);
+                    var outcome = AttackRules.Resolve(hero, State.Opponent, false, random, heroAttackPercent: HeroAttackPower(), story: story);
+                    HeroStrike(action, outcome, events, power);
                     break;
                 case AbilityId.IceBlast:
                 case AbilityId.ForbiddenGuillotine:
                     var special = AttackRules.ResolveStoryAbility(hero, State.Opponent, action == AbilityId.IceBlast ? 80 : 50,
-                        action == AbilityId.ForbiddenGuillotine, random, HeroAttackPower());
-                    HeroStrike(action, special, events);
+                        action == AbilityId.ForbiddenGuillotine, random, HeroAttackPower(), story);
+                    HeroStrike(action, special, events, power);
                     State.StartStoryAbilityCooldown();
                     if (action == AbilityId.IceBlast) State.WeakenOpponent();
                     break;
                 case AbilityId.Guard:
-                    hero.RaiseGuard(GuardBonus(hero.Stats.Defense));
+                    hero.RaiseGuard((int)((long)GuardBonus(hero.Stats.Defense) * power / 100));
                     if (!hero.HasMirrorShield)
-                        Damage(hero, State.Opponent, DamageKind.Reflection, GuardDamage, false, false, events);
+                        Damage(hero, State.Opponent, DamageKind.Reflection, GuardDamage * power / 100, false, false, events);
                     break;
                 case AbilityId.ArcaneLightning:
-                    var lightning = AttackRules.ResolveStoryAbility(hero, State.Opponent, 90, false, random, HeroAttackPower());
-                    HeroStrike(action, lightning, events);
+                    var lightning = AttackRules.ResolveStoryAbility(hero, State.Opponent, 90, false, random, HeroAttackPower(), story);
+                    HeroStrike(action, lightning, events, power);
                     State.StunOpponent(); State.StartAdvancedAbilityCooldown(3);
                     break;
                 case AbilityId.SecretRiposte:
@@ -259,22 +290,41 @@ namespace IronTournament.Core
                     break;
                 case AbilityId.UseHopeScroll:
                     hero.ConsumeHopeScroll();
-                    Heal(hero, hero.HealthAtPercent(ItemRules.HopeScrollHealPercent), events);
+                    Heal(hero, (int)((long)hero.HealthAtPercent(ItemRules.HopeScrollHealPercent) * power / 100), events);
                     break;
                 case AbilityId.ArmGuardian:
                     hero.ArmGuardian();
                     break;
                 case AbilityId.Fury:
                     hero.MarkRaged();
-                    Damage(hero, State.Opponent, DamageKind.Fury, FuryRules.Excess(State.Opponent), false, false, events);
+                    Damage(hero, State.Opponent, DamageKind.Fury,
+                        (int)((long)FuryRules.Excess(State.Opponent) * power / 100), false, false, events);
                     break;
             }
         }
 
-        private void ResolveOpponentTurn(List<BattleEvent> events, bool weakened)
+        private void ResolveOpponentTurn(List<BattleEvent> events, bool weakened, int heroActionPower)
         {
             var opponent = State.Opponent;
             var hero = State.Hero;
+            var ally = State.Ally;
+            var strike = opponent.Id == CombatantId.PrimordialVampire && State.Round % 3 == 0
+                ? AbilityId.LifeDrain : AbilityId.BasicAttack;
+            if (ally != null && !ally.IsDefeated && random.Next(0, 2) == 0)
+            {
+                if (FuryRules.IsTriggered(opponent))
+                {
+                    events.Add(new AbilityUsedEvent(opponent.Id, AbilityId.Fury));
+                    opponent.MarkRaged();
+                    Damage(opponent, ally, DamageKind.Fury, FuryRules.Excess(ally), false, false, events);
+                    return;
+                }
+
+                var attackAgainstAlly = ResolveOpponentStrike(opponent, ally, strike, weakened, events);
+                Damage(opponent, ally, DamageKind.Attack, attackAgainstAlly.Damage, attackAgainstAlly.IsCritical, attackAgainstAlly.IsPiercing, events);
+                DrainLife(strike, opponent, attackAgainstAlly.Damage, events);
+                return;
+            }
             if (FuryRules.IsTriggered(opponent))
             {
                 events.Add(new AbilityUsedEvent(opponent.Id, AbilityId.Fury));
@@ -285,18 +335,16 @@ namespace IronTournament.Core
 
             if (UseFinaleAbility(events)) return;
 
-            var furious = storyFuryPercent > 0 && (long)opponent.CurrentHealth * 100 < (long)opponent.Stats.MaximumHealth * 30;
-            var bonus = furious ? (int)((long)hero.CurrentHealth * storyFuryPercent / 100) : 0;
-            if (furious) events.Add(new AbilityUsedEvent(opponent.Id, AbilityId.Fury));
-            events.Add(new AbilityUsedEvent(opponent.Id, AbilityId.BasicAttack));
-            var outcome = AttackRules.Resolve(opponent, hero, true, random, weakened ? 30 : 100, bonus);
+            var outcome = ResolveOpponentStrike(opponent, hero, strike, weakened, events);
             if (State.RipostePrepared)
             {
                 State.ClearRiposte(); events.Add(new RiposteTriggeredEvent(hero.Id));
-                HeroStrike(AbilityId.SecretRiposte, new AttackOutcome(outcome.Attack, false, true), events);
+                HeroStrike(AbilityId.SecretRiposte, new AttackOutcome(outcome.Attack, false, true), events, heroActionPower);
                 return;
             }
             var damage = outcome.Damage;
+            if (opponent.Id == CombatantId.TreasureGuardian)
+                damage = (int)((long)damage * GuardianStrikePercent / 100);
             if (legendary && hero.Id == CombatantId.Warrior)
             {
                 damage = Math.Max(0, damage - hero.Stats.Defense * random.Next(50, 101) / 100);
@@ -304,22 +352,46 @@ namespace IronTournament.Core
             }
             if (hero.HasAmethystAmulet)
                 damage -= (int)((long)damage * random.Next(15, 76) / 100);
+            var before = hero.CurrentHealth;
             StrikeHero(DamageKind.Attack, damage, outcome.IsCritical, outcome.IsPiercing, events);
+            DrainLife(strike, opponent, before - hero.CurrentHealth, events);
             if (storyPoisonDamage > 0 && !hero.IsDefeated)
                 StrikeHero(DamageKind.Poison, storyPoisonDamage, false, false, events);
             if (hero.HasMirrorShield && hero.GuardBonus > 0)
-                Damage(hero, opponent, DamageKind.Reflection, outcome.Attack / 2, false, false, events);
+                Damage(hero, opponent, DamageKind.Reflection, (int)((long)outcome.Attack * heroActionPower / 200), false, false, events);
+        }
+
+        private AttackOutcome ResolveOpponentStrike(CombatantState opponent, CombatantState target, AbilityId strike,
+            bool weakened, List<BattleEvent> events)
+        {
+            var outcome = AttackRules.Resolve(opponent, target, true, random, weakened ? 30 : 100, story: story);
+            var bonus = story ? FuryRules.StoryBonus(opponent) : 0;
+            if (bonus > 0)
+            {
+                opponent.MarkRaged();
+                events.Add(new AbilityUsedEvent(opponent.Id, AbilityId.Fury));
+                var damage = (int)Math.Min(int.MaxValue, (long)outcome.Damage * (100 + bonus) / 100);
+                outcome = new AttackOutcome(damage, outcome.IsCritical, outcome.IsPiercing, outcome.Attack);
+            }
+            events.Add(new AbilityUsedEvent(opponent.Id, strike));
+            return outcome;
+        }
+
+        private static void DrainLife(AbilityId strike, CombatantState opponent, int damage, List<BattleEvent> events)
+        {
+            if (strike == AbilityId.LifeDrain && damage > 0 && !opponent.IsDefeated)
+                Heal(opponent, opponent.HealthAtPercent(15), events);
         }
 
         private int HeroAttackPower() => !legendary ? 100 : State.Hero.Id == CombatantId.Mage
             ? random.Next(125, 151) : random.Next(150, 201);
 
-        private void HeroStrike(AbilityId action, AttackOutcome outcome, List<BattleEvent> events)
+        private void HeroStrike(AbilityId action, AttackOutcome outcome, List<BattleEvent> events, int power = 100)
         {
             var hero = State.Hero;
             var opponent = State.Opponent;
             var damage = (long)outcome.Damage;
-            damage = damage * State.HeroAttackPercent / 100;
+            damage = damage * State.HeroAttackPercent * power / 10000;
             State.HeroAttackPercent = 100;
             damage -= damage * State.BlockPercent / 100;
             State.BlockPercent = 0;
@@ -350,6 +422,10 @@ namespace IronTournament.Core
             {
                 switch (opponent.Id)
                 {
+                    case CombatantId.CrystalKraken when (long)opponent.CurrentHealth * 2 < opponent.Stats.MaximumHealth:
+                        ability = AbilityId.AncientFlash; cooldown = 3;
+                        State.HeroBlinded = true;
+                        break;
                     case CombatantId.LambStatue:
                         ability = AbilityId.StatueBarrier; cooldown = 3;
                         State.BlockPercent = random.Next(75, 101);
@@ -358,7 +434,7 @@ namespace IronTournament.Core
                         ability = AbilityId.EagleScream; cooldown = 2;
                         State.HeroAttackPercent = random.Next(15, 51);
                         break;
-                    case CombatantId.DemonKing when storyFuryPercent > 0:
+                    case CombatantId.DemonKing when story:
                         ability = AbilityId.DemonicSpear; cooldown = 3;
                         break;
                     case CombatantId.DemonKingFinal:
@@ -372,12 +448,12 @@ namespace IronTournament.Core
                         break;
                 }
             }
-            if (ability == AbilityId.None && opponent.Id == CombatantId.DemonKing && storyFuryPercent > 0 &&
+            if (ability == AbilityId.None && opponent.Id == CombatantId.DemonKing && story &&
                 round >= State.MirrorReady)
             {
                 ability = AbilityId.MalignantMirror;
                 State.MirrorReady = round + 3;
-                State.ReflectPercent = random.Next(50, 76);
+                State.ReflectPercent = random.Next(30, 51);
             }
             if (ability == AbilityId.None) return false;
             if (cooldown > 0) State.SpecialReady = round + cooldown;
@@ -398,8 +474,10 @@ namespace IronTournament.Core
                     AbilityId.ForbiddenGuillotine => 50, AbilityId.SecretRiposte => 100,
                     _ => hero.Id == CombatantId.Mage ? 100 : 0
                 };
-                var damage = Math.Max(0, opponent.Stats.Attack - (int)((long)hero.Defense * (100 - penetration) / 100));
-                StrikeHero(DamageKind.Attack, damage, false, penetration > 0, events);
+                var damage = story ? AttackRules.StoryDamage(opponent.Stats.Attack, hero.Defense, penetration)
+                    : Math.Max(0, opponent.Stats.Attack - (int)((long)hero.Defense * (100 - penetration) / 100));
+                var reflectedDamage = (int)((long)damage * DeathReflectionDamagePercent / 100);
+                StrikeHero(DamageKind.Attack, reflectedDamage, false, penetration > 0, events);
                 if (reflected == AbilityId.IceBlast) State.HeroAttackPercent = 30;
             }
             return true;
@@ -461,6 +539,8 @@ namespace IronTournament.Core
             bool isPiercing,
             List<BattleEvent> events)
         {
+            if (target.Id == CombatantId.CrystalKraken)
+                amount = Math.Min(amount, Math.Max(0, target.CurrentHealth - KrakenHealthFloor));
             target.TakeDamage(amount);
             events.Add(new DamageDealtEvent(
                 source.Id,

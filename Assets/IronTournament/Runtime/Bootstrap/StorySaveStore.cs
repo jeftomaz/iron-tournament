@@ -22,6 +22,7 @@ namespace IronTournament.Bootstrap
             var best = a == null ? b : b == null || a.revision >= b.revision ? a : b;
             if (best == null) return false;
             run = Deserialize(best.payload);
+            run.MigrateShadowDepths();
             run.MigrateLegacyGrave();
             run.MigrateLegacyCages();
             return true;
@@ -76,6 +77,7 @@ namespace IronTournament.Bootstrap
             var run = JsonUtility.FromJson<StoryRun>(payload);
             if (run != null && payload.IndexOf("\"activeCrack\"", StringComparison.Ordinal) < 0) run.activeCrack = -1;
             if (run != null && payload.IndexOf("\"activeCell\"", StringComparison.Ordinal) < 0) run.activeCell = -1;
+            if (run != null && payload.IndexOf("\"legionAllies\"", StringComparison.Ordinal) < 0) run.MigrateLegacyLegionAllies();
             return run;
         }
     }

@@ -16,9 +16,9 @@ MonoBehaviour:
   side: 2
   displayName: Devorador de Humanos
   baseStats:
-    maximumHealth: 200
-    attack: 55
-    defense: 50
+    maximumHealth: 180
+    attack: 36
+    defense: 42
   abilities:
   - {fileID: 11400000, guid: d9800e89631625a448a01de68c5f263b, type: 2}
   portrait: {fileID: -1505471383403432660, guid: 590b9b1caf36047e7803ceeacf1b5920, type: 3}

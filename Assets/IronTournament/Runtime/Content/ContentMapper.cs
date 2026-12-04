@@ -6,16 +6,16 @@ namespace IronTournament.Content
 {
     public static class ContentMapper
     {
-        public static CombatantConfiguration BuildCombatant(CombatantDefinition definition)
+        public static CombatantConfiguration BuildCombatant(CombatantDefinition definition, bool story = false)
         {
             EnsureValid(ContentValidator.Validate(definition));
-            return MapCombatant(definition);
+            return MapCombatant(definition, story);
         }
 
-        public static EncounterConfiguration BuildEncounter(EncounterDefinition definition)
+        public static EncounterConfiguration BuildEncounter(EncounterDefinition definition, bool story = false)
         {
             EnsureValid(ContentValidator.Validate(definition));
-            return MapEncounter(definition);
+            return MapEncounter(definition, story: story);
         }
 
         public static CampaignConfiguration BuildCampaign(CampaignDefinition definition)
@@ -51,7 +51,7 @@ namespace IronTournament.Content
             return new CampaignConfiguration(encounters, definition.FinalPhase == null ? null : MapCombatant(definition.FinalPhase));
         }
 
-        private static EncounterConfiguration MapEncounter(EncounterDefinition definition, bool enemyDropsOnly = false)
+        private static EncounterConfiguration MapEncounter(EncounterDefinition definition, bool enemyDropsOnly = false, bool story = false)
         {
             var drops = new List<ItemConfiguration>(definition.DropPool.Count);
             foreach (var drop in definition.DropPool)
@@ -61,12 +61,12 @@ namespace IronTournament.Content
             }
 
             return new EncounterConfiguration(
-                MapCombatant(definition.Opponent),
+                MapCombatant(definition.Opponent, story),
                 definition.EnemyStatVariancePercent,
                 drops);
         }
 
-        private static CombatantConfiguration MapCombatant(CombatantDefinition definition)
+        private static CombatantConfiguration MapCombatant(CombatantDefinition definition, bool story = false)
         {
             var abilities = new List<AbilityConfiguration>(definition.Abilities.Count);
             foreach (var ability in definition.Abilities)
@@ -75,11 +75,17 @@ namespace IronTournament.Content
             }
 
             var stats = definition.BaseStats;
+            var attack = story ? definition.Id switch
+            {
+                CombatantId.Warrior => 28,
+                CombatantId.Knight => 29,
+                _ => stats.Attack
+            } : stats.Attack;
             return new CombatantConfiguration(
                 definition.Id,
                 definition.Side,
                 definition.DisplayName.Trim(),
-                new CombatantStats(stats.MaximumHealth, stats.Attack, stats.Defense),
+                new CombatantStats(stats.MaximumHealth, attack, stats.Defense),
                 abilities);
         }
 

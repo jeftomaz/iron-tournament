@@ -11,7 +11,10 @@ namespace IronTournament.Presentation
 
     public sealed class StoryView : MonoBehaviour
     {
-        private enum ReadingMode { Default, Exploration, Dialogue, Battle }
+        private enum ReadingMode { Default, Exploration, Dialogue, Question, Battle }
+        private enum SurfaceKind { Scene, Battle, Chapter, Letter, Inventory }
+        private const float ChoiceInset = .008f;
+        private const float ButtonLabelWidth = .93f;
 
         private static readonly Vector2[] MazeJunctions =
         {
@@ -50,6 +53,9 @@ namespace IronTournament.Presentation
         private ReadingMode readingMode;
         private StoryAudio sounds;
         private RectTransform surface, scene, sceneBounds, information, actions, contextBar;
+        private (SurfaceKind Kind, Sprite Art, string Title, StoryPage? Page) currentSurface;
+        private Image transitionImage;
+        private bool revealAfterBlackout;
         private RectTransform contextTextArea;
         private Vector2 sidebar;
         private float sceneTop, contextTop, contextHeight, choiceHeight;
@@ -144,12 +150,11 @@ namespace IronTournament.Presentation
         }
 
         public void Draw(Sprite background, string title, string subtitle, string summary = "", bool showChapter = true,
-            int chapter = 1, string notice = null, bool showContext = true, Action openInventory = null, bool home = false)
+            int chapter = 1, string notice = null, bool showContext = true, Action openInventory = null,
+            bool home = false, bool combat = false, StoryPage? page = null)
         {
             Canvas.ForceUpdateCanvases();
-            ResetText();
-            if (surface != null) { surface.gameObject.SetActive(false); Destroy(surface.gameObject); }
-            surface = Rect("StorySurface", transform, 0, 0, 1, 1);
+            var outgoingArt = ReplaceSurface(combat ? SurfaceKind.Battle : SurfaceKind.Scene, background, title, page);
             homeLayout = home;
             readingMode = ReadingMode.Default;
             Backdrop();
@@ -187,8 +192,10 @@ namespace IronTournament.Presentation
             if (background != null) background.texture.filterMode = FilterMode.Point;
             image.color = background == null ? Ink : Color.white;
             image.raycastTarget = false;
+            if (outgoingArt != null) FadeTransition(stage, Color.white, .20f, outgoingArt);
 
-            var chapterName = chapter == 6 ? "Capítulo V · Aquele Que Traz a Noite" : chapter == 5 ? "Capítulo IV · O Caminho para Revelação" :
+            var chapterName = chapter == 7 ? "Capítulo III B · As Profundezas Sombrias" :
+                chapter == 6 ? "Capítulo V · Aquele Que Traz a Noite" : chapter == 5 ? "Capítulo IV · O Caminho para Revelação" :
                 chapter == 4 ? "Capítulo III A · O Templo da Morte" : chapter == 3 ? "Capítulo III B · As Catacumbas do Desespero" :
                 chapter == 2 ? "Capítulo II · A Entrada do Abismo" : "Capítulo I · O Caminho para o Fim do Mundo";
             if (Portrait) chapterName = chapterName.Split('·')[0].TrimEnd();
@@ -252,6 +259,67 @@ namespace IronTournament.Presentation
 #endif
         }
 
+        private Sprite ReplaceSurface(SurfaceKind kind, Sprite art = null, string title = null, StoryPage? page = null)
+        {
+            var next = (kind, art, title, page);
+            var changed = surface != null && currentSurface != next;
+            var chapter = kind == SurfaceKind.Chapter || currentSurface.Kind == SurfaceKind.Chapter;
+            var outgoingArt = changed && !revealAfterBlackout && currentSurface.Kind == SurfaceKind.Scene &&
+                kind == SurfaceKind.Scene && art != null && currentSurface.Art != art ? currentSurface.Art : null;
+            currentSurface = next;
+
+            ResetText();
+            if (transitionImage != null)
+            {
+                transitionImage.gameObject.SetActive(false);
+                Destroy(transitionImage.gameObject);
+                transitionImage = null;
+            }
+            if (surface != null)
+            {
+                surface.gameObject.SetActive(false);
+                Destroy(surface.gameObject);
+            }
+            surface = Rect(kind == SurfaceKind.Inventory ? "InventorySurface" : "StorySurface", transform, 0, 0, 1, 1);
+            if (revealAfterBlackout || changed && outgoingArt == null)
+            {
+                var dramatic = chapter || revealAfterBlackout;
+                FadeTransition(transform, new Color(0, 0, 0, dramatic ? 1f : .78f), dramatic ? .34f : .22f);
+            }
+            revealAfterBlackout = false;
+            return outgoingArt;
+        }
+
+        public void RevealAfterBlackout() => revealAfterBlackout = true;
+
+        private void FadeTransition(Transform parent, Color color, float duration, Sprite sprite = null)
+        {
+            transitionImage = Rect("StoryTransition", parent, 0, 0, 1, 1).gameObject.AddComponent<Image>();
+            transitionImage.sprite = sprite;
+            transitionImage.preserveAspect = true;
+            transitionImage.color = color;
+            transitionImage.raycastTarget = false;
+            StartCoroutine(FadeTransitionImage(transitionImage, duration, color.a));
+        }
+
+        private static IEnumerator FadeTransitionImage(Image image, float duration, float opacity)
+        {
+            var start = Time.unscaledTime;
+            while (image != null && image.gameObject.activeInHierarchy)
+            {
+                var progress = Mathf.Clamp01((Time.unscaledTime - start) / duration);
+                if (progress >= 1)
+                {
+                    Destroy(image.gameObject);
+                    yield break;
+                }
+                var color = image.color;
+                color.a = Mathf.SmoothStep(opacity, 0, progress);
+                image.color = color;
+                yield return null;
+            }
+        }
+
         public void AddTextSizeControl(Action redraw)
         {
             var height = ViewSize.y;
@@ -290,13 +358,14 @@ namespace IronTournament.Presentation
             var maxHeight = Portrait ? screen.y * .40f : screen.y * .45f;
             if (Portrait && readingMode != ReadingMode.Default)
             {
-                var sceneTarget = readingMode == ReadingMode.Battle ? 200 : 240;
-                var minimumScene = Mathf.Min(screen.x, sceneTarget, screen.y * .375f);
+                var battle = readingMode == ReadingMode.Battle;
+                var sceneTarget = battle ? 300 : readingMode == ReadingMode.Question ? 150 : 240;
+                var minimumScene = Mathf.Min(screen.x, sceneTarget, screen.y * (battle ? .47f : .375f));
                 var room = (sceneTop - bottom) * screen.y - minimumScene - contextHeight - 14;
                 maxHeight = Mathf.Min(maxHeight, Mathf.Max(54, room));
             }
             var choiceTop = bottom + (Mathf.Min(height, maxHeight) + 12) / screen.y;
-            if (!Portrait && (readingMode is ReadingMode.Dialogue or ReadingMode.Battle))
+            if (!Portrait && (readingMode is ReadingMode.Dialogue or ReadingMode.Question or ReadingMode.Battle))
             {
                 var shift = Mathf.Max(0, contextTop - (contextHeight + 12) / screen.y - choiceTop);
                 bottom += shift;
@@ -319,17 +388,16 @@ namespace IronTournament.Presentation
             }
             if (Portrait)
             {
-                sceneBounds.anchorMin = new Vector2(0, Mathf.Min(sceneBottom, sceneTop - .04f));
-                sceneBounds.anchorMax = new Vector2(1, sceneTop);
+                var inset = readingMode == ReadingMode.Battle ? 8 : 0;
+                sceneBounds.anchorMin = new Vector2(inset / screen.x, Mathf.Min(sceneBottom + inset / screen.y, sceneTop - .04f));
+                sceneBounds.anchorMax = new Vector2(1 - inset / screen.x, sceneTop - inset / screen.y);
             }
         }
 
         public int Letter(Sprite image, string message)
         {
-            ResetText();
+            ReplaceSurface(SurfaceKind.Letter, image);
             contextBar = information = null;
-            if (surface != null) { surface.gameObject.SetActive(false); Destroy(surface.gameObject); }
-            surface = Rect("StorySurface", transform, 0, 0, 1, 1);
             Panel(surface, 0, 0, 1, 1, Color.black);
             var bounds = Rect("LetterBounds", surface, 0, Portrait ? .18f : .04f, 1, Portrait ? .72f : .92f);
             scene = Rect("Letter", bounds, 0, 0, 1, 1);
@@ -351,10 +419,8 @@ namespace IronTournament.Presentation
 
         public void ChapterCard(string title)
         {
-            ResetText();
+            ReplaceSurface(SurfaceKind.Chapter, title: title);
             contextBar = information = null;
-            if (surface != null) { surface.gameObject.SetActive(false); Destroy(surface.gameObject); }
-            surface = Rect("StorySurface", transform, 0, 0, 1, 1);
             scene = surface;
             var background = scene.gameObject.AddComponent<Image>();
             background.color = Color.black;
@@ -363,6 +429,7 @@ namespace IronTournament.Presentation
             {
                 var heading = Label(surface, title, .08f, .42f, .84f, .16f, Portrait ? 26 : 44, Paper, font);
                 heading.alignment = TextAnchor.MiddleCenter;
+                heading.verticalOverflow = VerticalWrapMode.Overflow;
             }
             CinematicActions(.06f);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -381,10 +448,8 @@ namespace IronTournament.Presentation
             Action<int> selectEntry, Action<int> changePage, Action close, string title = "INVENTÁRIO",
             IReadOnlyList<string> tabLabels = null, string primaryLabel = null, Action primary = null)
         {
-            ResetText();
+            ReplaceSurface(SurfaceKind.Inventory, title: title);
             contextBar = information = null;
-            if (surface != null) { surface.gameObject.SetActive(false); Destroy(surface.gameObject); }
-            surface = Rect("InventorySurface", transform, 0, 0, 1, 1);
             scene = null;
             Backdrop();
             GameSkin.Rule(surface, .04f, .96f, ViewSize.y * .072f);
@@ -474,9 +539,11 @@ namespace IronTournament.Presentation
             else ReadingText(box, message, .06f, .08f, .88f, .63f, GameTypography.Body(Portrait));
         }
 
-        private void ContextDialogue(string speaker, string message, Sprite closeUp, bool animate)
+        public void Question(string speaker, string message) => ContextDialogue(speaker, message, null, false, ReadingMode.Question);
+
+        private void ContextDialogue(string speaker, string message, Sprite closeUp, bool animate, ReadingMode mode = ReadingMode.Dialogue)
         {
-            SetReadingMode(ReadingMode.Dialogue, Portrait ? (GameTypography.Large ? 122 : 106) : 194,
+            SetReadingMode(mode, Portrait ? (GameTypography.Large ? 122 : 106) : 194,
                 GameSkin.Finish.Steel);
             contextTextArea.gameObject.SetActive(false);
             var box = Rect("PortraitDialogue", contextBar, 0, 0, 1, 1);
@@ -580,11 +647,37 @@ namespace IronTournament.Presentation
             return true;
         }
 
+        public float StackedChoiceHeight(IEnumerable<string> captions)
+        {
+            Canvas.ForceUpdateCanvases();
+            var settings = new TextGenerationSettings
+            {
+                font = bodyFont,
+                fontSize = GameTypography.Size(GameTypography.Action(Portrait)),
+                scaleFactor = 1,
+                lineSpacing = 1,
+                horizontalOverflow = HorizontalWrapMode.Wrap,
+                verticalOverflow = VerticalWrapMode.Overflow,
+                generationExtents = new Vector2(actions.rect.width * (1 - 2 * ChoiceInset) * ButtonLabelWidth, 0)
+            };
+            var generator = new TextGenerator();
+            var height = GameTypography.Large ? 48f : 44f;
+            foreach (var caption in captions)
+                height = Mathf.Max(height, Mathf.Ceil(generator.GetPreferredHeight(caption, settings)) + 10);
+            return height;
+        }
+
         public Button Choice(string caption, Action action, int index = 0, int count = 1,
             StoryButtonStyle style = StoryButtonStyle.Primary, bool stacked = false, float? rowHeight = null)
         {
             if (information == null)
-                return Button(actions, caption, .10f, .08f, .80f, .84f, action, style: style);
+            {
+                if (count == 1) return Button(actions, caption, .10f, .08f, .80f, .84f, action, style: style);
+                var halfWidth = Mathf.Min(.46f, 235f / ViewSize.x);
+                actions.anchorMin = new Vector2(.5f - halfWidth, actions.anchorMin.y);
+                actions.anchorMax = new Vector2(.5f + halfWidth, actions.anchorMax.y);
+                return Button(actions, caption, (index + .06f) / count, .08f, .88f / count, .84f, action, style: style);
+            }
 
             var columns = !stacked && count > 1 ? 2 : 1;
             var rows = (count + columns - 1) / columns;
@@ -593,8 +686,8 @@ namespace IronTournament.Presentation
             ReflowChoices(height);
             var gap = 6 / height;
             var step = (1 + gap) / rows;
-            return Button(actions, caption, index % columns / (float)columns + .008f,
-                1 - (index / columns + 1) * step + gap, 1f / columns - .016f, step - gap, action, style: style);
+            return Button(actions, caption, index % columns / (float)columns + ChoiceInset,
+                1 - (index / columns + 1) * step + gap, 1f / columns - 2 * ChoiceInset, step - gap, action, style: style);
         }
 
         public Button Button(Transform parent, string caption, float x, float y, float w, float h, Action action, Color? accent = null, StoryButtonStyle style = StoryButtonStyle.Primary, string sound = "UiClick")
@@ -604,7 +697,7 @@ namespace IronTournament.Presentation
             var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image;
             var finish = style == StoryButtonStyle.Secondary ? GameSkin.Finish.Steel :
                 style == StoryButtonStyle.Inventory ? GameSkin.Finish.Arcane : GameSkin.Finish.Bronze;
-            var label = Label(rect, caption, .035f, .03f, .93f, .94f, GameTypography.Action(Portrait), Paper);
+            var label = Label(rect, caption, (1 - ButtonLabelWidth) / 2, .03f, ButtonLabelWidth, .94f, GameTypography.Action(Portrait), Paper);
             GameSkin.Control(button, finish, parent == scene ? 1.5f : 1.25f);
             if (accent.HasValue) label.color = accent.Value;
             label.alignment = TextAnchor.MiddleCenter;
@@ -620,6 +713,8 @@ namespace IronTournament.Presentation
         public void PlaySound(string name) => sounds.Play(name);
         public void PlayAbilitySound(CombatantId actor, AbilityId ability) => sounds.PlayAbility(actor, ability);
         public void SetAmbience(string name) => sounds.SetAmbience(name);
+        public void PlayCrystalNote(int note) => sounds.PlayCrystalNote(note);
+        public void ShakeScene() => StartCoroutine(ShakeTower(scene, null));
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         public Button MapHotspot(string caption, Vector2 anchor, Action action, bool visited = false, bool reward = false, string label = "")
@@ -690,17 +785,28 @@ namespace IronTournament.Presentation
 
         public Button ActionChoice(AbilityId ability, string caption, string effect, bool consumesTurn, Action action, int index, int count)
         {
-            var button = Choice(caption, action, index, count, stacked: true, rowHeight: GameTypography.Large ? 50 : 46);
+            var button = Choice(caption, action, index, count, rowHeight: GameTypography.Large ? 64 : 56);
             GameSkin.Control(button, GameSkin.ForAbility(ability), 1.25f);
+            if (count > 1 && count % 2 != 0 && index == count - 1)
+            {
+                var rect = (RectTransform)button.transform;
+                rect.anchorMin += Vector2.right * .25f;
+                rect.anchorMax += Vector2.right * .25f;
+            }
             var title = button.GetComponentInChildren<Text>();
-            title.rectTransform.anchorMin = new Vector2(.05f, .46f);
-            title.rectTransform.anchorMax = new Vector2(.69f, .95f);
-            title.alignment = TextAnchor.MiddleLeft;
-            var description = Label(button.transform, effect, .05f, .04f, .64f, .44f, Portrait ? 13 : 14, Paper);
-            description.alignment = TextAnchor.MiddleLeft;
+            title.rectTransform.anchorMin = new Vector2(.04f, .53f);
+            title.rectTransform.anchorMax = new Vector2(.96f, .96f);
+            title.resizeTextForBestFit = true;
+            title.resizeTextMinSize = GameTypography.Size(13);
+            title.resizeTextMaxSize = title.fontSize;
+            var detail = Label(button.transform, effect, .04f, .27f, .92f, .28f, 13, Paper);
+            detail.alignment = TextAnchor.MiddleCenter;
+            detail.resizeTextForBestFit = true;
+            detail.resizeTextMinSize = GameTypography.Size(11);
+            detail.resizeTextMaxSize = detail.fontSize;
             var cost = Label(button.transform, consumesTurn ? "1 turno" : "Sem gastar turno",
-                .72f, .08f, .23f, .84f, Portrait ? 13 : 15, Paper);
-            cost.alignment = TextAnchor.MiddleRight;
+                .04f, .04f, .92f, .26f, 12, Gold);
+            cost.alignment = TextAnchor.MiddleCenter;
             return button;
         }
 
@@ -771,6 +877,13 @@ namespace IronTournament.Presentation
             overlay.preserveAspect = true;
             overlay.raycastTarget = false;
             sprite.texture.filterMode = FilterMode.Point;
+        }
+
+        public void ReplaceSceneArt(Sprite sprite)
+        {
+            sprite.texture.filterMode = FilterMode.Point;
+            scene.GetComponent<Image>().sprite = sprite;
+            currentSurface.Art = sprite;
         }
 
         public Image Actor(Sprite sprite, float x, float y, float height)
@@ -876,7 +989,7 @@ namespace IronTournament.Presentation
             {
                 if (tower == null || !tower.gameObject.activeInHierarchy) yield break;
                 tower.anchoredPosition = origin + Vector2.right * ((i % 2 == 0 ? 1 : -1) * (8 - i));
-                portal.localScale = new Vector3(.18f + .82f * i / 7, .45f + .55f * i / 7, 1);
+                if (portal != null) portal.localScale = new Vector3(.18f + .82f * i / 7, .45f + .55f * i / 7, 1);
                 yield return new WaitForSecondsRealtime(.045f);
             }
             if (tower != null) tower.anchoredPosition = origin;
@@ -893,6 +1006,26 @@ namespace IronTournament.Presentation
             rect.anchorMax = new Vector2(center + width / 2, rect.anchorMin.y + height);
             sprite.texture.filterMode = FilterMode.Point;
             actor.sprite = sprite;
+        }
+
+        public void ShowGain(string title, string detail)
+        {
+            var card = Rect("GainCard", scene, .5f, .975f, 0, 0);
+            card.pivot = new Vector2(.5f, 1);
+            card.sizeDelta = new Vector2(Mathf.Min(ViewSize.x - 28, Portrait ? 320 : 374), 1);
+            Frame(card, 1.1f, GameSkin.Finish.Steel);
+            var heading = Label(card, title, .045f, 1, .91f, 0, Portrait ? 17 : 19, Gold);
+            var body = Label(card, detail, .045f, 1, .91f, 0, Portrait ? 16 : 18, Paper);
+            heading.verticalOverflow = body.verticalOverflow = VerticalWrapMode.Overflow;
+            Canvas.ForceUpdateCanvases();
+            var titleHeight = Mathf.Ceil(heading.preferredHeight);
+            var detailHeight = Mathf.Ceil(body.preferredHeight);
+            heading.rectTransform.offsetMin = new Vector2(0, -8 - titleHeight);
+            heading.rectTransform.offsetMax = new Vector2(0, -8);
+            body.rectTransform.offsetMin = new Vector2(0, -11 - titleHeight - detailHeight);
+            body.rectTransform.offsetMax = new Vector2(0, -11 - titleHeight);
+            card.sizeDelta = new Vector2(card.sizeDelta.x, titleHeight + detailHeight + 20);
+            Destroy(card.gameObject, 5);
         }
 
         public void Annotation(string message, float x, float y) => Label(scene, message, x, y, .9f-x, .1f, Portrait ? 12 : 20, Gold);
@@ -915,18 +1048,22 @@ namespace IronTournament.Presentation
 
         public void BeginBattleHud()
         {
-            SetReadingMode(ReadingMode.Battle, Portrait ? (GameTypography.Large ? 96 : 86) : 114, GameSkin.Finish.Steel);
+            scene.gameObject.AddComponent<RectMask2D>();
+            if (!Portrait) contextTop -= 80 / ViewSize.y;
+            SetReadingMode(ReadingMode.Battle, Portrait ? (GameTypography.Large ? 85 : 74) : 104, GameSkin.Finish.Steel);
             contextTextArea.gameObject.SetActive(false);
             battleStatus = Label(contextBar, "", .04f, .69f, .92f, .29f, Portrait ? 15 : 19, Gold);
             battleStatus.name = "TurnStatus";
             battleStatus.alignment = TextAnchor.MiddleCenter;
+            var versus = Label(contextBar, "Vs.", .45f, .08f, .10f, .60f, Portrait ? 14 : 18, Gold);
+            versus.alignment = TextAnchor.MiddleCenter;
         }
 
         public void SetBattleStatus(string text) => battleStatus.text = text.Replace("\n", " · ");
 
         public Text Health(bool hero, string name, int current, int maximum)
         {
-            var box = Rect("Health_" + name, contextBar, hero ? .03f : .52f, .08f, .45f, .60f);
+            var box = Rect("Health_" + name, contextBar, hero ? .03f : .55f, .08f, .42f, .60f);
             Frame(box, 1.65f, hero ? GameSkin.Finish.Steel : GameSkin.Finish.Arcane);
             var title = Label(box, name, .04f, .43f, .92f, .55f, Portrait ? 14 : 17, Paper);
             title.name = "CombatantName";
@@ -962,11 +1099,21 @@ namespace IronTournament.Presentation
             fill.GetComponent<Image>().color = ratio <= .25f ? new Color32(166, 58, 48, 255) : new Color32(84, 135, 62, 255);
         }
 
-        public IEnumerator Hit(Image actor, Sprite hurt, Sprite recovery, int lostHealth, bool critical)
+        public IEnumerator Hit(Image actor, Sprite hurt, Sprite recovery, int lostHealth, bool critical,
+            (Image actor, Sprite hurt)[] companions = null)
         {
             var previousColor = actor.color;
             SetActorPose(actor, hurt);
             actor.color = HitTint;
+            var resting = companions == null ? null : new (Image actor, Sprite sprite, Color color)[companions.Length];
+            if (companions != null)
+                for (var i = 0; i < companions.Length; i++)
+                {
+                    var (part, pose) = companions[i];
+                    resting[i] = (part, part.sprite, part.color);
+                    SetActorPose(part, pose);
+                    part.color = HitTint;
+                }
             var head = actor.rectTransform;
             var x = Mathf.Clamp((head.anchorMin.x + head.anchorMax.x) / 2 - .22f, .02f, .54f);
             var y = Mathf.Min(1 - .16f, head.anchorMax.y + .018f);
@@ -989,6 +1136,12 @@ namespace IronTournament.Presentation
                     recovering = true;
                     actor.color = previousColor;
                     SetActorPose(actor, recovery);
+                    if (resting != null)
+                        foreach (var (part, sprite, color) in resting)
+                        {
+                            SetActorPose(part, sprite);
+                            part.color = color;
+                        }
                 }
             }
             label.gameObject.SetActive(false);
@@ -1035,28 +1188,54 @@ namespace IronTournament.Presentation
             if (image != null) Destroy(image.gameObject);
         }
 
-        public void MoveActor(Image actor, Vector2 offset, float duration, bool falling = false, bool hideAtEnd = false)
+        public IEnumerator Lunge(Image actor, Image target)
         {
-            StartCoroutine(AnimateActor(actor.rectTransform, offset, duration, falling, hideAtEnd));
+            var rect = actor.rectTransform;
+            var destination = target.rectTransform;
+            var delta = (destination.anchorMin + destination.anchorMax - rect.anchorMin - rect.anchorMax) / 2f;
+            var reach = Vector2.Scale(delta * .7f, scene.rect.size);
+            return Lunge(actor, reach, .32f);
         }
 
-        private static IEnumerator AnimateActor(RectTransform actor, Vector2 offset, float duration, bool falling, bool hideAtEnd)
+        public IEnumerator Lunge(Image actor, Vector2 offset, float duration)
+        {
+            var rect = actor.rectTransform;
+            var origin = rect.anchoredPosition;
+            for (var elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            {
+                var travel = 1 - Mathf.Abs(2 * elapsed / duration - 1);
+                rect.anchoredPosition = origin + offset * Mathf.SmoothStep(0, 1, travel);
+                yield return null;
+            }
+            rect.anchoredPosition = origin;
+        }
+
+        public Coroutine MoveActor(Image actor, Vector2 offset, float duration, bool falling = false, bool hideAtEnd = false,
+            Action onArrival = null, float endScale = 1f) =>
+            StartCoroutine(AnimateActor(actor.rectTransform, offset, duration, falling, hideAtEnd, onArrival, endScale));
+
+        private static IEnumerator AnimateActor(RectTransform actor, Vector2 offset, float duration, bool falling, bool hideAtEnd,
+            Action onArrival, float endScale)
         {
             var initialMin = actor.anchorMin;
             var initialMax = actor.anchorMax;
+            var feet = new Vector2((initialMin.x + initialMax.x) / 2, initialMin.y);
             var start = Time.unscaledTime;
             while (actor != null && actor.gameObject.activeInHierarchy)
             {
                 var progress = Mathf.Clamp01((Time.unscaledTime - start) / duration);
-                var shift = offset * (falling ? progress * progress : progress);
-                actor.anchorMin = initialMin + shift;
-                actor.anchorMax = initialMax + shift;
+                var travel = falling ? progress * progress : Mathf.SmoothStep(0, 1, progress);
+                var position = feet + offset * travel;
+                var scale = Mathf.Lerp(1, endScale, travel);
+                actor.anchorMin = position + (initialMin - feet) * scale;
+                actor.anchorMax = position + (initialMax - feet) * scale;
                 if (progress >= 1)
                 {
                     if (hideAtEnd) actor.gameObject.SetActive(false);
+                    onArrival?.Invoke();
                     yield break;
                 }
-                yield return new WaitForSecondsRealtime(falling ? 1f / 6 : 1f / 8);
+                yield return null;
             }
         }
 
@@ -1085,9 +1264,9 @@ namespace IronTournament.Presentation
             return title;
         }
 
-        public Image FinaleOverlay(Color color)
+        public Image FinaleOverlay(Color color, bool fullScreen = false)
         {
-            var image = Rect("FinaleOverlay", scene, 0, 0, 1, 1).gameObject.AddComponent<Image>();
+            var image = Rect("FinaleOverlay", fullScreen ? surface : scene, 0, 0, 1, 1).gameObject.AddComponent<Image>();
             image.color = color;
             image.raycastTarget = false;
             return image;

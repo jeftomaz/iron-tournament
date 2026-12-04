@@ -33,14 +33,14 @@ namespace IronTournament.Core
             bool isOpponent,
             IRandomSource random,
             int opponentAttackPercent = 100,
-            int additionalOpponentAttack = 0,
-            int heroAttackPercent = 100)
+            int heroAttackPercent = 100,
+            bool story = false)
         {
             if (isOpponent)
             {
-                if (additionalOpponentAttack < 0) throw new ArgumentOutOfRangeException(nameof(additionalOpponentAttack));
-                var attack = (int)Math.Min(int.MaxValue, ((long)RollOpponentAttack(attacker, random) + additionalOpponentAttack) * opponentAttackPercent / 100);
-                return new AttackOutcome(Mitigate(attack, target), false, false, attack);
+                var attack = (int)((long)RollOpponentAttack(attacker, random) * opponentAttackPercent / 100);
+                var damage = story ? StoryDamage(attack, target.Defense, 0) : Mitigate(attack, target);
+                return new AttackOutcome(damage, false, false, attack);
             }
 
             var heroAttack = ScaleAttack(attacker, heroAttackPercent);
@@ -49,16 +49,20 @@ namespace IronTournament.Core
                 return new AttackOutcome(heroAttack, false, false);
             }
 
-            return Physical(attacker, target, random, heroAttack);
+            return Physical(attacker, target, random, heroAttack, story);
         }
 
-        public static AttackOutcome ResolveStoryAbility(CombatantState attacker, CombatantState target, int penetration, bool canCrit, IRandomSource random, int heroAttackPercent = 100)
+        public static AttackOutcome ResolveStoryAbility(CombatantState attacker, CombatantState target, int penetration, bool canCrit, IRandomSource random, int heroAttackPercent, bool story)
         {
-            var remainingDefense = (int)((long)target.Defense * (100 - penetration) / 100);
-            var damage = Math.Max(0, ScaleAttack(attacker, heroAttackPercent) - remainingDefense);
+            var attack = ScaleAttack(attacker, heroAttackPercent);
+            var damage = story ? StoryDamage(attack, target.Defense, penetration)
+                : Math.Max(0, attack - (int)((long)target.Defense * (100 - penetration) / 100));
             var critical = canCrit && Roll(random, attacker.CriticalChancePercent);
             return new AttackOutcome(critical ? (int)Math.Min(int.MaxValue, (long)damage * CriticalMultiplier) : damage, critical, false);
         }
+
+        public static int StoryDamage(int attack, int defense, int penetration) =>
+            (int)Math.Max(1, (long)attack * 10000 / (10000 + (long)defense * (100 - penetration)));
 
         public static bool Roll(IRandomSource random, int chancePercent)
         {
@@ -70,10 +74,10 @@ namespace IronTournament.Core
             return id == CombatantId.Mage || id == CombatantId.Vampire || id == CombatantId.Necromancer;
         }
 
-        private static AttackOutcome Physical(CombatantState attacker, CombatantState target, IRandomSource random, int attack)
+        private static AttackOutcome Physical(CombatantState attacker, CombatantState target, IRandomSource random, int attack, bool story)
         {
-            var isPiercing = Roll(random, PiercingChancePercent);
-            var damage = isPiercing ? attack : Mitigate(attack, target);
+            var isPiercing = !story && Roll(random, PiercingChancePercent);
+            var damage = story ? StoryDamage(attack, target.Defense, 0) : isPiercing ? attack : Mitigate(attack, target);
             var isCritical = Roll(random, attacker.CriticalChancePercent);
             var total = isCritical ? Math.Min(int.MaxValue, (long)damage * CriticalMultiplier) : damage;
             return new AttackOutcome((int)total, isCritical, isPiercing);

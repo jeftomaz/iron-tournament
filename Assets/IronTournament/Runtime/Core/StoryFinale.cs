@@ -36,22 +36,22 @@ namespace IronTournament.Core
             if (run.page != StoryPage.FinaleBattle || hero.Id != run.hero || hero.IsDefeated)
                 throw new InvalidOperationException("The battle is unavailable.");
             var opponent = Opponent(run);
-            var stats = run.finaleStage switch
+            var stats = opponent switch
             {
-                Projection => new CombatantStats(250, 60, 50),
-                FirstKing => new CombatantStats(300, 75, 70),
-                LastKing => new CombatantStats(500, 100, 120),
-                0 => skeleton.BaseStats,
-                _ => new CombatantStats(120, 35, 40)
+                CombatantId.MortalProjection => new CombatantStats(205, 38, 42),
+                CombatantId.DemonKing => new CombatantStats(270, 35, 55),
+                CombatantId.DemonKingFinal => new CombatantStats(420, 50, 60),
+                CombatantId.LionStatue => new CombatantStats(125, 30, 35),
+                CombatantId.LambStatue or CombatantId.EagleStatue => new CombatantStats(115, 30, 35),
+                _ => skeleton.BaseStats
             };
             CombatantState Enemy(CombatantId id, string name) => new(
                 new CombatantConfiguration(id, CombatantSide.Enemy, name, stats, new List<AbilityConfiguration>(skeleton.Abilities)), stats);
             var opponents = run.finaleStage == 0
                 ? new[] { Enemy(opponent, "Esqueleto 1"), Enemy(CombatantId.PassageSkeletonDiagonal, "Esqueleto 2"), Enemy(CombatantId.PassageSkeletonSide, "Esqueleto 3") }
                 : new[] { Enemy(opponent, Name(opponent)) };
-            var fury = run.finaleStage == Projection ? 20 : run.finaleStage >= FirstKing ? 30 : 0;
             return new Battle(new BattleState(hero, opponents), new SeededRandomSource(run.seed ^ (0x6a2d1b73 + run.finaleStage)),
-                fury, legendary: run.legendaryCollected);
+                story: true, legendary: run.legendaryCollected);
         }
 
         private static string Name(CombatantId id) => id switch

@@ -18,8 +18,28 @@ namespace IronTournament.Core
 
         private readonly CombatantState[] opponents;
         private int opponentIndex;
+        private readonly CombatantState reinforcement;
+        private bool allyJoined;
+        public CombatantState Ally => allyJoined ? reinforcement : null;
+
+        internal bool TryDeployAlly()
+        {
+            if (reinforcement == null || allyJoined || Hero.IsDefeated ||
+                (long)Hero.CurrentHealth * 2 >= Hero.Stats.MaximumHealth) return false;
+            allyJoined = true;
+            return true;
+        }
 
         public BattleState(CombatantState hero, CombatantState opponent) : this(hero, new[] { opponent }) { }
+
+        internal BattleState(CombatantState hero, CombatantState opponent, CombatantState reinforcement, bool allyJoined)
+            : this(hero, new[] { opponent })
+        {
+            if (reinforcement == null || reinforcement.Id == hero.Id || reinforcement.Id == opponent.Id)
+                throw new ArgumentException("Invalid ally.", nameof(reinforcement));
+            this.reinforcement = reinforcement;
+            this.allyJoined = allyJoined;
+        }
 
         internal BattleState(CombatantState hero, CombatantState[] opponents)
         {
@@ -43,6 +63,8 @@ namespace IronTournament.Core
         private BattleState(BattleState source)
         {
             Hero = source.Hero.Clone();
+            reinforcement = source.reinforcement?.Clone();
+            allyJoined = source.allyJoined;
             opponents = source.opponents.Select(opponent => opponent.Clone()).ToArray();
             Opponents = Array.AsReadOnly(opponents);
             opponentIndex = source.opponentIndex;
@@ -65,12 +87,15 @@ namespace IronTournament.Core
         internal void SetOpponent(int index) => opponentIndex = index;
         internal int OpponentIndex => opponentIndex;
 
+        public bool HeroBlinded { get; internal set; }
+
         internal int SpecialReady, MirrorReady, BlockPercent, ReflectPercent, HeroAttackPercent = 100;
         internal readonly Dictionary<AbilityId, int> ReceivedAbilities = new();
         internal readonly Dictionary<AbilityId, int> ReflectedReady = new();
 
         private void RestoreOpponentAbilities(BattleState source)
         {
+            HeroBlinded = source.HeroBlinded;
             SpecialReady = source.SpecialReady;
             MirrorReady = source.MirrorReady;
             BlockPercent = source.BlockPercent;
@@ -127,6 +152,8 @@ namespace IronTournament.Core
         internal void RestoreFrom(BattleState snapshot)
         {
             Hero.CopyFrom(snapshot.Hero);
+            if (reinforcement != null) reinforcement.CopyFrom(snapshot.reinforcement);
+            allyJoined = snapshot.allyJoined;
             for (var i = 0; i < opponents.Length; i++) opponents[i].CopyFrom(snapshot.opponents[i]);
             opponentIndex = snapshot.opponentIndex;
             RestoreOpponentAbilities(snapshot);

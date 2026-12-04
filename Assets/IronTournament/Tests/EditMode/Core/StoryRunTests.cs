@@ -6,6 +6,31 @@ namespace IronTournament.Core.Tests
 {
     public sealed class StoryRunTests
     {
+        [Test]
+        public void SecondCampaignUsesSpecterAndCrystalAfterOfferingSoup()
+        {
+            var first = StoryRun.Create(CombatantId.Warrior, 17);
+            first.finaleClosed = true;
+            Assert.That(StoryRun.CreateFromCompletion(CombatantId.Mage, 20, first).secondCampaign, Is.False);
+            first.finaleWon = true;
+            first.lastCallDeclined = true;
+            var next = StoryRun.CreateFromCompletion(CombatantId.Mage, 20, first);
+            Assert.That(next.FirstOpponent, Is.EqualTo(CombatantId.LesserSpecter));
+            Assert.That(next.previousVampireSpared, Is.False);
+            next.page = StoryPage.Village;
+            next.EnterHouse(System.Array.IndexOf(next.houses, 3));
+            Assert.That(next.CollectFood(), Is.True);
+            Assert.That(next.LeaveHouse(), Is.False);
+            next.page = StoryPage.AfterBattle;
+            next.victoryHealth = 55;
+            Assert.That(next.OfferSoupToSpecter(), Is.True);
+            Assert.That(next.OfferSoupToSpecter(), Is.False);
+            Assert.That(next.crystal, Is.True);
+            Assert.That(next.food, Is.False);
+            Assert.DoesNotThrow(next.Validate);
+        }
+
+
         private static StoryRun New(CombatantId hero = CombatantId.Warrior)
         { var run = StoryRun.Create(hero, 417); run.page = StoryPage.Village; return run; }
         private static void Visit(StoryRun run, int slot)
@@ -336,19 +361,21 @@ namespace IronTournament.Core.Tests
             Assert.That(run.secondCampaign, Is.False);
         }
 
-        [TestCase(5, AbilityId.DemonicSpear, AbilityId.MalignantMirror)]
-        [TestCase(6, AbilityId.BasicAttack, AbilityId.DeathReflection)]
-        public void DemonKingUsesTheAbilitiesOfHisCurrentForm(int stage, AbilityId first, AbilityId second)
+        [TestCase(5, 270, 35, 55, AbilityId.DemonicSpear, AbilityId.MalignantMirror)]
+        [TestCase(6, 420, 50, 60, AbilityId.BasicAttack, AbilityId.DeathReflection)]
+        public void DemonKingUsesTheStatsAndAbilitiesOfHisCurrentForm(int stage, int health, int attack, int defense,
+            AbilityId first, AbilityId second)
         {
             var run = TowerEntranceReady();
             run.page = StoryPage.TowerPortal;
-            var heroConfig = TestContent.Hero(CombatantId.Warrior, new CombatantStats(500, stage == 5 ? 74 : 121, 200), AbilityId.BasicAttack);
+            var heroConfig = TestContent.Hero(CombatantId.Warrior, new CombatantStats(500, stage == 5 ? 74 : 121, 20), AbilityId.BasicAttack);
             var hero = new CombatantState(heroConfig, heroConfig.BaseStats);
             StoryFinale.Enter(run, hero, false);
             run.page = StoryPage.FinaleBattle;
             run.finaleStage = stage;
             for (var i = 0; i < stage - 2; i++) run.finaleRewards[i] = ItemId.HealingPotion;
             var battle = StoryFinale.StartBattle(run, hero, TestContent.Enemy(CombatantId.Skeleton, 50, 20, 20));
+            Assert.That(battle.State.Opponent.Stats, Is.EqualTo(new CombatantStats(health, attack, defense)));
 
             AbilityUsedEvent OpponentAction(ActionResult result) =>
                 result.Events.OfType<AbilityUsedEvent>().Single(action => action.Actor != CombatantId.Warrior);
@@ -357,8 +384,15 @@ namespace IronTournament.Core.Tests
             Assert.That(OpponentAction(firstTurn).Ability, Is.EqualTo(first));
             Assert.That(OpponentAction(secondTurn).Ability, Is.EqualTo(second));
             if (stage == 5)
-                Assert.That(battle.Submit(AbilityId.BasicAttack).Events.OfType<DamageDealtEvent>()
-                    .Any(damage => damage.Target == CombatantId.Warrior && damage.Kind == DamageKind.Reflection), Is.True);
+            {
+                var damage = battle.Submit(AbilityId.BasicAttack).Events.OfType<DamageDealtEvent>().ToArray();
+                var dealt = damage.Single(hit => hit.Target == CombatantId.DemonKing).Amount;
+                var reflected = damage.Single(hit => hit.Kind == DamageKind.Reflection).Amount;
+                Assert.That(reflected, Is.InRange(dealt * 30 / 100, dealt * 50 / 100));
+            }
+            else
+                Assert.That(secondTurn.Events.OfType<DamageDealtEvent>().Single(damage => damage.Target == CombatantId.Warrior).Amount,
+                    Is.EqualTo(19));
         }
 
         [TestCase(1, 10)]
@@ -476,24 +510,28 @@ namespace IronTournament.Core.Tests
             run.EnterCatacombs(); run.Validate();
         }
 
-        [Test]
-        public void StoryFuryAddsCurrentHealthToEveryCriticalAttack()
+        [TestCase(CombatantId.Werewolf, 23)]
+        [TestCase(CombatantId.HumanDevourer, 25)]
+        public void StoryFuryBoostsOneHitBelowThirtyPercentAndCanBeReverted(CombatantId enemyId, int furiousDamage)
         {
             var hero = TestContent.Hero(CombatantId.Mage, new CombatantStats(1000, 1, 0), AbilityId.BasicAttack, AbilityId.RevertTurn);
-            var enemy = TestContent.Enemy(CombatantId.Werewolf, 10, 10, 0);
+            var enemy = TestContent.Enemy(enemyId, 10, 20, 0);
             var player = new CombatantState(hero, hero.BaseStats);
             var opponent = new CombatantState(enemy, enemy.BaseStats);
-            var battle = new Battle(new BattleState(player, opponent), new ScriptedRandomSource(10, 10, 10, 10, 10, 10, 10, 10, 10, 10), 10);
+            var battle = new Battle(new BattleState(player, opponent),
+                new ScriptedRandomSource(20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20), story: true);
             for (var i = 0; i < 7; i++) battle.Submit(AbilityId.BasicAttack);
-            Assert.That(player.CurrentHealth, Is.EqualTo(930), "No fury at exactly 30%.");
-            battle.Submit(AbilityId.BasicAttack);
-            Assert.That(player.CurrentHealth, Is.EqualTo(827), "The bonus uses 10% of 930 HP.");
-            battle.Submit(AbilityId.BasicAttack);
-            Assert.That(player.CurrentHealth, Is.EqualTo(735), "Fury repeats using the remaining HP.");
+            Assert.That(player.CurrentHealth, Is.EqualTo(860), "No fury at exactly 30%.");
+            var furious = battle.Submit(AbilityId.BasicAttack);
+            Assert.That(furious.Events.OfType<AbilityUsedEvent>().Any(x => x.Ability == AbilityId.Fury), Is.True);
+            Assert.That(player.CurrentHealth, Is.EqualTo(860 - furiousDamage));
             battle.Submit(AbilityId.RevertTurn);
-            Assert.That(player.CurrentHealth, Is.EqualTo(827));
+            Assert.That(player.CurrentHealth, Is.EqualTo(860));
             battle.Submit(AbilityId.BasicAttack);
-            Assert.That(player.CurrentHealth, Is.EqualTo(735));
+            Assert.That(player.CurrentHealth, Is.EqualTo(860 - furiousDamage));
+            var next = battle.Submit(AbilityId.BasicAttack);
+            Assert.That(next.Events.OfType<AbilityUsedEvent>().Any(x => x.Ability == AbilityId.Fury), Is.False);
+            Assert.That(player.CurrentHealth, Is.EqualTo(840 - furiousDamage));
         }
 
         [TestCase(2, 20)]
@@ -634,7 +672,7 @@ namespace IronTournament.Core.Tests
             var hero = TestContent.Hero(CombatantId.Mage, new CombatantStats(100, 1, 0), AbilityId.BasicAttack);
             var enemy = TestContent.Enemy(CombatantId.Serpentarium, 10, 10, 0);
             var battle = new Battle(new BattleState(new CombatantState(hero, hero.BaseStats),
-                new CombatantState(enemy, enemy.BaseStats)), new ScriptedRandomSource(10, 10), 0, 5);
+                new CombatantState(enemy, enemy.BaseStats)), new ScriptedRandomSource(10, 10), story: true, storyPoisonDamage: 5);
             foreach (var health in new[] { 85, 70 })
             {
                 var result = battle.Submit(AbilityId.BasicAttack);
@@ -793,10 +831,14 @@ namespace IronTournament.Core.Tests
             Assert.That(run.page, Is.EqualTo(StoryPage.GuardianQuestions));
             run.AnswerGuardian(GuardianDisposition.Disciplined);
             Assert.That(run.GuardianPath(), Is.EqualTo(GuardianDisposition.Pragmatic)); run.Validate();
+            Assert.That(run.GuardianAttackBonus(), Is.EqualTo(10));
         }
 
-        [Test]
-        public void GuardianAddsAnswerBonusesBeforeVarianceAndGrantsJustExperience()
+        [TestCase(0, 0, 7, 0, 35, true)]
+        [TestCase(2, 1, 4, 20, 20, true)]
+        [TestCase(4, 1, 2, 40, 10, false)]
+        public void GuardianAddsDisciplinedAttackBeforeVarianceAndGrantsOnlyJustExperience(
+            int disciplined, int pragmatic, int just, int guardianBonus, int heroBonus, bool gainsExperience)
         {
             var hero = TestContent.Warrior();
             var pool = new[] { TestContent.Item(ItemId.HealingPotion, 3), TestContent.Item(ItemId.AttackGem, 3) };
@@ -805,21 +847,37 @@ namespace IronTournament.Core.Tests
             var run = GuardianReady();
             run.reward = run.skeletonReward = ItemId.HealingPotion; run.rewardDefense = 23;
             run.skeletonExperience = true; run.skeletonAttack = 33; run.skeletonDefense = 24;
-            for (var i = 0; i < 7; i++) run.AnswerGuardian(GuardianDisposition.Just);
-            Assert.That(run.GuardianAttackBonus(), Is.EqualTo(70));
-            Assert.That(run.GuardianHeroBonus(), Is.EqualTo(70));
+            for (var i = 0; i < disciplined; i++) run.AnswerGuardian(GuardianDisposition.Disciplined);
+            for (var i = 0; i < pragmatic; i++) run.AnswerGuardian(GuardianDisposition.Pragmatic);
+            for (var i = 0; i < just; i++) run.AnswerGuardian(GuardianDisposition.Just);
+            Assert.That(run.GuardianAttackBonus(), Is.EqualTo(guardianBonus));
+            Assert.That(run.GuardianHeroBonus(), Is.EqualTo(heroBonus));
             run.BeginGuardianBattle();
             var guardian = TestContent.WeakEnemy(CombatantId.TreasureGuardian);
             var battle = StoryEncounter.CreateTreasureGuardian(run, hero, goblin, skeleton, guardian);
+            var heroBefore = battle.State.Hero.Stats;
             var random = new SeededRandomSource(run.seed ^ 0x13b528ab);
             random.Next(-15, 16); var attackVariation = random.Next(-15, 16);
-            Assert.That(battle.State.Opponent.Stats.Attack, Is.EqualTo((71 * (100 + attackVariation) + 50) / 100));
+            Assert.That(battle.State.Opponent.Stats.Attack, Is.EqualTo(((guardian.BaseStats.Attack + guardianBonus) * (100 + attackVariation) + 50) / 100));
             battle.Submit(AbilityId.BasicAttack); StoryEncounter.RecordGuardianVictory(run, battle);
             var restored = StoryEncounter.RestoreGuardianVictory(run, hero, goblin, skeleton);
-            Assert.That(restored.Stats.Attack, Is.EqualTo(118));
-            Assert.That(restored.Stats.Defense, Is.EqualTo(33));
+            Assert.That(restored.Stats.Attack, Is.EqualTo(heroBefore.Attack + (gainsExperience ? 7 + heroBonus : 0)));
+            Assert.That(restored.Stats.Defense, Is.EqualTo(heroBefore.Defense + (gainsExperience ? 4 : 0)));
             run.FinishGuardianDialogue(); Assert.That(run.CollectLegendary(), Is.False);
             run.LeaveTreasureRoom(); Assert.That(run.page, Is.EqualTo(StoryPage.TreasureFinished)); run.Validate();
+        }
+
+        [Test]
+        public void GuardianReducesStrikeDamageAfterDefense()
+        {
+            var hero = TestContent.Hero(CombatantId.Mage, new CombatantStats(120, 30, 20), AbilityId.BasicAttack);
+            var guardian = TestContent.Enemy(CombatantId.TreasureGuardian, 270, 100, 30);
+            var battle = new Battle(new BattleState(new CombatantState(hero, hero.BaseStats),
+                new CombatantState(guardian, guardian.BaseStats)), new ScriptedRandomSource(100), story: true);
+
+            var result = battle.Submit(AbilityId.BasicAttack);
+            var strike = result.Events.OfType<DamageDealtEvent>().Single(damage => damage.Target == CombatantId.Mage);
+            Assert.That(strike.Amount, Is.EqualTo(37));
         }
 
         [Test]
@@ -1215,18 +1273,23 @@ namespace IronTournament.Core.Tests
             Assert.That(restored.CurrentHealth, Is.EqualTo(45));
         }
 
-        [Test]
-        public void SkeletonDoesNotReapplyHealingToTheSavedHealth()
+        [TestCase(30, 23)]
+        [TestCase(25, 20)]
+        [TestCase(28, 20)]
+        public void SkeletonRestoresCompatibleWarriorAttributesWithoutReapplyingHealing(int attack, int defense)
         {
-            var hero = TestContent.Warrior();
+            var hero = TestContent.Hero(CombatantId.Warrior, new CombatantStats(150, 28, 20), AbilityId.BasicAttack);
             var pool = new[] { TestContent.Item(ItemId.HealingPotion, 3), TestContent.Item(ItemId.AttackGem, 3) };
             var goblin = new EncounterConfiguration(TestContent.Goblin(), 15, pool);
             var skeleton = new EncounterConfiguration(TestContent.Enemy(CombatantId.Skeleton, 62, 20, 5), 15, pool);
             var run = StoryRun.Create(CombatantId.Warrior, 19); run.page = StoryPage.ColdForest; run.PrepareGraveyard();
-            run.reward = ItemId.HealingPotion; run.rewardAttack = 30; run.rewardDefense = 23; run.victoryHealth = 70;
+            run.reward = ItemId.HealingPotion; run.rewardAttack = attack; run.rewardDefense = defense; run.victoryHealth = 70;
             run.gravesVisited = (1 << (run.skeletonTrigger - 1)) - 1; run.activeGrave = run.skeletonTrigger - 1;
             run.skeletonAppeared = true; run.page = StoryPage.SkeletonEmergence;
-            Assert.That(StoryEncounter.CreateSkeleton(run, hero, goblin, skeleton).State.Hero.CurrentHealth, Is.EqualTo(70));
+            var restored = StoryEncounter.CreateSkeleton(run, hero, goblin, skeleton).State.Hero;
+            Assert.That(restored.CurrentHealth, Is.EqualTo(70));
+            Assert.That(restored.Stats.Attack, Is.EqualTo(attack));
+            Assert.That(restored.Stats.Defense, Is.EqualTo(defense));
         }
 
         [TestCase(CombatantId.Warrior, CageContent.MirrorShield)]
@@ -1284,7 +1347,7 @@ namespace IronTournament.Core.Tests
             Assert.That(battle.AvailableActions.Contains(ability), Is.True);
             var targetDefense = battle.State.Opponent.Defense;
             var hit = battle.Submit(ability).Events.OfType<DamageDealtEvent>().First(x => x.Source == id && x.Kind == DamageKind.Attack);
-            var damage = Math.Max(0, 33 - targetDefense * (100 - penetration) / 100);
+            var damage = 33 * 10000 / (10000 + targetDefense * (100 - penetration));
             Assert.That(hit.Amount, Is.EqualTo(hit.IsCritical ? damage * 2 : damage));
             Assert.That(battle.AvailableActions.Contains(ability), Is.False);
             if (id == CombatantId.Mage)
@@ -1363,7 +1426,7 @@ namespace IronTournament.Core.Tests
             var guardian = StoryEncounter.CreateTreasureGuardian(run, hero, goblin, skeleton, TestContent.WeakEnemy(CombatantId.TreasureGuardian), knight, werewolf);
             guardian.Submit(AbilityId.BasicAttack); StoryEncounter.RecordGuardianVictory(run, guardian);
             var after = StoryEncounter.RestoreGuardianVictory(run, hero, goblin, skeleton, knight, werewolf);
-            Assert.That(after.Stats.Attack, Is.EqualTo(vampireHero.Stats.Attack + 7 + 10 * run.GuardianQuestionCount));
+            Assert.That(after.Stats.Attack, Is.EqualTo(vampireHero.Stats.Attack + 7 + 5 * run.GuardianQuestionCount));
             Assert.That(after.CurrentHealth, Is.EqualTo(guardian.State.Hero.CurrentHealth)); run.Validate();
         }
     }

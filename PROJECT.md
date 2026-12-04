@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A campanha narrativa inclui exploração point-and-click da Vila Maldita até o desfecho no Recanto da Morte.
+RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A primeira campanha narrativa vai da Vila Maldita ao Recanto da Morte. A segunda começa com o outro protagonista e segue os trechos ativos de `StoryMode/Campanha 2A.md` no Obsidian e das notas vinculadas.
 
 ## Referência
 
@@ -144,7 +144,7 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 - Continuação: floresta fria, seis túmulos, Esqueleto, carta, saque, visão do castelo e retorno opcional aos túmulos restantes. Com Cristal, o Esqueleto ocupa sozinho o túmulo vazio; sem Cristal, surge entre a 4ª e a 6ª abertura inédita, substituindo o conteúdo desse túmulo.
 - `StoryRun` valida exploração, inventário e checkpoints no `Core`; `StoryEncounter` reaproveita `Battle` e `DropTable`. A apresentação envia escolhas e reproduz eventos, sem calcular dano.
 - `StorySaveStore` mantém um checkpoint local com dois slots alternados e checksum; carregar durante combate reinicia o encontro com a mesma configuração, não o turno intermediário. No navegador, o progresso pertence à origem e ao perfil usados, sem sincronização entre dispositivos.
-- A campanha narrativa e a demonstração clássica têm sequências de encontros próprias. A versão narrativa usa os atributos do Bestiário no trecho final.
+- A campanha narrativa e a demonstração clássica têm sequências de encontros próprias. A narrativa usa o Bestiário como referência e registra a calibração do Guardião e do Rei Demônio em `DATA_MODEL.md`.
 - Arte recebida é referenciada sem sobrescrever PNGs. Sprites recortados por alpha ficam em assets derivados; poses mantêm proporção. Itens usam nomes/descrições na interface enquanto sua arte específica não estiver integrada.
 - A prova usa `opening_title_image`, narração inicial sobre preto, a faixa de contexto para diálogos e descrições, com os close-ups disponíveis, barras de HP e sons; a interface usa sprites CC0.
 - Continuação autorizada: Ponte das Dores, Pátio dos Caídos, Antessala Efêmera e Salão Carnal. Caminhos ainda não definidos são bloqueados com aviso de desenvolvimento.

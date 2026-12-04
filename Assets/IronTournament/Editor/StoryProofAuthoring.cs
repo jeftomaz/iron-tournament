@@ -16,7 +16,7 @@ namespace IronTournament.Editor
     public static class StoryProofAuthoring
     {
         private const string Art = "Assets/IronTournament/Art/Backgrounds_new/Village/";
-        private const string Forest = "Assets/IronTournament/Art/Backgrounds_new/Forest/";
+        private const string Forest = "Assets/IronTournament/Art/Backgrounds_new/bone_forest/";
         private const string Castle = "Assets/IronTournament/Art/Backgrounds_new/castle_entrance/";
         private const string Anteroom = "Assets/IronTournament/Art/Backgrounds_new/ephemeral_anteroom/";
         private const string Hall = "Assets/IronTournament/Art/Backgrounds_new/carnal_hall/";
@@ -25,6 +25,7 @@ namespace IronTournament.Editor
         private const string Maze = "Assets/IronTournament/Art/Backgrounds_new/minds_labytinth/";
         private const string Prison = "Assets/IronTournament/Art/Backgrounds_new/souls_prison/";
         private const string Treasure = "Assets/IronTournament/Art/Backgrounds_new/treasure_room/";
+        private const string Library = "Assets/IronTournament/Art/Backgrounds_new/live_library/";
         private const string Tower = "Assets/IronTournament/Art/Backgrounds_new/tower_of_doom/";
         private const string Data = "Assets/IronTournament/Content/Story/";
         public const string ScenePath = "Assets/Scenes/StoryProof.unity";
@@ -77,9 +78,20 @@ namespace IronTournament.Editor
             content.goblinDead = CharacterPose("Goblin/Static/Dead", "south");
             content.skeletonDead = CharacterPose("Skeleton/Static/Dead", "south");
             content.skeletonGraveyard = Import("forest_cold_clearing_graveyard", false, Forest);
+            content.knightCombat = LargestSprite(Castle + "caslte_entrance_combat_knight_background.png");
+            content.werewolfCombat = LargestSprite(Hall + "carnal_hall_combat_werewolf_combat.png");
+            content.serpentCombat = LargestSprite(Maze + "minds_labyrinth_combat_serpentarium_background.png");
+            content.devourerCombat = LargestSprite(Prison + "souls_prison_combat_human_devour_background.png");
+            content.devourerVenomCombat = LargestSprite(Prison + "souls_prison_combat_human_devour_acid_dammaged_background.png");
+            content.guardianCombat = LargestSprite(Treasure + "treasure_room_combat_treasure_guardian_background.png");
+            content.vampireCombat = LargestSprite(Library + "live_library_combat_vampire_background.png");
+            content.goblinCombat = LargestSprite(Forest + "forest_combat_goblin_background.png");
+            content.skeletonCombat = LargestSprite(Forest + "forest_combat_skeleton_background.png");
             content.skeletonPose = Existing("Skeleton", "south-west");
             content.goblinPoses = new[] { Existing("Goblin", "east"), Existing("Goblin", "west"), Existing("Goblin", "south-west") };
             content.combatantArt = CombatantArtSets();
+            SetSceneItemArt(content);
+            SetSecondCampaignArt(content);
             content.warriorPoses = content.Art(CombatantId.Warrior).idle;
             content.magePoses = content.Art(CombatantId.Mage).idle;
             content.script = Load<TextAsset>(Data + "story-script.json");
@@ -121,17 +133,9 @@ namespace IronTournament.Editor
             content.bridge = Import("caslte_bridge_close_view", false, Castle);
             content.bridgeFar = Import("caslte_bridge_far_view", false, Castle);
             content.cageInterior = Import("caslte_bridge_opened_cage", false, Castle);
-            content.cages = Array.ConvertAll(new[] { "caslte_bridge_cage_one_remains", "caslte_bridge_cage_two_letter_amulet",
-                "caslte_bridge_cage_three_red_key", "caslte_bridge_cage_four_mirror_shield_visible", "caslte_bridge_cage_five_flint",
-                "caslte_bridge_cage_six_yellow_key" }, name => Import(name, false, Castle));
-            Array.Resize(ref content.cages, 8);
-            content.cages[6] = Import("scroll_arcane_lightning", false, "Assets/IronTournament/Art/Backgrounds_new/souls_prison/");
-            content.cages[7] = content.graveObjects[0];
-            content.cageCrow = Import("caslte_bridge_cage_four_mirror_shield_hidden", false, Castle);
-            content.cagesCollected = Array.ConvertAll(new[] { "caslte_bridge_cage_one_remains", "caslte_bridge_cage_two_letter_amulet_taken",
-                "caslte_bridge_cage_three_red_key_taken", "caslte_bridge_cage_four_mirror_shield_taken", "caslte_bridge_cage_five_flint",
-                "caslte_bridge_cage_six_yellow_key" }, name => Import(name, false, Castle));
-            Array.Resize(ref content.cagesCollected, 8);
+            content.cages = Array.ConvertAll(new[] { "caslte_bridge_cage_one_remains", "caslte_bridge_cage_two_letter_amulet_taken",
+                "caslte_bridge_cage_three_red_key_taken", "caslte_bridge_cage_four_mirror_shield_taken", "caslte_bridge_cage_five_flint" },
+                name => Import(name, false, Castle));
             content.courtyard = Import("castle_countryard_doorway", false, Castle);
             content.courtyardEntrance = Import("castle_countryard_entrance", false, Castle);
             content.courtyardStatue = Import("castle_countryard_statue", false, Castle);
@@ -149,11 +153,9 @@ namespace IronTournament.Editor
             content.hallRemains = LargestSprite(Hall + "castle_carnal_hall_mortal_remains.png");
             content.hallChainedRemains = LargestSprite(Hall + "castle_carnal_hall_mortal_remains_chained.png");
             content.cauldrons = Import("castle_carnal_hall_cauldrons", false, Hall);
-            content.cauldronContents = Array.ConvertAll(new[] { "castle_carnal_hall_cauldron_mortal_mixture", "castle_carnal_hall_cauldron_wooden_stake",
-                "castle_carnal_hall_cauldron_rats", "castle_carnal_hall_cauldron_empty", "castle_carnal_hall_cauldron_purple_key" },
+            content.cauldronContents = Array.ConvertAll(new[] { "castle_carnal_hall_cauldron_mortal_mixture", "castle_carnal_hall_cauldron_wooden_stake_taken",
+                "castle_carnal_hall_cauldron_rats", "castle_carnal_hall_cauldron_empty", "castle_carnal_hall_cauldron_purple_key_taken" },
                 name => Import(name, false, Hall));
-            content.cauldronCollected = Array.ConvertAll(new[] { "castle_carnal_hall_cauldron_wooden_stake_taken",
-                "castle_carnal_hall_cauldron_purple_key_taken" }, name => Import(name, false, Hall));
             content.knightPose = Existing("Knight", "south-west");
             content.werewolfPose = Existing("Werewolf", "south-west");
             content.werewolfDead = Load<Sprite>("Assets/IronTournament/Art/Characters/Werewolf/Static/Dead/rotations/south.png");
@@ -163,6 +165,7 @@ namespace IronTournament.Editor
             content.ruinsPath = Load<Sprite>(Ruins + "fallen_ruins_path_afar.png");
             content.ruinsBones = Load<Sprite>(Ruins + "fallen_ruins_pth_bones.png");
             content.ruinsClearing = Load<Sprite>(Ruins + "fallen_ruins_stone_clearing.png");
+            content.ruinsCombat = LargestSprite(Ruins + "fallen_ruins_combat_greater_spectre_background.png");
             content.ruinsStairs = Load<Sprite>(Ruins + "fallen_ruins_starway.png");
             content.ruinsCave = Load<Sprite>(Ruins + "fallen_ruins_cave_entrance.png");
             content.greaterSpecter = Load<CombatantDefinition>("Assets/IronTournament/Content/GreaterSpecter.asset");
@@ -208,6 +211,9 @@ namespace IronTournament.Editor
             content.treasureGuardian = Load<CombatantDefinition>("Assets/IronTournament/Content/TreasureGuardian.asset");
             content.vampireStory = Load<CombatantDefinition>("Assets/IronTournament/Content/Story/VampireStory.asset");
             content.towerArch = Load<Sprite>(Tower + "tower_empty_arch.png");
+            content.towerLionStatue = LargestSprite(Tower + "lion_statue.png");
+            content.towerLambStatue = LargestSprite(Tower + "lamb_statue.png");
+            content.towerEagleStatue = LargestSprite(Tower + "eagle_statue.png");
             content.towerWall = LargestSprite(Tower + "tower_empty_wall.png");
             content.towerStar = TowerPainting("star");
             content.towerVertical = TowerPainting("line_vertical");
@@ -218,8 +224,10 @@ namespace IronTournament.Editor
             content.towerLion = TowerPainting("lion");
             content.libraryScenes = Array.ConvertAll(new[] { "live_library_corridor_entrance", "live_library_center", "live_library_book_stand_close_up",
                 "live_library_table", "live_library_corridor_exit", "live_library_diary_closed", "live_library_key_yellow", "live_library_clothes_blooded",
-                "live_library_bestiary_closed", "live_library_key_green", "live_library_book_stand" }, name => LargestSprite("Assets/IronTournament/Art/Backgrounds_new/live_library/" + name + ".png"));
+                "live_library_bestiary_closed", "live_library_key_green", "live_library_book_stand" }, name => LargestSprite(Library + name + ".png"));
             SetFinaleArt(content);
+            SetSceneItemArt(content);
+            SetSecondCampaignArt(content);
             EditorUtility.SetDirty(content); AssetDatabase.SaveAssets();
         }
 
@@ -228,8 +236,91 @@ namespace IronTournament.Editor
             AssetDatabase.Refresh();
             var content = Load<StoryContent>(Data + "StoryProof.asset");
             SetFinaleArt(content);
+            SetSecondCampaignArt(content);
             EditorUtility.SetDirty(content);
             AssetDatabase.SaveAssets();
+        }
+
+        private static void SetSceneItemArt(StoryContent content)
+        {
+            const string objects = "Assets/IronTournament/Art/Objects/";
+            const string items = objects + "items/";
+            const string keys = objects + "Ruin_keys/";
+            content.redKeyArt = LargestSprite(keys + "red_key.png");
+            content.purpleKeyArt = LargestSprite(keys + "purple_key.png");
+            content.ebonyKeyArt = LargestSprite(keys + "ebony_key.png");
+            content.iceBlastScroll = LargestSprite(items + "ice_blast_scroll.png");
+            content.guillotinePage = LargestSprite(items + "forbidden_guillotine_page.png");
+            content.guardianMask = LargestSprite(items + "treasure_guardian_mask.png");
+            content.destinyCrystal = LargestSprite(items + "destiny_crystal.png");
+            content.foodPortion = LargestSprite(items + "food_portion.png");
+            content.chaosSword = LargestSprite(items + "chaos_sword.png");
+            content.flameCloak = LargestSprite(items + "flame_cloak.png");
+        }
+
+        private static void SetSecondCampaignArt(StoryContent content)
+        {
+            const string art = "Assets/IronTournament/Art/";
+            const string shadow = art + "Backgrounds_new/shadow_depths/";
+            content.shadowEntrance = Import("shadow_depths_cave_entrance", false, shadow);
+            content.shadowTunnel = Import("shadow_depths_cave_tunnel", false, shadow);
+            content.shadowShard = Import("shadow_depths_cave_tunnel_amethyst_shard", false, shadow);
+            content.shadowCave = Import("shadow_depths_amethyst_cave", false, shadow);
+            content.shadowHex = Import("shadow_depths_amethyst_cave_hex", false, shadow);
+            content.shadowCollapse = Import("shadow_depths_amethyst_cave_hex_fall", false, shadow);
+            content.shadowSquirrel = Import("fossilized_squirrel", false, shadow);
+            content.bronzeBell = Import("copper_bell", false, shadow);
+            content.crystalDark = Import("crystal_platform_dark", false, shadow);
+            content.crystalBright = Import("crystal_platform_bright", false, shadow);
+            content.crystalResonance = Import("crystal_platform_ressonation", false, shadow);
+            content.crystalWater = Import("crystal_platform_exit_empty", false, shadow);
+            content.crystalBridge = Import("crystal_platform_exit_bridge", false, shadow);
+            content.crystalNotes = Array.ConvertAll(new[] { "red_c5", "orange_d4", "yellow_e4", "green_f4", "cyan_g4", "blue_a4", "purple_b4" },
+                note => Import("crystal_" + note, false, shadow));
+            content.crystalKraken = Load<CombatantDefinition>(Data + "CrystalKraken.asset");
+            content.secondGoblinArena = Load<Sprite>(art + "Backgrounds_new/bone_forest/forest_combat_goblin_background.png");
+            content.secondSkeletonArena = Load<Sprite>(art + "Backgrounds_new/bone_forest/forest_combat_skeleton_background.png");
+            content.lesserSpecterArena = Load<Sprite>(art + "Backgrounds_new/bone_forest/forest_combat_lesser_spectre_background.png");
+            content.boneAmalgamationArena = Load<Sprite>(art + "Backgrounds_new/bone_forest/forest_combat_bone_amalgamation_background.png");
+            content.spectralArmorArena = Load<Sprite>(art + "Backgrounds_new/castle_entrance/caslte_entrance_combat_spectral_armor_background.png");
+            content.stoneColossusArena = Load<Sprite>(art + "Backgrounds_new/fallen_ruins/fallen_ruins_combat_stone_colossus_background.png");
+            content.lupineBeastArena = Load<Sprite>(art + "Backgrounds_new/carnal_hall/carnal_hall_combat_lupine_beast_combat.png");
+            content.primordialVampireArena = Load<Sprite>(art + "Backgrounds_new/live_library/live_library_combat_primordial_vampire_background.png");
+            content.lesserSpecter = Load<CombatantDefinition>(Data + "LesserSpecter.asset");
+            content.boneAmalgamation = Load<CombatantDefinition>(Data + "BoneAmalgamation.asset");
+            content.spectralArmor = Load<CombatantDefinition>(Data + "SpectralArmor.asset");
+            content.stoneColossus = Load<CombatantDefinition>(Data + "StoneColossus.asset");
+            content.lupineBeast = Load<CombatantDefinition>(Data + "LupineBeast.asset");
+            content.primordialVampire = Load<CombatantDefinition>(Data + "PrimordialVampire.asset");
+            var krakenHead = CombatArt(CombatantId.CrystalKraken, 0, "Crystal_Kraken/head", "Idle/rotations", "Idle/rotations",
+                "Attacking/rotations", "Wounded/rotations", "Under_Water/rotations", allowMissingDirections: true);
+            const string kraken = art + "Characters/Crystal_Kraken/";
+            Sprite Pose(string part, string state, string direction) => LargestSprite(kraken + $"{part}/{state}/rotations/{direction}.png");
+            Sprite[] Tentacles(string state) => new[] { Pose("tentacle", state, "south-east"), Pose("tentacle", state, "south-west") };
+            content.krakenTentacles = new CombatantArt
+            {
+                id = CombatantId.CrystalKraken,
+                combat = Tentacles("Idle"),
+                attack = new[] { Pose("tentacle", "Attacking_-_Swipe", "south-east"), Pose("tentacle", "Attacking_-_Smash", "south-west") },
+                hurt = Tentacles("Wounded"),
+                down = Tentacles("Under_Water")
+            };
+            content.krakenWeakened = new[] { Pose("head", "Weakened", "south-west") }.Concat(Tentacles("Weakened")).ToArray();
+            content.krakenRegenerating = new[] { Pose("head", "Regenearing", "south-west") }.Concat(Tentacles("Regenerating")).ToArray();
+            var krakenDefinition = new SerializedObject(content.crystalKraken);
+            krakenDefinition.FindProperty("portrait").objectReferenceValue = krakenHead.combat[1];
+            krakenDefinition.ApplyModifiedPropertiesWithoutUndo();
+            content.combatantArt = content.combatantArt.Where(artSet => artSet.id is not (CombatantId.LesserSpecter or CombatantId.BoneAmalgamation or CombatantId.SpectralArmor or CombatantId.StoneColossus or CombatantId.LupineBeast or CombatantId.PrimordialVampire or CombatantId.CrystalKraken))
+                .Concat(new[]
+                {
+                    CombatArt(CombatantId.LesserSpecter, 0, "LessesSpecter", "Idle/rotations", "Idle/rotations", "Attacking/rotations", "Wounded/rotations", "Dead/rotations", allowMissingDirections: true),
+                    CombatArt(CombatantId.BoneAmalgamation, 0, "BoneAmalgamation", "Idle/rotations", "Idle/rotations", "Attacking/rotations", "Wounded/rotations", "Dead/rotations", allowMissingDirections: true),
+                    CombatArt(CombatantId.SpectralArmor, 0, "Spectral_Armor", "Idle/rotations", "Idle/rotations", "Attacking/rotations", "Wounded/rotations", "Defeated/rotations", allowMissingDirections: true),
+                    CombatArt(CombatantId.StoneColossus, 0, "Stone_Colossus", "Idle/rotations", "Idle/rotations", "Attacking/rotations", "Wounded/rotations", "Defeated/rotations", allowMissingDirections: true),
+                    CombatArt(CombatantId.LupineBeast, 0, "Lupine_Beast", "Idle/rotations", "Idle/rotations", "Attacking/rotations", "Wounded/rotations", "Dead/rotations", allowMissingDirections: true),
+                    CombatArt(CombatantId.PrimordialVampire, 0, "Primordial_Vampire", "Idle/rotations", "Idle/rotations", "Attacking/rotations", "Life_Drain/rotations", "Defeated/rotations", allowMissingDirections: true),
+                    krakenHead
+                }).ToArray();
         }
 
         private static void SetFinaleArt(StoryContent content)
@@ -241,6 +332,11 @@ namespace IronTournament.Editor
             content.towerPortalHand = Import("portal_skeleton_hand", true, Tower);
             content.passageFrontal = Import("floating_island_frontal", false, passage);
             content.passageArena = Import("floating_island_isometric", false, passage);
+            content.passageSkeletonsCombat = LargestSprite(passage + "passage_dimension_combat_skeletons_background.png");
+            content.passageCombat = LargestSprite(passage + "passage_dimension_combat_mortal_projection_background.png");
+            content.statuesCombat = LargestSprite(den + "death_den_combat_statues_background.png");
+            content.kingCombat = LargestSprite(den + "death_den_combat_demon_king_phase_one_background.png");
+            content.kingFinalCombat = LargestSprite(den + "death_den_combat_demon_king_phase_two_background.png");
             content.deathDenAnteroom = Import("demon_king_anteroom", false, den);
             content.deathDenCorridor = Import("demon_king_room_corridor", false, den);
             content.deathDenWhole = Import("demon_king_room_center_whole", false, den);
@@ -254,7 +350,12 @@ namespace IronTournament.Editor
             content.deathDenRock = Import("fragment_medium", false, den + "rock_fragments/");
             content.projectionCloseUp = LargestSprite(characters + "Mortal_Projection/mortal_projection_close_up.png");
             content.projectionLeftHand = CharacterPose("Mortal_Projection/Left_hand/Idle", "south-west");
-            content.projectionRightHand = CharacterPose("Mortal_Projection/Right_Hand/Idle", "south-west");
+            content.projectionRightHand = CharacterPose("Mortal_Projection/Right_Hand/Idle", "south");
+            var projection = characters + "Mortal_Projection/";
+            content.projectionLeftAttack = LargestSprite(projection + "Left_hand/Attacking/rotations/south-west.png");
+            content.projectionRightAttack = LargestSprite(projection + "Right_Hand/Attacking/rotations/south.png");
+            content.projectionLeftHurt = LargestSprite(projection + "Left_hand/Wounded/rotations/south-west.png");
+            content.projectionRightHurt = LargestSprite(projection + "Right_Hand/Wounded/rotations/south.png");
             content.lionCloseUp = LargestSprite(characters + "DemonKing/Statues/Lion/statue_lion_close_up.png");
             content.lambCloseUp = LargestSprite(characters + "DemonKing/Statues/Lamb/statue_lamb_close_up.png");
             content.eagleCloseUp = LargestSprite(characters + "DemonKing/Statues/Eagle/statue_eagle_close_up.png");
@@ -262,7 +363,7 @@ namespace IronTournament.Editor
             content.kingFinalCloseUp = LargestSprite(characters + "DemonKing_Final/demon_king_final_close_up.png");
             content.passageSkeletonFront = Existing("Skeleton", "south");
             content.passageSkeletonSide = Existing("Skeleton", "west");
-            content.combatantArt = content.combatantArt.Where(artSet => (int)artSet.id < (int)CombatantId.MortalProjection)
+            content.combatantArt = content.combatantArt.Where(artSet => artSet.id is not (CombatantId.MortalProjection or CombatantId.LionStatue or CombatantId.LambStatue or CombatantId.EagleStatue))
                 .Concat(new[]
                 {
                     FinaleArt(CombatantId.MortalProjection, "Mortal_Projection/Skull"),
@@ -278,8 +379,9 @@ namespace IronTournament.Editor
         private static Sprite CharacterPose(string characterAndState, string direction) => Load<Sprite>($"Assets/IronTournament/Art/Characters/{characterAndState}/rotations/{direction}.png");
         private static Sprite TowerPainting(string name) => LargestSprite(Tower + "paintings/painting_" + name + ".png");
         private static Sprite Existing(string character, string direction) => Load<Sprite>($"Assets/IronTournament/Art/Characters/{character}/Static/Idle/{(character == "Goblin" || character == "Knight" ? "rotations/" : "")}{direction}.png");
-        private static Sprite LargestSprite(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
-            .OrderByDescending(sprite => sprite.rect.width * sprite.rect.height).FirstOrDefault() ?? throw new InvalidOperationException("Missing asset: " + path);
+        private static Sprite FindLargestSprite(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+            .OrderByDescending(sprite => sprite.rect.width * sprite.rect.height).FirstOrDefault();
+        private static Sprite LargestSprite(string path) => FindLargestSprite(path) ?? throw new InvalidOperationException("Missing asset: " + path);
         private static T Load<T>(string path) where T : UnityEngine.Object => AssetDatabase.LoadAssetAtPath<T>(path) ?? throw new InvalidOperationException("Missing asset: " + path);
 
         private static CombatantArt[] CombatantArtSets() => new[]
@@ -305,10 +407,17 @@ namespace IronTournament.Editor
         };
 
         private static CombatantArt EnemyArt(CombatantId id, string name) => CombatArt(id, 0, name + "/Static", name == "Knight" ? "Idle/rotations" : "Idle", name == "Knight" ? "Idle/rotations" : "Idle", "Attacking/rotations", "Wounded/rotations", "Dead/rotations");
-        private static CombatantArt CombatArt(CombatantId id, int equipment, string root, string idle, string combat, string attack, string hurt, string down, string defend = null, string falling = null)
+        private static CombatantArt CombatArt(CombatantId id, int equipment, string root, string idle, string combat, string attack, string hurt, string down, string defend = null, string falling = null, bool allowMissingDirections = false)
         {
             Sprite[] Sprites(string folder, params string[] directions) => folder == null ? Array.Empty<Sprite>() :
-                Array.ConvertAll(directions, direction => Load<Sprite>($"Assets/IronTournament/Art/Characters/{root}/{folder}/{direction}.png"));
+                Array.ConvertAll(directions, direction =>
+                {
+                    var path = $"Assets/IronTournament/Art/Characters/{root}/{folder}/";
+                    if (!allowMissingDirections) return Load<Sprite>(path + direction + ".png");
+                    return FindLargestSprite(path + direction + ".png") ??
+                        Directory.GetFiles(path, "*.png").OrderBy(file => file, StringComparer.Ordinal)
+                            .Select(FindLargestSprite).First(sprite => sprite != null);
+                });
             return new CombatantArt { id = id, equipment = (CombatantArtVariant)equipment,
                 idle = Sprites(idle, "south-east", "north", "east", "north-east", "west", "south-west"),
                 combat = Sprites(combat, "north-east", "south-west"), attack = Sprites(attack, "north-east", "south-west"),

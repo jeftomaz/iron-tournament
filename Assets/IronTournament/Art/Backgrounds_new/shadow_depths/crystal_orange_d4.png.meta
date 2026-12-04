@@ -1,0 +1,1196 @@
+fileFormatVersion: 2
+guid: a2d126aface6a470896855ff390a2f86
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2644477918435026896
+    second: crystal_orange_d4_0
+  - first:
+      213: 2363000612616716798
+    second: crystal_orange_d4_1
+  - first:
+      213: 1854965547056491409
+    second: crystal_orange_d4_2
+  - first:
+      213: 8535657639478958861
+    second: crystal_orange_d4_3
+  - first:
+      213: -1420590944634498648
+    second: crystal_orange_d4_4
+  - first:
+      213: -4557273742189665331
+    second: crystal_orange_d4_5
+  - first:
+      213: 8766466822633749488
+    second: crystal_orange_d4_6
+  - first:
+      213: -1149610629120970055
+    second: crystal_orange_d4_7
+  - first:
+      213: -6530469474544892606
+    second: crystal_orange_d4_8
+  - first:
+      213: -7224595866434612596
+    second: crystal_orange_d4_9
+  - first:
+      213: 3493582426774782846
+    second: crystal_orange_d4_10
+  - first:
+      213: -2111579502774780260
+    second: crystal_orange_d4_11
+  - first:
+      213: 3245163129309523220
+    second: crystal_orange_d4_12
+  - first:
+      213: 4022597808823236031
+    second: crystal_orange_d4_13
+  - first:
+      213: 2360876835152981311
+    second: crystal_orange_d4_14
+  - first:
+      213: -7833679012110813427
+    second: crystal_orange_d4_15
+  - first:
+      213: -226060766556613249
+    second: crystal_orange_d4_16
+  - first:
+      213: 4310696016634075617
+    second: crystal_orange_d4_17
+  - first:
+      213: 8835564951017196229
+    second: crystal_orange_d4_18
+  - first:
+      213: -4852345428749024055
+    second: crystal_orange_d4_19
+  - first:
+      213: 6218325603448692392
+    second: crystal_orange_d4_20
+  - first:
+      213: -3836732185105912486
+    second: crystal_orange_d4_21
+  - first:
+      213: 1697629518041513565
+    second: crystal_orange_d4_22
+  - first:
+      213: 6913064019373284838
+    second: crystal_orange_d4_23
+  - first:
+      213: 5336280777634813576
+    second: crystal_orange_d4_24
+  - first:
+      213: -4597441488797200516
+    second: crystal_orange_d4_25
+  - first:
+      213: -1303654825311461340
+    second: crystal_orange_d4_26
+  - first:
+      213: 4026979448733100116
+    second: crystal_orange_d4_27
+  - first:
+      213: -6605588696684074858
+    second: crystal_orange_d4_28
+  - first:
+      213: 3029772557011911459
+    second: crystal_orange_d4_29
+  - first:
+      213: -1333911669884772896
+    second: crystal_orange_d4_30
+  - first:
+      213: 7078538834902708140
+    second: crystal_orange_d4_31
+  - first:
+      213: -9049190119350739440
+    second: crystal_orange_d4_32
+  - first:
+      213: -5559081199342383654
+    second: crystal_orange_d4_33
+  - first:
+      213: -764746927534664411
+    second: crystal_orange_d4_34
+  - first:
+      213: 3572770157508485921
+    second: crystal_orange_d4_35
+  - first:
+      213: 8230379998918678880
+    second: crystal_orange_d4_36
+  - first:
+      213: -99288010268341229
+    second: crystal_orange_d4_37
+  - first:
+      213: 5639098056563034409
+    second: crystal_orange_d4_38
+  - first:
+      213: 4950152563161829322
+    second: crystal_orange_d4_39
+  - first:
+      213: -5091274393762652153
+    second: crystal_orange_d4_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crystal_orange_d4_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 1143
+        height: 1239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038d05f185dec4bd0800000000000000
+      internalID: -2644477918435026896
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_1
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 1052
+        width: 112
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef1cc0799801bc020800000000000000
+      internalID: 2363000612616716798
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_2
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 958
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19be3e646592eb910800000000000000
+      internalID: 1854965547056491409
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_3
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 929
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b1e75366fb47670800000000000000
+      internalID: 8535657639478958861
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_4
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 927
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a19cedff0c094ce0800000000000000
+      internalID: -1420590944634498648
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_5
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 873
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3e19c4daf41c0c0800000000000000
+      internalID: -4557273742189665331
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_6
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 889
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fbf452e02fb8a970800000000000000
+      internalID: 8766466822633749488
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_7
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 711
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b23b354933cb00f0800000000000000
+      internalID: -1149610629120970055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_8
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 672
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2454831ec9c1f55a0800000000000000
+      internalID: -6530469474544892606
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_9
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 680
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82d86746541dbb90800000000000000
+      internalID: -7224595866434612596
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_10
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 666
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73457515b2bb7030800000000000000
+      internalID: 3493582426774782846
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_11
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 614
+        width: 67
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9efc1e31a922b2e0800000000000000
+      internalID: -2111579502774780260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_12
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 644
+        width: 9
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d60b82ca2290d20800000000000000
+      internalID: 3245163129309523220
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_13
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 602
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb57c2df46323d730800000000000000
+      internalID: 4022597808823236031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_14
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 548
+        width: 39
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dedbd19f483c020800000000000000
+      internalID: 2360876835152981311
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_15
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 570
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07b3be617e294390800000000000000
+      internalID: -7833679012110813427
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_16
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 508
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f759db73eeedcdcf0800000000000000
+      internalID: -226060766556613249
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_17
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 513
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e95a26203ba2db30800000000000000
+      internalID: 4310696016634075617
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_18
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 455
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca8547928b3e9a70800000000000000
+      internalID: 8835564951017196229
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_19
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 481
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c48ce79a8109acb0800000000000000
+      internalID: -4852345428749024055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 457
+        width: 94
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae9643b03eeb4650800000000000000
+      internalID: 6218325603448692392
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_21
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 443
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d2470d76031cac0800000000000000
+      internalID: -3836732185105912486
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_22
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 443
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ef41f5d013f8710800000000000000
+      internalID: 1697629518041513565
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_23
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 423
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ed5740491320ff50800000000000000
+      internalID: 6913064019373284838
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_24
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 425
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8861bac28174e0a40800000000000000
+      internalID: 5336280777634813576
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_25
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 379
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f8990035b9230c0800000000000000
+      internalID: -4597441488797200516
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_26
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 316
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420269be7dc78ede0800000000000000
+      internalID: -1303654825311461340
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_27
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 274
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458e8870974b2e730800000000000000
+      internalID: 4026979448733100116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_28
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 262
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6986fc9041c3454a0800000000000000
+      internalID: -6605588696684074858
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_29
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 256
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3230ce2961aeb0a20800000000000000
+      internalID: 3029772557011911459
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_30
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 246
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed15c2576efc7de0800000000000000
+      internalID: -1333911669884772896
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_31
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 178
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cafee2f01950c3260800000000000000
+      internalID: 7078538834902708140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_32
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 184
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01edf17f781da6280800000000000000
+      internalID: -9049190119350739440
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 71
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add05ab3a1d2ad2b0800000000000000
+      internalID: -5559081199342383654
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_34
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 150
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5259931a8b21365f0800000000000000
+      internalID: -764746927534664411
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_35
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 124
+        width: 21
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123e8666787059130800000000000000
+      internalID: 3572770157508485921
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_36
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 71
+        width: 40
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069170aa00f283270800000000000000
+      internalID: 8230379998918678880
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_37
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 110
+        width: 24
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c0089a4124f9ef0800000000000000
+      internalID: -99288010268341229
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_38
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 63
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92909032ec9124e40800000000000000
+      internalID: 5639098056563034409
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_39
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 59
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf0047778972b440800000000000000
+      internalID: 4950152563161829322
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_orange_d4_40
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 63
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7002cb1e9e82859b0800000000000000
+      internalID: -5091274393762652153
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crystal_orange_d4_0: -2644477918435026896
+      crystal_orange_d4_1: 2363000612616716798
+      crystal_orange_d4_10: 3493582426774782846
+      crystal_orange_d4_11: -2111579502774780260
+      crystal_orange_d4_12: 3245163129309523220
+      crystal_orange_d4_13: 4022597808823236031
+      crystal_orange_d4_14: 2360876835152981311
+      crystal_orange_d4_15: -7833679012110813427
+      crystal_orange_d4_16: -226060766556613249
+      crystal_orange_d4_17: 4310696016634075617
+      crystal_orange_d4_18: 8835564951017196229
+      crystal_orange_d4_19: -4852345428749024055
+      crystal_orange_d4_2: 1854965547056491409
+      crystal_orange_d4_20: 6218325603448692392
+      crystal_orange_d4_21: -3836732185105912486
+      crystal_orange_d4_22: 1697629518041513565
+      crystal_orange_d4_23: 6913064019373284838
+      crystal_orange_d4_24: 5336280777634813576
+      crystal_orange_d4_25: -4597441488797200516
+      crystal_orange_d4_26: -1303654825311461340
+      crystal_orange_d4_27: 4026979448733100116
+      crystal_orange_d4_28: -6605588696684074858
+      crystal_orange_d4_29: 3029772557011911459
+      crystal_orange_d4_3: 8535657639478958861
+      crystal_orange_d4_30: -1333911669884772896
+      crystal_orange_d4_31: 7078538834902708140
+      crystal_orange_d4_32: -9049190119350739440
+      crystal_orange_d4_33: -5559081199342383654
+      crystal_orange_d4_34: -764746927534664411
+      crystal_orange_d4_35: 3572770157508485921
+      crystal_orange_d4_36: 8230379998918678880
+      crystal_orange_d4_37: -99288010268341229
+      crystal_orange_d4_38: 5639098056563034409
+      crystal_orange_d4_39: 4950152563161829322
+      crystal_orange_d4_4: -1420590944634498648
+      crystal_orange_d4_40: -5091274393762652153
+      crystal_orange_d4_5: -4557273742189665331
+      crystal_orange_d4_6: 8766466822633749488
+      crystal_orange_d4_7: -1149610629120970055
+      crystal_orange_d4_8: -6530469474544892606
+      crystal_orange_d4_9: -7224595866434612596
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
