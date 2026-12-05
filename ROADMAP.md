@@ -49,7 +49,7 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 - `todo` `JP` Refinar a escala dos personagens na demonstração clássica após a limpeza das branches, com proporções-base e redução por perspectiva.
 - `doing` `JP` Completar arte, animações, áudio e testes PlayMode; anexar evidência visual mobile/desktop aos PRs.
 - `done` `JL` Executar testes de regressão e ajustar balanceamento apenas por valores canônicos aprovados.
-- `doing` `JT` Preparar a entrega acadêmica da primeira campanha, publicar no GitHub Pages e validar o build nos navegadores-alvo.
+- `done` `JT` Publicar a primeira campanha no GitHub Pages e validar a compilação em Chrome desktop e retrato emulado.
 - `todo` `JT` Após a publicação das alterações acumuladas, medir etapas e cache do build Unity/WebGL para identificar o custo necessário e possíveis falhas de desenvolvimento ou CI.
 - `done` `JT` Versionar o perfil Web de desenvolvimento e as configurações Unity/URP locais para reprodução em outras máquinas.
 
