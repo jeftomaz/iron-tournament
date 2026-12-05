@@ -1,6 +1,8 @@
 # Progresso
 
-- 2026-12-05 — Preparados o PDF, o roteiro de defesa e o README da primeira campanha. Configurados a entrada Web e o fluxo de publicação. A gravação e a validação pública seguem pendentes.
+- 2026-12-05 — Publicada a primeira campanha no GitHub Pages. Validados o link público, o carregamento em desktop e retrato emulado, a vitória contra o Goblin e a retomada de checkpoint no Chrome. A CI aprovou 217 testes EditMode, 80 PlayMode e o build WebGL.
+
+- 2026-12-05 — Preparados o PDF, o roteiro de defesa e o README da primeira campanha. Configurados a entrada Web e o fluxo de publicação. A gravação da defesa segue pendente.
 
 - 2026-12-03 — Adicionado o seletor de campanha ao Desenvolvimento, com pontos de partida da segunda campanha até a ponte de cristal e as portas da Antessala. Os testes podem ajustar o histórico de Charles e da família. Catálogo e caverna conferidos no editor. Passaram os 80 testes PlayMode.
 
