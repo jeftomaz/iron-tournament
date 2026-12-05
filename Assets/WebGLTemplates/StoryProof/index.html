@@ -3,23 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Iron Tournament · A Vila</title>
+<meta name="description" content="RPG 2D de fantasia sombria com exploração e combate por turnos.">
+<title>Iron Tournament</title>
 <style>
-html,body{margin:0;width:100%;height:100%;background:#11171b;color:#e9dec5;font:16px system-ui;overflow:hidden}
+html,body{margin:0;width:100%;height:100%;background:#11171b;color:#e9dec5;font:16px system-ui}
+body{overflow:hidden}
+[hidden]{display:none!important}
 #game{display:block;width:100%;height:100%;outline:none;touch-action:none}
-#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:16px;background:#11171b}
-progress{width:min(300px,80vw);accent-color:#c8a362}button{padding:12px;background:#354139;color:#e9dec5;border:1px solid #c8a362;cursor:pointer}
+.panel{box-sizing:border-box;height:100%;overflow:auto;padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.panel > :first-child{margin-top:auto}
+.panel > :last-child{margin-bottom:auto}
+.panel p{max-width:36ch;margin:0;line-height:1.5}
+#loading{position:fixed;inset:0;background:#11171b}
+h1{margin:0;font:700 clamp(2rem,8vw,3rem) Georgia,serif;color:#e3bd7a}
+button{min-height:44px;padding:8px 24px;background:#354139;color:#e9dec5;border:1px solid #c8a362;cursor:pointer;font:inherit}
+progress{width:min(300px,80vw);accent-color:#c8a362}
 </style>
 </head>
 <body>
-<canvas id="game" tabindex="0" aria-label="Iron Tournament, jogo de exploração e combate"></canvas>
-<div id="loading"><strong>IRON TOURNAMENT</strong><span id="status">Preparando a jornada…</span><progress id="progress" max="1" value="0"></progress></div>
-<script src="Build/{{{ LOADER_FILENAME }}}"></script>
+<main id="intro" class="panel">
+  <h1>Iron Tournament</h1>
+  <p>Escolha o Guerreiro ou o Mago, investigue a Vila Maldita e enfrente o Rei Demônio neste RPG 2D por turnos.</p>
+  <p>Clique ou toque no cenário para explorar. Use os botões para dialogar e escolher as ações de combate.</p>
+  <button id="play" type="button">Jogar</button>
+</main>
+<canvas id="game" tabindex="0" aria-label="Iron Tournament, jogo de exploração e combate" hidden></canvas>
+<div id="loading" class="panel" hidden>
+  <strong>Iron Tournament</strong>
+  <p id="status" role="status"></p>
+  <progress id="progress" max="1" value="0" aria-label="Carregamento do jogo"></progress>
+  <button id="retry" type="button" hidden>Tentar novamente</button>
+</div>
 <script>
-const canvas=document.getElementById('game');
-const loading=document.getElementById('loading');
-const config={dataUrl:'Build/{{{ DATA_FILENAME }}}',frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}',codeUrl:'Build/{{{ CODE_FILENAME }}}',streamingAssetsUrl:'StreamingAssets',companyName:'Iron Tournament',productName:'Iron Tournament',productVersion:'{{{ PRODUCT_VERSION }}}'};
-createUnityInstance(canvas,config,p=>document.getElementById('progress').value=p).then(()=>{loading.remove();canvas.focus()}).catch(()=>{document.getElementById('status').textContent='Não foi possível carregar o jogo. Recarregue a página para tentar novamente.';document.getElementById('progress').remove();const b=document.createElement('button');b.textContent='Tentar novamente';b.onclick=()=>location.reload();loading.appendChild(b)});
+const intro = document.getElementById('intro');
+const canvas = document.getElementById('game');
+const loading = document.getElementById('loading');
+const statusText = document.getElementById('status');
+const progressBar = document.getElementById('progress');
+const retry = document.getElementById('retry');
+const config = {
+  dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+  frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+  codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+  streamingAssetsUrl: 'StreamingAssets',
+  companyName: 'Iron Tournament',
+  productName: 'Iron Tournament',
+  productVersion: '{{{ PRODUCT_VERSION }}}'
+};
+
+function showError() {
+  statusText.textContent = 'Não foi possível carregar o jogo.';
+  progressBar.hidden = true;
+  retry.hidden = false;
+  retry.focus();
+}
+
+retry.addEventListener('click', () => location.reload());
+document.getElementById('play').addEventListener('click', () => {
+  intro.hidden = true;
+  loading.hidden = false;
+  statusText.textContent = 'Preparando a jornada…';
+
+  const loader = document.createElement('script');
+  loader.src = 'Build/{{{ LOADER_FILENAME }}}';
+  loader.onerror = showError;
+  loader.onload = async () => {
+    canvas.hidden = false;
+    try {
+      await createUnityInstance(canvas, config, value => { progressBar.value = value; });
+      loading.hidden = true;
+      canvas.focus();
+    } catch {
+      canvas.hidden = true;
+      showError();
+    }
+  };
+  document.head.appendChild(loader);
+}, { once: true });
 </script>
 </body>
 </html>
