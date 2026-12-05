@@ -1,5 +1,7 @@
 # Progresso
 
+- 2026-12-05 — Preparados o PDF, o roteiro de defesa e o README da primeira campanha. Configurados a entrada Web e o fluxo de publicação. A gravação e a validação pública seguem pendentes.
+
 - 2026-12-03 — Adicionado o seletor de campanha ao Desenvolvimento, com pontos de partida da segunda campanha até a ponte de cristal e as portas da Antessala. Os testes podem ajustar o histórico de Charles e da família. Catálogo e caverna conferidos no editor. Passaram os 80 testes PlayMode.
 
 - 2026-12-03 — Enxugados os textos de exploração nas duas campanhas e removidas antecipações nas coletas, na torre e no Bestiário. A comida é identificada como sopa na vila, e a entrega surge no encontro. Coleta conferida no editor em desktop. Passaram 217 testes EditMode e 78 PlayMode.

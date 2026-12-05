@@ -53,6 +53,8 @@
 - Sprites usam filtro point e escala inteira sempre que possível.
 - Textos fornecidos pelo jogador terão limite e tratamento de caracteres de controle/rich text.
 
+- O template Web apresenta a descrição e os controles antes de baixar o jogo. Após **Jogar**, indica o carregamento, oferece nova tentativa em caso de falha e entrega o foco ao canvas ao concluir.
+
 ## Validação visual
 
 - PR de interface inclui captura ou vídeo curto do fluxo alterado.

@@ -1,89 +1,57 @@
 # Iron Tournament
 
-Protótipo de RPG 2D por turnos feito em Unity. A demonstração acompanha um herói em uma campanha linear de sete batalhas, do Goblin ao Rei Demônio.
+RPG 2D de fantasia sombria em que exploração, escolhas e duelos por turnos definem o caminho até o Recanto da Morte. Escolha o Guerreiro ou o Mago, investigue a Vila Maldita e combine habilidades e saques para chegar ao Rei Demônio.
 
-## Demonstração
+## Como jogar
 
-1. Na tela inicial, consulte `Regras`, `Objetivo` e `Desafios` se desejar apresentá-los.
-2. Clique em `Iniciar campanha` para abrir a cena de batalha.
-3. Clique em `Iniciar combate`.
-4. Em cada turno, escolha uma ação disponível, como `Atacar` ou `Defender`.
-5. Após cada vitória intermediária, escolha um dos dois saques oferecidos para seguir ao próximo encontro.
-6. A campanha termina ao derrotar o Rei Demônio; uma derrota encerra a tentativa atual.
+1. No menu, selecione **Escolher protagonista** e confirme sua classe. **Ver atributos** mostra o perfil de cada herói.
+2. Use o mouse ou toque nas áreas destacadas do cenário e nos botões de diálogo e exploração.
+3. No seu turno, escolha uma ação disponível. O Guerreiro pode defender. O Mago pode reverter um turno ou a batalha, com uma carga compartilhada por encontro.
+4. Após vencer, confira os ganhos de experiência e escolha um saque quando houver uma oferta. Use **Inventário** para consultar equipamentos e itens.
+5. Use **Continuar** no menu para retomar o checkpoint. Ao carregar durante um combate, o encontro recomeça com a mesma configuração. O progresso Web fica no navegador e na origem usados.
 
-Ordem da campanha: Goblin, Esqueleto, Cavaleiro, Lobisomem, Vampiro, Necromante e Rei Demônio.
+A primeira campanha vai da Vila Maldita ao cartão **O Fim?**. Uma vitória permite começar a segunda com o outro protagonista. A continuação está em desenvolvimento.
 
-## Mecânicas apresentadas
+## Gameplay
 
-- Combate por turnos 1 x 1 com vida, ataque, defesa, crítico e penetração.
-- `Defender` aumenta temporariamente a defesa e reflete dano no inimigo.
-- Atributos dos inimigos variam uma vez por encontro.
-- Vampiro, Necromante e Rei Demônio entram em fúria quando estão com pouca vida.
-- Saques entre batalhas concedem melhorias ou recursos ao herói durante a campanha.
-- Interface com sprites, cenários e HUD específicos para cada inimigo.
+| Exploração e escolhas | Combate por turnos |
+| --- | --- |
+| ![Exploração no Salão Carnal](docs/evidence/caminho-a-salao-desktop.png) | ![Herói e inimigo durante um combate narrativo](docs/evidence/validacao-combate-360x640.png) |
 
 ## Executar no Unity
 
-Pré-requisitos:
-
-- Unity Hub com Unity `6000.5.7f1`.
-- Uma licença Unity ativa no computador.
-
-Passos:
-
-1. Clone o repositório e abra sua raiz no Unity Hub com a versão indicada.
-2. Aguarde a importação dos assets.
-3. Abra `Assets/Scenes/MainMenu.unity`.
-4. Inicie o Play Mode.
-5. Siga o fluxo de demonstração acima.
-
-`MainMenu` é a primeira cena habilitada no build; por isso, uma build WebGL também inicia por ela.
-
-## Build WebGL
-
-No Unity, selecione **File > Build Settings**, escolha **WebGL**, use **Switch Platform** se necessário e clique em **Build**. Hospede a pasta gerada em um servidor HTTP; não abra o arquivo HTML diretamente no navegador.
-
-Em uma PR, a integração contínua também gera um artefato WebGL chamado `webgl`.
-
-## Validação local
-
-Instale o hook versionado uma vez após clonar:
+É necessário o Unity Hub, o editor Unity **6000.5.7f1** com o módulo **Web Build Support** e uma licença Unity ativa.
 
 ```bash
+git clone https://github.com/jeftomaz/iron-tournament.git
+cd iron-tournament
 scripts/install-git-hooks.sh
 ```
 
-Execute a validação completa:
+Adicione a pasta ao Unity Hub. Após importar os assets, abra `Assets/Scenes/StoryProof.unity` e inicie o Play Mode. O menu **Iron Tournament > Play story proof** também abre essa cena. O botão **Desenvolvimento** oferece atalhos de teste no Editor e em builds de desenvolvimento.
 
-```bash
-scripts/verify.sh
-```
+## Compilar para Web
 
-Ela roda testes EditMode, testes PlayMode e uma build WebGL descartável. A licença do Unity precisa estar inicializada antes do comando.
+Em **File > Build Profiles**, selecione a plataforma **Web** e use **Switch Platform** se necessário. Confirme que `StoryProof` é a primeira cena ativa. Para reproduzir a versão pública, deixe **Development Build** desmarcado. Escolha **Build and Run** para gerar a pasta e testar a build no navegador.
 
-## Estrutura
+O workflow **Unity CI** disponibiliza o artefato `webgl` nas execuções que compilam WebGL. Os arquivos da build devem ser servidos via HTTP(S).
 
-- `Assets/IronTournament/Runtime/Core`: regras puras de combate e campanha.
-- `Assets/IronTournament/Runtime/Content`: definições de conteúdo e mapeamento para o núcleo.
-- `Assets/IronTournament/Runtime/Presentation`: interface, HUD e eventos visuais.
-- `Assets/IronTournament/Runtime/Bootstrap`: ligação entre cenas e campanha.
-- `Assets/IronTournament/Art`: personagens e cenários com nomes e hierarquia canônicos.
-- `ArtSource`: sprites gerados e prévias aguardando normalização; não é importado pelo Unity.
-- `Assets/Scenes/MainMenu.unity`: entrada da demonstração.
-- `Assets/Scenes/Battle.unity`: batalha e progressão da campanha.
+### Publicação
 
-Os documentos `PROJECT.md`, `ROADMAP.md`, `DATA_MODEL.md` e `UI_CONTRACTS.md` registram os contratos e o escopo técnico do projeto.
+O endereço previsto é [jeftomaz.github.io/iron-tournament](https://jeftomaz.github.io/iron-tournament/). Após integrar a PR da entrega, selecione **GitHub Actions** em **Settings > Pages**. Execute **Unity CI** manualmente na `main`, com a opção **Publicar no GitHub Pages**. A publicação depende do build e dos testes aprovados.
 
-## Limites do protótipo
+## Código e validação
 
-Esta entrega não inclui salvamento persistente, seleção de classe pela interface, modo inimigo, áudio ou publicação web. O foco é demonstrar o fluxo completo de combate e campanha.
+| Caminho | Responsabilidade |
+| --- | --- |
+| `Assets/IronTournament/Runtime/Core` | Regras puras de combate, exploração e progressão |
+| `Assets/IronTournament/Runtime/Content` | Definições do Unity e adaptação para o núcleo |
+| `Assets/IronTournament/Runtime/Presentation` | Interface, cenários, áudio e reprodução de eventos |
+| `Assets/IronTournament/Runtime/Bootstrap` | Integração das cenas, das campanhas e dos checkpoints |
+| `Assets/IronTournament/Tests` | Testes EditMode e PlayMode |
 
-## Prova narrativa da vila
+Use `scripts/verify.sh editmode`, `scripts/verify.sh playmode` ou `scripts/verify.sh webgl` para executar a validação correspondente. `scripts/verify.sh all` executa as três etapas.
 
-Abra `Assets/Scenes/StoryProof.unity` e inicie Play Mode, ou use **Iron Tournament > Play story proof**. A prova é a primeira cena do build; as cenas clássicas continuam disponíveis.
+[Documentação do jogo em PDF](output/pdf/Documentacao_IronTournament.pdf) · [Roteiro da apresentação](docs/apresentacao.md)
 
-Escolha Guerreiro ou Mago; Ver atributos permite consultar a classe antes de confirmar. Explore as casas e os quartos. Cada casa nova investigada dispara uma oportunidade de resgate até o terceiro grito; revisitas não contam. Investigue o som para encontrar o Goblin. A resposta ao chamado determina o destino da criança.
-
-O checkpoint é automático; Continuar retoma a jornada. Se sair durante combate, a retomada repete o encontro desde o início, com a mesma seed. Nova jornada pede confirmação antes de substituir o progresso. O trecho termina após o diálogo e o saque do Goblin, sem avançar para o Esqueleto nem desbloquear a segunda campanha.
-
-O save WebGL fica no navegador usado. Apagar os dados do site ou mudar de origem pode remover/trocar o progresso disponível.
+Equipe: Jeferson Tomaz, João Lucas e João Pedro.

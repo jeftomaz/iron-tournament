@@ -3,6 +3,11 @@ name: Unity CI
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publicar no GitHub Pages
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -102,3 +107,25 @@ jobs:
           name: webgl
           path: build/WebGL
           retention-days: 7
+
+      - name: Verificar a página da build
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish == true
+        run: test -s build/WebGL/IronTournament/index.html
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish == true
+        with:
+          path: build/WebGL/IronTournament
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish == true
+    needs: [test, build]
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages
