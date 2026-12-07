@@ -1,6 +1,6 @@
 # Progresso
 
-- 2026-12-07 — Arte reagrupada entre cenários, personagens e objetos com preservação dos GUIDs. Estaca e Chifre ligados à arte existente. Corrigidas quatro referências de sprites.
+- 2026-12-07 — Arte reagrupada entre cenários, personagens e objetos com preservação dos GUIDs. Estaca e Chifre ligados à arte existente. Corrigidas cinco referências de sprites.
 
 - 2026-12-06 — Revisto o capítulo III da segunda campanha nas rotas 3A e 3B. Ajustados travessias, enquadramentos, coletas, Bestiário e variantes do Devorador. Conferidas composições estáticas, compilação e 224 testes do Core. PlayMode bloqueado pelo licenciamento do Unity.
 
