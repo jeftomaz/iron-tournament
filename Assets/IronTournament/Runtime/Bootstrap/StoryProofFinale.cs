@@ -554,7 +554,7 @@ namespace IronTournament.Bootstrap
                 if (run.finaleFlask != 0) continue;
                 var flaskX = x + (i == 1 ? .035f : -.035f);
                 view.Actor(content.finalFlask, flaskX, y + .115f, .045f);
-                view.Hotspot($"Frasco {i}", run.secondCampaign ? flaskX - .055f : x, y + (run.secondCampaign ? .025f : -.07f), () =>
+                view.Hotspot($"Frasco {i}", run.secondCampaign ? flaskX - .055f : x, y + (run.secondCampaign ? -.01f : -.07f), () =>
                 {
                     var player = RestoreFinaleHero(run);
                     var before = player.CurrentHealth;

@@ -1,6 +1,6 @@
 # Progresso
 
-- 2026-12-07 — Revisto o capítulo V da segunda campanha. Ajustados frascos, aparições, transformação, Legião e os dois finais da coroa. Conferidas as composições estáticas e 224 testes do Core. EditMode e PlayMode do Unity bloqueados pelo banco local somente leitura.
+- 2026-12-07 — Revisto o capítulo V da segunda campanha. Ajustados frascos, aparições, transformação, Legião e os dois finais da coroa. Conferidas as capturas em Play Mode em 360 × 640 e 1280 × 720. A CI da revisão inicial aprovou EditMode e PlayMode.
 
 - 2026-12-07 — Revisto o capítulo IV da segunda campanha. Ajustados a sala da águia, o Guardião, o cerco, os dois sacrifícios e o retorno à Torre. Conferidas as composições estáticas, a compilação e 224 testes do Core. EditMode e PlayMode do Unity bloqueados pelo licenciamento local.
 
