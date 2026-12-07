@@ -1,7 +1,166 @@
 fileFormatVersion: 2
 guid: f36688d7ead4404ba04a8f46c6e7063d
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 7489683018675971646
+    second: union_gem_0
+  - first:
+      213: 7402709872362781001
+    second: union_gem_1
+  - first:
+      213: -3585667154860838689
+    second: union_gem_2
+  - first:
+      213: 4000820646039007
+    second: union_gem_3
+  - first:
+      213: -4290864942137535363
+    second: union_gem_4
+  - first:
+      213: -8634759497344854149
+    second: union_gem_5
+  - first:
+      213: 6399652135758596069
+    second: union_gem_6
+  - first:
+      213: 2825738963254544849
+    second: union_gem_7
+  - first:
+      213: -4009827494634106330
+    second: union_gem_8
+  - first:
+      213: 7408077510641907864
+    second: union_gem_9
+  - first:
+      213: 8627872668902698030
+    second: union_gem_10
+  - first:
+      213: 6185204559500907230
+    second: union_gem_11
+  - first:
+      213: 6969745957104018860
+    second: union_gem_12
+  - first:
+      213: -7568446463372786703
+    second: union_gem_13
+  - first:
+      213: 8833199559047588365
+    second: union_gem_14
+  - first:
+      213: 6870039508115064791
+    second: union_gem_15
+  - first:
+      213: -4301307353675085114
+    second: union_gem_16
+  - first:
+      213: 5485662243633089100
+    second: union_gem_17
+  - first:
+      213: 4388150461443383774
+    second: union_gem_18
+  - first:
+      213: 4050398942939926847
+    second: union_gem_19
+  - first:
+      213: -3603203248742114651
+    second: union_gem_20
+  - first:
+      213: 6642240833669079873
+    second: union_gem_21
+  - first:
+      213: -260050899635411367
+    second: union_gem_22
+  - first:
+      213: -4132858021178553517
+    second: union_gem_23
+  - first:
+      213: -5214381916400048936
+    second: union_gem_24
+  - first:
+      213: -5863193568690356538
+    second: union_gem_25
+  - first:
+      213: 7114117436564592449
+    second: union_gem_26
+  - first:
+      213: -1969328161610176056
+    second: union_gem_27
+  - first:
+      213: 3873154915175710202
+    second: union_gem_28
+  - first:
+      213: -2851952549689314505
+    second: union_gem_29
+  - first:
+      213: 6901125672772457249
+    second: union_gem_30
+  - first:
+      213: -3314617109528820730
+    second: union_gem_31
+  - first:
+      213: -3107173629428295358
+    second: union_gem_32
+  - first:
+      213: -3917728637197507167
+    second: union_gem_33
+  - first:
+      213: 1852384606479645454
+    second: union_gem_34
+  - first:
+      213: -119468016092965696
+    second: union_gem_35
+  - first:
+      213: -6287368860034703568
+    second: union_gem_36
+  - first:
+      213: -216364303999034024
+    second: union_gem_37
+  - first:
+      213: 2546458159257226126
+    second: union_gem_38
+  - first:
+      213: 7424616171747942168
+    second: union_gem_39
+  - first:
+      213: 6579574722175126087
+    second: union_gem_40
+  - first:
+      213: -8442548144940185335
+    second: union_gem_41
+  - first:
+      213: -1268241155680559790
+    second: union_gem_42
+  - first:
+      213: -965543077468302276
+    second: union_gem_43
+  - first:
+      213: -3410443826376009614
+    second: union_gem_44
+  - first:
+      213: 6957761524682311873
+    second: union_gem_45
+  - first:
+      213: -4219653691757210866
+    second: union_gem_46
+  - first:
+      213: 5519866960607384665
+    second: union_gem_47
+  - first:
+      213: -2472991486739054520
+    second: union_gem_48
+  - first:
+      213: 773229288249392633
+    second: union_gem_49
+  - first:
+      213: 5768252908809222475
+    second: union_gem_50
+  - first:
+      213: 4919504906587605087
+    second: union_gem_51
+  - first:
+      213: -3415906282612355648
+    second: union_gem_52
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -21,7 +180,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 1
+  isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -34,7 +193,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,7 +202,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -72,7 +231,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -85,7 +244,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -98,7 +257,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -108,12 +267,1178 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: union_gem_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 41
+        width: 1173
+        height: 1115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e36e4700603b0f760800000000000000
+      internalID: 7489683018675971646
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_1
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1066
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949f57d5865bbb660800000000000000
+      internalID: 7402709872362781001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_2
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1058
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0fbb768b62d3ec0800000000000000
+      internalID: -3585667154860838689
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_3
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1048
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddca65a9b63e0000800000000000000
+      internalID: 4000820646039007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_4
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 1047
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7417b0b119c374c0800000000000000
+      internalID: -4290864942137535363
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_5
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 1052
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7754df6cfb2b2880800000000000000
+      internalID: -8634759497344854149
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_6
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 1044
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e706fde5b120d850800000000000000
+      internalID: 6399652135758596069
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_7
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1042
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d984cc9d9a073720800000000000000
+      internalID: 2825738963254544849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_8
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1011
+        width: 10
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6225dbb732b3a58c0800000000000000
+      internalID: -4009827494634106330
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_9
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 1027
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898fe5a0f37cec660800000000000000
+      internalID: 7408077510641907864
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_10
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 1028
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c2f3dda7c5cb770800000000000000
+      internalID: 8627872668902698030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_11
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1028
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed29d28b6c246d550800000000000000
+      internalID: 6185204559500907230
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_12
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 1012
+        width: 49
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca566eb450389b060800000000000000
+      internalID: 6969745957104018860
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_13
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1018
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f38a197a0a77f690800000000000000
+      internalID: -7568446463372786703
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_14
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 819
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a2b2bd234d59a70800000000000000
+      internalID: 8833199559047588365
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_15
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 761
+        width: 49
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d7091a9888475f50800000000000000
+      internalID: 6870039508115064791
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_16
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 805
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cacb6a40cfae44c0800000000000000
+      internalID: -4301307353675085114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_17
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 690
+        width: 59
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ac58d0fbcf02c40800000000000000
+      internalID: 5485662243633089100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_18
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 713
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1ac436897d5ec30800000000000000
+      internalID: 4388150461443383774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_19
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 712
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f315d80f068e53830800000000000000
+      internalID: 4050398942939926847
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_20
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 730
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa51316cb9defdc0800000000000000
+      internalID: -3603203248742114651
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_21
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 704
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143a07b98dafd2c50800000000000000
+      internalID: 6642240833669079873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_22
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 684
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956e5b7a51d146cf0800000000000000
+      internalID: -260050899635411367
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_23
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 682
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b478cc68325a6c0800000000000000
+      internalID: -4132858021178553517
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_24
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 624
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d421c5264bc2a7b0800000000000000
+      internalID: -5214381916400048936
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_25
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 640
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce3bd88380c1aea0800000000000000
+      internalID: -5863193568690356538
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_26
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 614
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14758d8cd1c6ab260800000000000000
+      internalID: 7114117436564592449
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_27
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 582
+        width: 25
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c96d01987a8ba4e0800000000000000
+      internalID: -1969328161610176056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_28
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 505
+        width: 25
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd3b1fdfd530c530800000000000000
+      internalID: 3873154915175710202
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_29
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 529
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733bf7f2444db68d0800000000000000
+      internalID: -2851952549689314505
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_30
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 513
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1235ee35c39b5cf50800000000000000
+      internalID: 6901125672772457249
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_31
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 481
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6044a1cec4d1002d0800000000000000
+      internalID: -3314617109528820730
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_32
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 415
+        width: 62
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 249177aeb0a11e4d0800000000000000
+      internalID: -3107173629428295358
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_33
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 485
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5a77dbf8e61a9c0800000000000000
+      internalID: -3917728637197507167
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_34
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 438
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bfe983cfdf4b910800000000000000
+      internalID: 1852384606479645454
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_35
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 288
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c412cae870975ef0800000000000000
+      internalID: -119468016092965696
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_36
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 280
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f57cd6557ceb8a0800000000000000
+      internalID: -6287368860034703568
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_37
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 286
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d1016dfc15ffcf0800000000000000
+      internalID: -216364303999034024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_38
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 289
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b0ce14436d65320800000000000000
+      internalID: 2546458159257226126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_39
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 260
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f18a62219890760800000000000000
+      internalID: 7424616171747942168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_40
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 272
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a436889585f4b50800000000000000
+      internalID: 6579574722175126087
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_41
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 254
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90905b5513b06da80800000000000000
+      internalID: -8442548144940185335
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_42
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 256
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d112a636d466ee0800000000000000
+      internalID: -1268241155680559790
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_43
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 234
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c341a2ccfa3b992f0800000000000000
+      internalID: -965543077468302276
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_44
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 222
+        width: 28
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2781f62c86baba0d0800000000000000
+      internalID: -3410443826376009614
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_45
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 240
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8c19e2e3fee8060800000000000000
+      internalID: 6957761524682311873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_46
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 222
+        width: 54
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0355a3f257c075c0800000000000000
+      internalID: -4219653691757210866
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_47
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 231
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9541b6251c18a9c40800000000000000
+      internalID: 5519866960607384665
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_48
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 235
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8408a54685b2eadd0800000000000000
+      internalID: -2472991486739054520
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_49
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 192
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd7800e0ff0bba00800000000000000
+      internalID: 773229288249392633
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_50
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 206
+        width: 66
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b49ff248573fc0050800000000000000
+      internalID: 5768252908809222475
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_51
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 192
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5802fbd5a7954440800000000000000
+      internalID: 4919504906587605087
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: union_gem_52
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 112
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd8dde85534890d0800000000000000
+      internalID: -3415906282612355648
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData:
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID:
     internalID: 0
     vertices: []
     indices:
@@ -122,7 +1447,60 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      union_gem_0: 7489683018675971646
+      union_gem_1: 7402709872362781001
+      union_gem_10: 8627872668902698030
+      union_gem_11: 6185204559500907230
+      union_gem_12: 6969745957104018860
+      union_gem_13: -7568446463372786703
+      union_gem_14: 8833199559047588365
+      union_gem_15: 6870039508115064791
+      union_gem_16: -4301307353675085114
+      union_gem_17: 5485662243633089100
+      union_gem_18: 4388150461443383774
+      union_gem_19: 4050398942939926847
+      union_gem_2: -3585667154860838689
+      union_gem_20: -3603203248742114651
+      union_gem_21: 6642240833669079873
+      union_gem_22: -260050899635411367
+      union_gem_23: -4132858021178553517
+      union_gem_24: -5214381916400048936
+      union_gem_25: -5863193568690356538
+      union_gem_26: 7114117436564592449
+      union_gem_27: -1969328161610176056
+      union_gem_28: 3873154915175710202
+      union_gem_29: -2851952549689314505
+      union_gem_3: 4000820646039007
+      union_gem_30: 6901125672772457249
+      union_gem_31: -3314617109528820730
+      union_gem_32: -3107173629428295358
+      union_gem_33: -3917728637197507167
+      union_gem_34: 1852384606479645454
+      union_gem_35: -119468016092965696
+      union_gem_36: -6287368860034703568
+      union_gem_37: -216364303999034024
+      union_gem_38: 2546458159257226126
+      union_gem_39: 7424616171747942168
+      union_gem_4: -4290864942137535363
+      union_gem_40: 6579574722175126087
+      union_gem_41: -8442548144940185335
+      union_gem_42: -1268241155680559790
+      union_gem_43: -965543077468302276
+      union_gem_44: -3410443826376009614
+      union_gem_45: 6957761524682311873
+      union_gem_46: -4219653691757210866
+      union_gem_47: 5519866960607384665
+      union_gem_48: -2472991486739054520
+      union_gem_49: 773229288249392633
+      union_gem_5: -8634759497344854149
+      union_gem_50: 5768252908809222475
+      union_gem_51: 4919504906587605087
+      union_gem_52: -3415906282612355648
+      union_gem_6: 6399652135758596069
+      union_gem_7: 2825738963254544849
+      union_gem_8: -4009827494634106330
+      union_gem_9: 7408077510641907864
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

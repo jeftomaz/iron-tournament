@@ -1,7 +1,37 @@
 fileFormatVersion: 2
 guid: a888532ac7004534b43997726062aef3
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -1294508081122884456
+    second: forbidden_guillotine_page_0
+  - first:
+      213: -6876212084848007098
+    second: forbidden_guillotine_page_1
+  - first:
+      213: -1274375656472621217
+    second: forbidden_guillotine_page_2
+  - first:
+      213: -3620874114948821543
+    second: forbidden_guillotine_page_3
+  - first:
+      213: 3744941538246083674
+    second: forbidden_guillotine_page_4
+  - first:
+      213: -5807435890823771564
+    second: forbidden_guillotine_page_5
+  - first:
+      213: 163349161227835369
+    second: forbidden_guillotine_page_6
+  - first:
+      213: -7726793588656026595
+    second: forbidden_guillotine_page_7
+  - first:
+      213: 261126465771621348
+    second: forbidden_guillotine_page_8
+  - first:
+      213: 3232524792978584276
+    second: forbidden_guillotine_page_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -21,7 +51,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 1
+  isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -34,7 +64,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,7 +73,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -72,7 +102,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -85,7 +115,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -98,7 +128,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -108,12 +138,232 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_0
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1227
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8944cc142cbf80ee0800000000000000
+      internalID: -1294508081122884456
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_1
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 1162
+        width: 100
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648e2626a89c290a0800000000000000
+      internalID: -6876212084848007098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1237
+        height: 1193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f4b85a712805ee0800000000000000
+      internalID: -1274375656472621217
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_3
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1165
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd811a3d2210cdc0800000000000000
+      internalID: -3620874114948821543
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_4
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 1156
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5443cbcc74b8f330800000000000000
+      internalID: 3744941538246083674
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_5
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1158
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a489f83d7d76fa0800000000000000
+      internalID: -5807435890823771564
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_6
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 1116
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7d7595235544200800000000000000
+      internalID: 163349161227835369
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_7
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 43
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c446f5b2ae4c490800000000000000
+      internalID: -7726793588656026595
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_8
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 23
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb45c91325bf9300800000000000000
+      internalID: 261126465771621348
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forbidden_guillotine_page_9
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 22
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2b12d2c2c3cdc20800000000000000
+      internalID: 3232524792978584276
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData:
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID:
     internalID: 0
     vertices: []
     indices:
@@ -122,7 +372,17 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      forbidden_guillotine_page_0: -1294508081122884456
+      forbidden_guillotine_page_1: -6876212084848007098
+      forbidden_guillotine_page_2: -1274375656472621217
+      forbidden_guillotine_page_3: -3620874114948821543
+      forbidden_guillotine_page_4: 3744941538246083674
+      forbidden_guillotine_page_5: -5807435890823771564
+      forbidden_guillotine_page_6: 163349161227835369
+      forbidden_guillotine_page_7: -7726793588656026595
+      forbidden_guillotine_page_8: 261126465771621348
+      forbidden_guillotine_page_9: 3232524792978584276
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

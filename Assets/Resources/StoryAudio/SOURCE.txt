@@ -30,3 +30,7 @@ https://opengameart.org/content/wind-whoosh-loop
 Defeat.wav, Heal.wav, Hit.wav, Magic.wav ← RPG Essentials SFX - Free! by Leohpaz
 https://leohpaz.itch.io/rpg-essentials-sfx-free
 Use in projects permitted. Standalone redistribution of the sound pack is prohibited.
+
+Trilha original de Iron Tournament, composta por Jeferson Tomaz.
+As faixas foram convertidas para Ogg Vorbis a partir do acervo irontournament_soundtrack.
+- MainTheme.ogg ← IronTournament_main_theme.m4a

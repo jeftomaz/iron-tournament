@@ -18,7 +18,7 @@ namespace IronTournament.Core
         TreasureGuardian,
         PassageSkeletonFront, PassageSkeletonDiagonal, PassageSkeletonSide, MortalProjection,
         LionStatue, LambStatue, EagleStatue, DemonKingFinal,
-        LesserSpecter, BoneAmalgamation, SpectralArmor, StoneColossus, LupineBeast, PrimordialVampire, CrystalKraken
+        LesserSpecter, BoneAmalgamation, SpectralArmor, StoneColossus, LupineBeast, PrimordialVampire, CrystalKraken, LakeLady
     }
 
     public enum CombatantSide
@@ -42,7 +42,8 @@ namespace IronTournament.Core
         ForbiddenGuillotine,
         ArcaneLightning,
         SecretRiposte,
-        StatueBarrier, EagleScream, DemonicSpear, MalignantMirror, DeathReflection, LifeDrain, RingBronzeBell, CrystalRoar, AncientFlash
+        StatueBarrier, EagleScream, DemonicSpear, MalignantMirror, DeathReflection, LifeDrain, RingBronzeBell, CrystalRoar, AncientFlash, VitalAbsorption, CallLegion, RoyalRestriction, NecromanticEruption, SoulDrain, BarrierOfTheDead,
+        UseHealingPotion, UseLifeElixir
     }
 
     public enum AbilityTarget
@@ -65,7 +66,7 @@ namespace IronTournament.Core
         LifeElixir,
         DivineDefense,
         MirrorShield,
-        AmethystAmulet
+        AmethystAmulet, ChaosSword, LegendaryGear
     }
 
     public enum ItemModifierKind

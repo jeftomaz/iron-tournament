@@ -29,8 +29,9 @@ MonoBehaviour:
   - {fileID: 8549861679384878059, guid: 9be88484283145e18288b2aeaba72bb4, type: 3}
   goblinCloseUp: {fileID: -7327357866917991404, guid: 2e56af7136ae4c2285e1ef35bc6db845, type: 3}
   childCloseUp: {fileID: 21300000, guid: b71f268642f44ca993a8dfa8629b0cd5, type: 3}
-  skeletonCloseUp: {fileID: 21300000, guid: 542f2e92a66c42b5bf0a58ad2ba3d8ba, type: 3}
-  knightCloseUp: {fileID: 21300000, guid: 32809709c97641f89d81ee2575d8f0e4, type: 3}
+  skeletonCloseUp: {fileID: 8337513860862957512, guid: 542f2e92a66c42b5bf0a58ad2ba3d8ba, type: 3}
+  lesserSpecterCloseUp: {fileID: 6735463846329034621, guid: 2da07c982128c45b5a3dcb164c8d8e84, type: 3}
+  knightCloseUp: {fileID: 2570424494700859613, guid: 32809709c97641f89d81ee2575d8f0e4, type: 3}
   lakeLadyCloseUp: {fileID: -348242212415943612, guid: 044554d0d5534591a73f0e88cf0e4a5b, type: 3}
   forestCloseUp: {fileID: 21300000, guid: 18caf09a3f4e42188c2c8fdf12a12143, type: 3}
   letterOpened: {fileID: 21300000, guid: 20ec3ca7af07b4765b4f4b993726d23e, type: 3}
@@ -61,15 +62,21 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b378e5e3c980b4cd5806229d37fb1a2b, type: 3}
   - {fileID: 21300000, guid: b9c923a4b24344b5d8dc64c9d824db0c, type: 3}
   - {fileID: 21300000, guid: e59ab5916ffd4df6af38fc2d96db6bfd, type: 3}
+  bridgeLetterAmulet: {fileID: 21300000, guid: fbf3c39d966741ccb4a31c180cd69a10, type: 3}
+  bridgeCrow: {fileID: 21300000, guid: 3bd6177ad6274e0ba81d96684663877b, type: 3}
+  bridgeShield: {fileID: 21300000, guid: 9233d35f595a46ee96cb6e1bf349ef57, type: 3}
   redKeyArt: {fileID: -6466862764005766312, guid: 7acc84aa82a3645a1ad05b8579b8b2eb, type: 3}
   purpleKeyArt: {fileID: 1925308821410028349, guid: ce7e44866a017487ab24152cda83e9b7, type: 3}
   ebonyKeyArt: {fileID: 21300000, guid: 561fed4a4ecd4e5c99bf510e30eddd5e, type: 3}
-  iceBlastScroll: {fileID: 21300000, guid: 4c939563fec547e0bce8ab269b234bb1, type: 3}
-  guillotinePage: {fileID: 21300000, guid: a888532ac7004534b43997726062aef3, type: 3}
+  brotherhoodHorn: {fileID: 21300000, guid: 051ec91d94704e2a8ed29c83123a40c9, type: 3}
+  mysteriousScroll: {fileID: 1640595876972910708, guid: 555ea253c548451ea2c47984266d00ff, type: 3}
+  iceBlastScroll: {fileID: 1248170381487059307, guid: 4c939563fec547e0bce8ab269b234bb1, type: 3}
+  guillotinePage: {fileID: -1274375656472621217, guid: a888532ac7004534b43997726062aef3, type: 3}
   guardianMask: {fileID: 21300000, guid: 5c81bcb00fa04e6bbb6da0dfd90670bc, type: 3}
-  destinyCrystal: {fileID: 21300000, guid: 8541a10fb9044ade88ecedc61088d8e9, type: 3}
+  destinyCrystal: {fileID: 3237299596270765173, guid: 8541a10fb9044ade88ecedc61088d8e9, type: 3}
+  legionFragment: {fileID: -3928238146763136466, guid: a1a6d1f5c33445a0a79140d6063a9327, type: 3}
   foodPortion: {fileID: 21300000, guid: 8651e0a1022945eab0c68705d11489c3, type: 3}
-  chaosSword: {fileID: 21300000, guid: 8abab70d80ca4877b2604e66004c2fab, type: 3}
+  chaosSword: {fileID: 2489548639863919351, guid: 8abab70d80ca4877b2604e66004c2fab, type: 3}
   flameCloak: {fileID: 21300000, guid: c74f2d96c5704463b44cdb285a778674, type: 3}
   courtyard: {fileID: 21300000, guid: 8c72e198800644d199787cd008e0b6e9, type: 3}
   courtyardEntrance: {fileID: 21300000, guid: 641d3c01e634449e2b3e91029bb29977, type: 3}
@@ -94,6 +101,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: cf3ebc5f5161c41fa8cfdb6e50c16ca7, type: 3}
   - {fileID: 21300000, guid: 6f3ada76c0b95424ab159b2475fc2256, type: 3}
   - {fileID: 21300000, guid: 45d3a62523e0749abab7287f1d7a867e, type: 3}
+  cauldronWithStake: {fileID: 21300000, guid: 1e973c61176ce44e287310cbf2a326c1, type: 3}
   knightPose: {fileID: -1505471383403432660, guid: 8f38f960be130470b88971536f0e88f3, type: 3}
   werewolfPose: {fileID: -1505471383403432660, guid: 1a75fdb9539a24da5862c3c5f064766a, type: 3}
   werewolfDead: {fileID: 2324236343598682440, guid: 54fe612c19dd7464b9ea60eeb97e85b5, type: 3}
@@ -106,6 +114,10 @@ MonoBehaviour:
   ruinsCombat: {fileID: 8468013682848664175, guid: 6eb845a35790a4ffcbd2f71154d6beb4, type: 3}
   ruinsStairs: {fileID: 6152621123519284933, guid: e54c038759acf4f748e57e67ef646278, type: 3}
   ruinsCave: {fileID: -1106927326793169330, guid: 70bff76848844414a8f6dedc89c58705, type: 3}
+  ruinsSpiral: {fileID: -3737391831778716610, guid: f565c6743087f47559e85197576ccd4e, type: 3}
+  ruinsSpiralDepths: {fileID: -5815573504034477448, guid: c426d290ca8da4e37a73e05832a63cb9, type: 3}
+  ruinsStoneLeft: {fileID: 8497323110691668465, guid: b145fbf29e7504eac9bb3b22150c1e3c, type: 3}
+  ruinsStoneRight: {fileID: 2270745176579727886, guid: f1462e0d9ea854d2d997eb026596ebbd, type: 3}
   greaterSpecter: {fileID: 11400000, guid: c5044f25df8643e3a8e4938fe0ad55f2, type: 2}
   wanderingGhost: {fileID: -1505471383403432660, guid: 5d6d74f3d89e841c398ae92befbe5fa8, type: 3}
   wanderingGhostFacingHero: {fileID: 3373983171478037719, guid: e934239e6eb1b47998878cf70fb44d58, type: 3}
@@ -196,6 +208,7 @@ MonoBehaviour:
   passageArena: {fileID: 21300000, guid: 1ade28afd1da74a5aa49028545b03f7a, type: 3}
   passageSkeletonsCombat: {fileID: -309466908340187546, guid: 1ad8d7ca575684bf29e3da179d934025, type: 3}
   passageCombat: {fileID: -231687910115045716, guid: babb949e0e6344052a161fb95a7fbcec, type: 3}
+  necromancerCombat: {fileID: 21300000, guid: b52dce24680648e3bea1ecd3f4ea8c04, type: 3}
   projectionCloseUp: {fileID: -3905508307681374981, guid: b1010c853ec654e4caadfc91abbc78c2, type: 3}
   projectionLeftHand: {fileID: -1505471383403432660, guid: 968c0713b8ebc42f891c958ecb27f516, type: 3}
   projectionRightHand: {fileID: 2324236343598682440, guid: 86fcda90155d04b0dbd4322d87068274, type: 3}
@@ -203,6 +216,21 @@ MonoBehaviour:
   projectionRightAttack: {fileID: -4522642816008684399, guid: a51e07cb995a94e3f80e634ef60c1163, type: 3}
   projectionLeftHurt: {fileID: -1505471383403432660, guid: 3f8a3c10c129e4941a2a23063fc9bbeb, type: 3}
   projectionRightHurt: {fileID: 2324236343598682440, guid: 9938e88d66747451296ed1f35ac6c901, type: 3}
+  prisonerWarrior: {fileID: 21300000, guid: 5d1c587906314cd999f1ff00d3dfd2bd, type: 3}
+  prisonerMage: {fileID: 21300000, guid: f08d8a2fb0764031b8233dbffd397417, type: 3}
+  capturedLady: {fileID: 21300000, guid: 7a9f7ea57d674c038f8903da70ba4b91, type: 3}
+  capturedVampire: {fileID: 21300000, guid: b98abca342174b2588ccb9a6bc411972, type: 3}
+  capturedSpecter: {fileID: 21300000, guid: 3cba2136e67846b6b4b9cc556101f95e, type: 3}
+  fallenKing: {fileID: 21300000, guid: 7b573a24e4ed4b8d80fdd6e8f66669b9, type: 3}
+  demonWarriorFinal: {fileID: 21300000, guid: 979e31aed7f64efebb9d48b8625eaad3, type: 3}
+  demonMageFinal: {fileID: 21300000, guid: 5658c43f09984b00bace6289ac40e277, type: 3}
+  melodyFragments:
+  - {fileID: 21300000, guid: 291c08461659462ba9aac6961c1926bc, type: 3}
+  - {fileID: 21300000, guid: 9fadf14f151e4fe0842145b2e75a7c06, type: 3}
+  - {fileID: 21300000, guid: b797e1956d404edd9d3668d20ecccc3c, type: 3}
+  - {fileID: 21300000, guid: a6b4f6bae56d4bc183814c7f253c8615, type: 3}
+  - {fileID: 21300000, guid: 9c7c6fed877443a4a1a138cdef866be0, type: 3}
+  - {fileID: 21300000, guid: cd20eafee3554857919e262350916cf1, type: 3}
   statuesCombat: {fileID: -3836900266906454702, guid: cbe118c86ad9d4fadb0ae92216bfdb24, type: 3}
   kingCombat: {fileID: -5195652706693345033, guid: c4a34952036704c5a8b5b5a361e933fb, type: 3}
   kingFinalCombat: {fileID: -4631639151549158750, guid: 915560c15a0174dd3ab16fb0dd1e637f, type: 3}
@@ -277,6 +305,7 @@ MonoBehaviour:
   shadowShard: {fileID: 21300000, guid: d8e4554153fbb440388c36044afb3293, type: 3}
   shadowCave: {fileID: 21300000, guid: 28ba29f230e744c15838d5371abd32d9, type: 3}
   shadowHex: {fileID: 21300000, guid: 6f1bb8838f32e4c128989321f658a3fc, type: 3}
+  shadowCrystalCloseUp: {fileID: -9193287853865813953, guid: ae681e51567254a6eba13bf7a9717d92, type: 3}
   shadowCollapse: {fileID: 21300000, guid: 1671525a293c74ff49c202655a112010, type: 3}
   shadowSquirrel: {fileID: 21300000, guid: 12d6ee7bb5965441abdfc1e68f8739fc, type: 3}
   bronzeBell: {fileID: 21300000, guid: c1b784bfb17bb4b7caffcf6056ef88bd, type: 3}
@@ -315,6 +344,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fe202106db26c4741a4e1ab62cfb4d9e, type: 3}
   child: {fileID: 21300000, guid: e9b38e2adc2574ceba2f355bc17adcc7, type: 3}
   childSaved: {fileID: 21300000, guid: 34a8e6acbda9846e2ae924ce0e6080e4, type: 3}
+  villageEmbrace: {fileID: -4567159691736503736, guid: a859332c34fe48b2a839b46a78d567f4, type: 3}
   childHurt: {fileID: 2324236343598682440, guid: e55a547d5195943039a8aefd4cb82405, type: 3}
   childDead: {fileID: 2324236343598682440, guid: ebbb773202e3546009500962ff45e265, type: 3}
   goblinDead: {fileID: 2324236343598682440, guid: 751ee1d5c71742fb9522123308685b33, type: 3}
@@ -784,15 +814,17 @@ MonoBehaviour:
     - {fileID: -206670225839568205, guid: dd855378536766048bdb8525aa517426, type: 3}
     - {fileID: -1505471383403432660, guid: 65a2fdc3d1eb3804aaf536b0c6abf7bf, type: 3}
     attack:
-    - {fileID: -206670225839568205, guid: d83544d6dcc454d318fed164714063b2, type: 3}
-    - {fileID: -1505471383403432660, guid: f9a8f98fb22694a698a74fe0283160fa, type: 3}
+    - {fileID: -206670225839568205, guid: e1739965139294887a5e84db2242d6ac, type: 3}
+    - {fileID: -1505471383403432660, guid: 9d6cdc31a8415417fad91c69a9c3b362, type: 3}
     hurt:
     - {fileID: -206670225839568205, guid: fe87ef26c5f1a430fafbd79c1f3c215f, type: 3}
     - {fileID: -1505471383403432660, guid: 6734429e8bd904b709d77fbe31a24b7e, type: 3}
     down:
     - {fileID: -206670225839568205, guid: 650ff8dd8f6104e5aa0eb89d32233ff3, type: 3}
     - {fileID: -1505471383403432660, guid: 62589e4ec646244878b842a60a9f0972, type: 3}
-    defend: []
+    defend:
+    - {fileID: -206670225839568205, guid: 0bcfe838193924c9fb687bcc76c4be1d, type: 3}
+    - {fileID: -1505471383403432660, guid: 7fa482f6e621c43dd943465c9c798cff, type: 3}
     falling: []
   - id: 9
     equipment: 0

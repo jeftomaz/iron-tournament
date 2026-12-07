@@ -2,13 +2,15 @@
 
 ## Objetivo
 
-RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A primeira campanha narrativa vai da Vila Maldita ao Recanto da Morte. A segunda começa com o outro protagonista e segue os trechos ativos de `StoryMode/Campanha 2A.md` no Obsidian e das notas vinculadas.
+RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-bit. A primeira campanha narrativa vai da Vila Maldita ao Recanto da Morte. A segunda começa com o outro protagonista e segue `StoryMode/Campanha 2A.md` no Obsidian e as notas vinculadas até as escolhas da coroa.
 
 ## Referência
 
 - `../ironturn-exemplo/`: especificação funcional externa em Java; opcional para consulta e não versionada neste repositório. Suas regras serão revisadas, não portadas literalmente.
 - `Assets/IronTournament/Art/Characters/`: sprites por personagem, separados entre poses estáticas e futuras animações.
-- `Assets/IronTournament/Art/Backgrounds/`: cenários estáticos de batalha e `generation-metadata.json`.
+- `Assets/IronTournament/Art/Backgrounds_new/`: cenários por área. A subpasta `classic_battle` reúne as arenas clássicas e `generation-metadata.json`.
+- `Assets/IronTournament/Art/Objects/`: objetos e camadas interativas, com grupos para chaves, poções, quadros e fragmentos.
+- Ao mover arte, preservar o `.meta` e atualizar caminhos usados pelo editor ou pelos testes. Recursos carregados pelo Unity via `Resources` ficam na hierarquia desse diretório.
 
 ## Stack
 
@@ -94,8 +96,8 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 
 ## Restrições
 
-- Encerrar a primeira campanha narrativa em “O Fim?” após a vitória ou derrota no Recanto, com retorno ao menu. A segunda campanha depende de roteiro finalizado.
-- Na ausência de arte própria, usar placeholder identificado com o objeto que ocupará o lugar.
+- No Recanto, seguir as notas de encontro do Obsidian. A primeira campanha termina em “O Fim?” após a captura. A segunda registra a vitória após o confronto com o Rei e oferece as decisões escritas para a coroa.
+- Reutilizar a arte existente, inclusive por composição, recorte ou animação. Criar peças novas somente quando houver necessidade identificada. Se a arte necessária ainda estiver pendente, usar placeholder com o nome do objeto.
 - Não instalar dependências sem aprovação.
 - Não colocar regras de combate em componentes de UI ou animação.
 - Na prova narrativa, manter a proporção dos sprites e ajustar o enquadramento por cena, com perspectiva virtual como referência.
@@ -148,7 +150,7 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 - Arte recebida é referenciada sem sobrescrever PNGs. Sprites recortados por alpha ficam em assets derivados; poses mantêm proporção. Itens usam nomes/descrições na interface enquanto sua arte específica não estiver integrada.
 - A prova usa `opening_title_image`, narração inicial sobre preto, a faixa de contexto para diálogos e descrições, com os close-ups disponíveis, barras de HP e sons; a interface usa sprites CC0.
 - Continuação autorizada: Ponte das Dores, Pátio dos Caídos, Antessala Efêmera e Salão Carnal. Caminhos ainda não definidos são bloqueados com aviso de desenvolvimento.
-- A queda da ponte inicia o caminho B até o Guardião e a saída da Câmara das Relíquias, que leva à torre. Depois da Biblioteca Viva, o caminho A pode passar pela Câmara com a Chave Áurea ou seguir diretamente à torre com a Virente. A sucção de vida do Vampiro aguarda definição posterior.
+- A queda da ponte inicia o caminho B até o Guardião e a saída da Câmara das Relíquias, que leva à torre. Depois da Biblioteca Viva, o caminho A pode passar pela Câmara com a Chave Áurea ou seguir diretamente à torre com a Virente.
 - A porta sem chave retorna ao início da Floresta dos Ossos, revertendo o progresso posterior ao Goblin e preservando a posição das gaiolas da campanha. A chave rubra abre o salão e permanece até a coleta da púrpura; revisitas preservam o estado do salão.
 - No salão, a aparição do Lobisomem é garantida após a investigação de todos os caldeirões.
 - Contrato da continuação: o `Core` valida escolhas de exploração e mantém distribuição das gaiolas, objetos recolhidos, chaves, visitas, encontros e estado do salão; a `Presentation` apenas envia escolhas e apresenta resultados. Os novos encontros reutilizam o combate e preservam recursos do protagonista.

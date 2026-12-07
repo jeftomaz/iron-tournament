@@ -90,6 +90,24 @@ namespace IronTournament.Presentation.Tests
         }
 
         [UnityTest]
+        public IEnumerator StoryHomeLoadsTheMainThemeInALoopedAudioSource()
+        {
+            yield return Load();
+            var clip = Resources.Load<AudioClip>("StoryAudio/MainTheme");
+            Assert.That(clip, Is.Not.Null);
+            var deadline = Time.realtimeSinceStartup + 5f;
+            AudioSource music;
+            do
+            {
+                music = view.GetComponents<AudioSource>().SingleOrDefault(source => source.clip == clip);
+                if (music != null) break;
+                yield return null;
+            } while (Time.realtimeSinceStartup < deadline);
+            Assert.That(music, Is.Not.Null);
+            Assert.That(music.loop, Is.True);
+        }
+
+        [UnityTest]
         public IEnumerator DevelopmentScenariosBuildValidCheckpointsForEveryScene()
         {
             yield return Load();
@@ -406,6 +424,7 @@ namespace IronTournament.Presentation.Tests
             settingsType.GetField("Page", instance).SetValue(settings, StoryPage.FinaleIntro);
             var content = AssetDatabase.LoadAssetAtPath<StoryContent>("Assets/IronTournament/Content/Story/StoryProof.asset");
             var store = new StorySaveStore(Prefix);
+            var dialogues = new[] { "denIntro", "afterLion", "afterLamb", "afterEagle", "afterKing" };
             var encounters = new[]
             {
                 (CombatantId.LionStatue, content.Art(CombatantId.LionStatue), content.deathDenWhole, content.statuesCombat),
@@ -425,15 +444,66 @@ namespace IronTournament.Presentation.Tests
                 Assert.That(controller.Run.page, Is.EqualTo(StoryPage.FinaleIntro));
                 Assert.That(controller.ActiveBattle, Is.Null);
                 Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(room));
+                Assert.That(view.SceneArea.GetComponentsInChildren<Image>().Any(image => image.sprite == art.combat[1]), Is.False);
+                if (opponent == CombatantId.DemonKingFinal)
+                    Assert.That(DialogueBox.Find("PortraitFrame/Portrait").GetComponent<Image>().sprite, Is.EqualTo(content.kingCloseUp));
+
+                var reveal = content.Dialogue(dialogues[variant]).Length - 1;
+                while (controller.Run.dialogue < reveal)
+                {
+                    while (view.AdvanceText()) { }
+                    Click("Continuar");
+                    yield return null;
+                }
+                Assert.That(controller.Run.page, Is.EqualTo(StoryPage.FinaleIntro));
                 Assert.That(view.SceneArea.GetComponentsInChildren<Image>().Select(image => image.sprite), Does.Contain(art.combat[1]));
-                if (opponent is CombatantId.DemonKing or CombatantId.DemonKingFinal)
-                    Assert.That(DialogueBox.Find("PortraitFrame/Portrait").GetComponent<Image>().sprite,
-                        Is.EqualTo(opponent == CombatantId.DemonKing ? content.kingCloseUp : content.kingFinalCloseUp));
+                if (opponent == CombatantId.DemonKingFinal)
+                {
+                    Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(content.deathDenDimension));
+                    Assert.That(view.SceneArea.GetComponentsInChildren<Image>().Count(image => image.sprite == content.deathDenSoul), Is.EqualTo(3));
+                }
 
                 yield return AdvanceTo(StoryPage.FinaleBattle);
                 Assert.That(controller.ActiveBattle.State.Opponent.Id, Is.EqualTo(opponent));
                 Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(arena));
             }
+        }
+
+        [UnityTest]
+        public IEnumerator DeathDenLootPotionSurvivesReloadAndUsesTheCombatTurnFromInventory()
+        {
+            yield return Load();
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(StoryProofController).Assembly.GetType("IronTournament.Bootstrap.StoryDevelopmentScenario");
+            var settings = Activator.CreateInstance(type, true);
+            var content = AssetDatabase.LoadAssetAtPath<StoryContent>("Assets/IronTournament/Content/Story/StoryProof.asset");
+            var pool = ContentMapper.BuildEncounter(content.goblin).DropPool;
+            var seed = Enumerable.Range(1, 100).First(candidate =>
+                StoryFinale.Rewards(StoryRun.Create(CombatantId.Warrior, candidate), pool, 2).Any(item => item.Id == ItemId.HealingPotion));
+            type.GetField("Page", instance).SetValue(settings, StoryPage.FinaleReward);
+            type.GetField("Seed", instance).SetValue(settings, seed);
+            var saved = (StoryRun)type.GetMethod("Build", instance).Invoke(settings, new object[] { content });
+            saved.finaleHealth = 25;
+            var initialPotions = StoryEncounter.LootHealingCount(saved, ItemId.HealingPotion);
+            Assert.That(new StorySaveStore(Prefix).Save(saved), Is.True);
+            var home = typeof(StoryProofController).GetMethod("Home", instance);
+            home.Invoke(controller, null);
+            Click("Continuar");
+
+            Click(pool.Single(item => item.Id == ItemId.HealingPotion).DisplayName);
+            Assert.That(controller.Run.finaleHealth, Is.EqualTo(25));
+            home.Invoke(controller, null);
+            Click("Continuar");
+            Assert.That(StoryEncounter.LootHealingCount(controller.Run, ItemId.HealingPotion), Is.EqualTo(initialPotions + 1));
+            yield return AdvanceTo(StoryPage.FinaleBattle);
+
+            Click("Inventário");
+            Click($"Poção de Cura · x{initialPotions + 1}");
+            Click("Usar");
+            var battle = controller.ActiveBattle;
+            Assert.That(battle.State.Round, Is.EqualTo(2));
+            Assert.That(StoryEncounter.LootHealingCount(controller.Run, ItemId.HealingPotion, battle.State.Hero),
+                Is.EqualTo(initialPotions));
         }
 
         [UnityTest]
@@ -453,6 +523,14 @@ namespace IronTournament.Presentation.Tests
                 typeof(StoryProofController).GetMethod("Home", instance).Invoke(controller, null);
                 Click("Continuar");
             }
+
+            Open(StoryPage.FinaleBattle);
+            var formation = view.SceneArea.Cast<Transform>().Where(child => child.name == "Actor").Cast<RectTransform>().ToArray();
+            Assert.That(formation, Has.Length.EqualTo(4));
+            float CenterX(RectTransform actor) => (actor.anchorMin.x + actor.anchorMax.x) / 2;
+            Assert.That(CenterX(formation[1]), Is.LessThan(CenterX(formation[0])));
+            Assert.That(CenterX(formation[2]), Is.GreaterThan(CenterX(formation[0])));
+            Assert.That(formation[3].anchorMin.y, Is.LessThan(formation[0].anchorMin.y));
 
             Open(StoryPage.PassageVictory);
             Click("Continuar");
@@ -474,6 +552,9 @@ namespace IronTournament.Presentation.Tests
             }
             Assert.That(view.SceneArea.Find("violet-glow"), Is.Null);
             for (var i = 3; i < content.Dialogue("towerReturn").Length; i++) Click("Continuar");
+            Assert.That(view.SceneArea.Find("violet-glow"), Is.Null);
+            var portalDeadline = Time.realtimeSinceStartup + 3;
+            while (controller.Run.page == StoryPage.TowerReturn && Time.realtimeSinceStartup < portalDeadline) yield return null;
             Assert.That(controller.Run.page, Is.EqualTo(StoryPage.DeathDenChapter));
 
             Open(StoryPage.DeathDenAnteroom);
@@ -511,21 +592,14 @@ namespace IronTournament.Presentation.Tests
             Open(StoryPage.FinaleBattle);
             controller.SubmitBattle(AbilityId.BasicAttack);
             var deadline = Time.realtimeSinceStartup + 5;
-            while ((!view.GetComponentsInChildren<Button>().Any(button => button.name == "Continuar" && button.interactable) ||
-                controller.Run.page != StoryPage.FinaleDialogue) && Time.realtimeSinceStartup < deadline) yield return null;
-            Assert.That(controller.Run.page, Is.EqualTo(StoryPage.FinaleDialogue));
-            Assert.That(controller.Run.finaleWon, Is.False);
-            for (var i = 0; i < content.Dialogue("kingWins").Length; i++) Click("Continuar");
-
-            deadline = Time.realtimeSinceStartup + 6;
-            while (!view.GetComponentsInChildren<Button>().Any(button => button.name == "Menu principal") &&
+            while (!view.GetComponentsInChildren<Button>().Any(button => button.name == "Repetir batalha") &&
                 Time.realtimeSinceStartup < deadline) yield return null;
-            Assert.That(view.SceneArea.GetComponentsInChildren<Text>().Any(label => label.text == "O Fim?"), Is.True);
-            Click("Menu principal");
-            Assert.That(store.TryLoad(out var finished), Is.True);
-            Assert.That(finished.finaleClosed, Is.True);
-            Assert.That(finished.secondCampaign, Is.False);
-            Assert.That(view.GetComponentsInChildren<Button>().Any(button => button.name == "Escolher protagonista"), Is.True);
+            Assert.That(controller.Run.page, Is.EqualTo(StoryPage.FinaleBattle));
+            Assert.That(controller.Run.FirstCampaignCompleted, Is.False);
+            Assert.That(store.TryLoad(out var retry), Is.True);
+            Assert.That(retry.page, Is.EqualTo(StoryPage.FinaleBattle));
+            Click("Repetir batalha");
+            Assert.That(controller.ActiveBattle.State.Hero.CurrentHealth, Is.EqualTo(1));
         }
 
         [UnityTest]
@@ -577,6 +651,9 @@ namespace IronTournament.Presentation.Tests
             Click("Caldeirão");
             Assert.That(GainText(), Is.EqualTo("Porção de comida\nSopa de legumes."));
             Click("Charles");
+            while (controller.Run.villageMeeting != VillageMeeting.Reunion || controller.Run.dialogue < 5) Click("Continuar");
+            Assert.That(content.villageEmbrace, Is.Not.Null);
+            Assert.That(view.SceneArea.GetComponentsInChildren<Image>().Any(image => image.sprite == content.villageEmbrace), Is.True);
             while (controller.Run.villageMeeting != VillageMeeting.None) Click("Continuar");
             Assert.That(controller.Run.crystal, Is.True);
             Assert.That(controller.Run.villageReunited, Is.True);
@@ -642,9 +719,17 @@ namespace IronTournament.Presentation.Tests
             Click("Entrar no castelo");
             yield return AdvanceTo(StoryPage.KnightBattle);
             yield return Defeat(CombatantId.SpectralArmor, content.spectralArmorArena, StoryPage.KnightReward);
+            while (run.dialogue < content.Dialogue("secondArmorAfter").Length) Click("Continuar");
+            Click("Libertar o espírito do Cavaleiro");
+            Assert.That((run.AvailableLegionAllies & LegionAlly.KnightSpirit) != 0, Is.True);
+            Assert.That(store.TryLoad(out var freedSpirit), Is.True);
+            Assert.That(freedSpirit.knightSpiritFreed, Is.True);
             TakeLoot();
             while (!run.anteroomTalked) Click("Continuar");
             Click("Usar Chave Rubra");
+            Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(content.anteroomOpenedDoor));
+            Assert.That(view.GetComponentsInChildren<Button>().Any(button => button.name == "Continuar"), Is.False);
+            yield return WaitForPortal(StoryPage.CarnalHall);
             while (!run.hallIntroSeen) Click("Continuar");
             run.EnterCauldron(4, new BoundaryRandom(false));
             Assert.That(run.CollectCauldronItem(), Is.True);
@@ -659,11 +744,12 @@ namespace IronTournament.Presentation.Tests
             Click("Deixar o salão");
             while (!run.anteroomTalked) Click("Continuar");
             Click("Usar Chave Púrpura");
+            yield return WaitForPortal(StoryPage.LibraryEntrance);
             yield return AdvanceTo(StoryPage.Library);
             Click("Estante " + (Array.IndexOf(run.libraryShelves, 6) + 1));
             yield return AdvanceTo(StoryPage.VampireBattle);
             yield return Defeat(CombatantId.PrimordialVampire, content.primordialVampireArena, StoryPage.VampireAfter);
-            while (run.dialogue < content.Dialogue("secondPrimordialAfterReunited").Length) Click("Continuar");
+            while (view.GetComponentsInChildren<Button>().Any(button => button.name == "Continuar")) Click("Continuar");
             TakeLoot();
             Click("Inventário"); Click("Documentos"); Click("Bestiário"); Click("Ler"); view.CompleteText();
             var bestiary = "";
@@ -673,7 +759,7 @@ namespace IronTournament.Presentation.Tests
                 bestiary += string.Join("\n", view.GetComponentsInChildren<Text>().Select(label => label.text));
                 Click("Continuar");
             }
-            Assert.That(bestiary, Does.Contain("VAMPIRO PRIMORDIAL").And.Not.Contain("KRAKEN DE CRISTAL"));
+            Assert.That(bestiary, Does.Contain("VAMPIRO PRIMORDIAL").And.Contain("KRAKEN DE CRISTAL"));
             Click("Voltar");
             Assert.That(run.SalvationFragments, Is.EqualTo(4));
             Assert.That(run.LegionAmuletActive, Is.True);
@@ -687,12 +773,44 @@ namespace IronTournament.Presentation.Tests
             while (run.dialogue < content.Dialogue("secondAnteroomAfterLibrary").Length) Click("Continuar");
             Click("Recolher Chave Ébano");
             Click("Usar Chave Ébano");
-            Assert.That(run.secondCampaignBoundary, Is.EqualTo(SecondCampaignStop.EbonyDoor));
+            view.CompleteText();
+            Assert.That(view.GetComponentsInChildren<Text>().Any(label => label.text.Contains("Fragmentos: 4")), Is.True);
+            Click("Atravessar com a Ébano");
+            yield return WaitForPortal(StoryPage.FinaleIntro);
+            yield return AdvanceTo(StoryPage.FinaleBattle);
+            Assert.That(controller.ActiveBattle.State.Opponent.Id, Is.EqualTo(CombatantId.DemonKing));
             Assert.That(store.TryLoad(out var afterDoor), Is.True);
-            Assert.That(afterDoor.secondCampaignBoundary, Is.EqualTo(SecondCampaignStop.EbonyDoor));
+            Assert.That(afterDoor.finaleDirect, Is.True);
+            Assert.That(afterDoor.ebonyKey, Is.False);
+            Assert.That(afterDoor.SalvationFragments, Is.EqualTo(4));
+
+            afterDoor.page = StoryPage.FinaleCard;
+            Assert.That(store.Save(afterDoor), Is.True);
+            typeof(StoryProofController).GetMethod("Home", instance).Invoke(controller, null);
+            Click("Continuar");
+            var creditsDeadline = Time.realtimeSinceStartup + 7;
+            ScrollRect creditsScroll = null;
+            while (creditsScroll == null && Time.realtimeSinceStartup < creditsDeadline)
+            {
+                creditsScroll = view.GetComponentsInChildren<ScrollRect>().SingleOrDefault(scroll => scroll.name == "CreditsViewport");
+                yield return null;
+            }
+            Assert.That(creditsScroll, Is.Not.Null);
+            Canvas.ForceUpdateCanvases();
+            Assert.That(creditsScroll.content.rect.height, Is.GreaterThan(creditsScroll.viewport.rect.height));
+            var creditText = string.Join("\n", creditsScroll.GetComponentsInChildren<Text>().Select(label => label.text));
+            Assert.That(creditText, Does.Contain("Game Director").And.Contain("Jeferson Tomaz").And.Contain("Thiago Nicola"));
+            Assert.That(creditsScroll.vertical, Is.True);
+            Assert.That(creditsScroll.GetComponentsInChildren<Button>().Count(), Is.EqualTo(4));
+            creditsScroll.verticalNormalizedPosition = 0;
+            yield return null;
+            Assert.That(creditsScroll.verticalNormalizedPosition, Is.EqualTo(0).Within(.01f));
+            Click("Menu principal");
+            Assert.That(store.TryLoad(out var afterCredits), Is.True);
+            Assert.That(afterCredits.finaleClosed, Is.True);
 
             Assert.That(store.Save(JsonUtility.FromJson<StoryRun>(beforeBridge)), Is.True);
-            Click("Menu principal");
+            typeof(StoryProofController).GetMethod("Home", instance).Invoke(controller, null);
             Click("Continuar");
             run = controller.Run;
             run.EnterCage(0, new BoundaryRandom(true));
@@ -832,18 +950,25 @@ namespace IronTournament.Presentation.Tests
             Click("Deixar o salão");
             while (!run.anteroomTalked) Click("Continuar");
             Click("Usar Chave Púrpura");
+            yield return WaitForPortal(StoryPage.LibraryEntrance);
             yield return AdvanceTo(StoryPage.Library);
             var beforeShelf = JsonUtility.ToJson(run);
             Click("Estante " + (Array.IndexOf(run.libraryShelves, 6) + 1));
-            Assert.That(run.secondCampaignBoundary, Is.EqualTo(SecondCampaignStop.PrimordialShelf));
-            Assert.That(controller.ActiveBattle, Is.Null);
+            var legacyShelf = JsonUtility.FromJson<StoryRun>(JsonUtility.ToJson(run));
+            legacyShelf.FinishSecondCampaignExcerpt(SecondCampaignStop.PrimordialShelf);
+            Assert.That(store.Save(legacyShelf), Is.True);
+            typeof(StoryProofController).GetMethod("Home", instance).Invoke(controller, null);
+            Click("Continuar");
+            yield return AdvanceTo(StoryPage.VampireBattle);
+            Assert.That(controller.ActiveBattle.State.Ally, Is.Null);
             Assert.That(store.TryLoad(out var afterShelf), Is.True);
-            Assert.That(afterShelf.secondCampaignBoundary, Is.EqualTo(SecondCampaignStop.PrimordialShelf));
+            Assert.That(afterShelf.page, Is.EqualTo(StoryPage.VampireBattle));
+            Assert.That(afterShelf.secondCampaignBoundary, Is.EqualTo(SecondCampaignStop.None));
 
             var withLupine = JsonUtility.FromJson<StoryRun>(beforeShelf);
             withLupine.werewolfBurned = false;
             Assert.That(store.Save(withLupine), Is.True);
-            Click("Menu principal");
+            typeof(StoryProofController).GetMethod("Home", instance).Invoke(controller, null);
             Click("Continuar");
             run = controller.Run;
             Click("Estante " + (Array.IndexOf(run.libraryShelves, 6) + 1));
@@ -872,9 +997,14 @@ namespace IronTournament.Presentation.Tests
             run = controller.Run;
             while (run.dialogue < content.Dialogue("secondSpecterAfter").Length) Click("Continuar");
             Click("Entregar a sopa");
-            Assert.That(run.crystal, Is.True);
+            Assert.That(run.crystal, Is.False);
             Assert.That(store.TryLoad(out var afterSoup), Is.True);
             Assert.That(afterSoup.foodGiven, Is.True);
+            Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(content.swamp));
+            while (run.dialogue < 2) Click("Continuar");
+            Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(content.coffin));
+            yield return AdvanceTo(StoryPage.Reward);
+            Assert.That(run.crystal, Is.True);
         }
 
         private sealed class BoundaryRandom : IRandomSource
@@ -1172,6 +1302,13 @@ namespace IronTournament.Presentation.Tests
             if (controller.Run.pendingCry && controller.Run.ExploredCount == 1 &&
                 view.GetComponentsInChildren<Button>().Any(x => x.name == "Continuar")) Click("Continuar");
         }
+        private IEnumerator WaitForPortal(StoryPage destination)
+        {
+            var deadline = Time.realtimeSinceStartup + 5f;
+            while (controller.Run.page != destination && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(controller.Run.page, Is.EqualTo(destination));
+        }
+
         private IEnumerator AdvanceTo(StoryPage page)
         {
             for(var i=0;i<100 && controller.Run.page!=page;i++)
@@ -1269,8 +1406,43 @@ namespace IronTournament.Presentation.Tests
             controller.Render();
             for (var i = 1; i <= 7; i++)
                 Assert.That(view.GetComponentsInChildren<Button>().Count(x => x.name == "Estante " + i), Is.EqualTo(1));
-            var stand = AssetDatabase.LoadAllAssetsAtPath("Assets/IronTournament/Art/Backgrounds_new/live_library/live_library_book_stand.png").OfType<Sprite>().OrderByDescending(x => x.rect.width * x.rect.height).First();
+            var stand = AssetDatabase.LoadAllAssetsAtPath("Assets/IronTournament/Art/Objects/items/live_library_book_stand.png").OfType<Sprite>().OrderByDescending(x => x.rect.width * x.rect.height).First();
             Assert.That(view.SceneArea.GetComponentsInChildren<Image>().Any(x => x.sprite == stand), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator RelicChamberTransitionsReuseTheDoorAndTheGuardiansTreasure()
+        {
+            yield return Load();
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var settingsType = typeof(StoryProofController).Assembly.GetType("IronTournament.Bootstrap.StoryDevelopmentScenario");
+            var settings = Activator.CreateInstance(settingsType, true);
+            var content = AssetDatabase.LoadAssetAtPath<StoryContent>("Assets/IronTournament/Content/Story/StoryProof.asset");
+            var store = new StorySaveStore(Prefix);
+            void ResumeAtEnd(StoryPage page, string dialogue)
+            {
+                settingsType.GetField("Page", instance).SetValue(settings, page);
+                var run = (StoryRun)settingsType.GetMethod("Build", instance).Invoke(settings, new object[] { content });
+                run.dialogue = content.Dialogue(dialogue).Length;
+                Assert.That(store.Save(run), Is.True);
+                typeof(StoryProofController).GetMethod("Home", instance).Invoke(controller, null);
+                Click("Continuar");
+            }
+
+            ResumeAtEnd(StoryPage.ReunificationEntrance, "reunification");
+            yield return null;
+            Assert.That(view.SceneArea.GetComponentsInChildren<RawImage>().Count(image => image.texture == content.reunionChamber.texture), Is.EqualTo(2));
+            var deadline = Time.realtimeSinceStartup + 4;
+            while (controller.Run.page == StoryPage.ReunificationEntrance && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(controller.Run.page, Is.EqualTo(StoryPage.TreasureEntrance));
+
+            ResumeAtEnd(StoryPage.GuardianJudgment, "guardianJust");
+            yield return null;
+            var pile = content.Art(CombatantId.TreasureGuardian).down[1];
+            Assert.That(view.SceneArea.GetComponentsInChildren<RawImage>().Count(image => image.texture == pile.texture), Is.EqualTo(4));
+            deadline = Time.realtimeSinceStartup + 4;
+            while (controller.Run.page == StoryPage.GuardianJudgment && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(controller.Run.page, Is.EqualTo(StoryPage.GuardianBattle));
         }
 
         [UnityTest]
@@ -1586,7 +1758,9 @@ namespace IronTournament.Presentation.Tests
             Assert.That(button.image.sprite.border.x, Is.GreaterThan(0));
             button.onClick.Invoke();
             Assert.That(view.GetComponent<AudioSource>(), Is.Not.Null);
-            foreach (var sound in new[] { "UiClick", "Inspect", "Blade", "Arcane", "Shield", "DungeonAmbience", "WindAmbience", "StoneTurn", "Portal" })
+            foreach (var sound in new[] { "UiClick", "Inspect", "Blade", "Arcane", "Shield", "StoneTurn", "Portal",
+                "ChildTheme", "DammedVillage", "BoneForest", "TheLake", "CavesOfDispair", "TheVerticalPrison",
+                "TheOtherSide", "Rebirth", "TheDemonKing", "MainThemeLullaby" })
                 Assert.That(Resources.Load<AudioClip>("StoryAudio/" + sound), Is.Not.Null, sound);
             controller.Begin(CombatantId.Warrior, 12);
             Assert.That(view.SceneArea.Find("CinematicNarration"), Is.Not.Null);
@@ -1596,6 +1770,48 @@ namespace IronTournament.Presentation.Tests
             Assert.That(view.SceneArea.GetComponent<Image>().sprite.name, Is.EqualTo("village_distant_view"));
             yield return AdvanceTo(StoryPage.Village);
             Assert.That(view.SceneArea.GetComponent<Image>().color, Is.EqualTo(Color.white));
+        }
+
+        [UnityTest]
+        public IEnumerator SoundtrackFadesAndKeepsTwoSilentSecondsWhenTheRequestedTrackChanges()
+        {
+            yield return Load();
+            view.SetAmbience("DammedVillage");
+            var music = view.GetComponents<AudioSource>().Single();
+            Assert.That(music.loop, Is.True);
+            var deadline = Time.realtimeSinceStartup + 4f;
+            while (music.clip == null && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(music.clip?.name, Is.EqualTo("DammedVillage"));
+            var fadeInStart = Time.realtimeSinceStartupAsDouble;
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.That(music.volume, Is.InRange(.07f, .16f));
+            deadline = Time.realtimeSinceStartup + 2.5f;
+            while (music.volume < .22f && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(music.volume, Is.EqualTo(.22f));
+            Assert.That(Time.realtimeSinceStartupAsDouble - fadeInStart, Is.GreaterThanOrEqualTo(2.85));
+
+            var fadeOutStart = Time.realtimeSinceStartupAsDouble;
+            view.SetAmbience("BoneForest");
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.That(music.clip?.name, Is.EqualTo("DammedVillage"));
+            Assert.That(music.volume, Is.InRange(.07f, .16f));
+            deadline = Time.realtimeSinceStartup + 2.5f;
+            while (music.clip != null && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(music.clip, Is.Null);
+            var silentSince = Time.realtimeSinceStartupAsDouble;
+            Assert.That(silentSince - fadeOutStart, Is.GreaterThanOrEqualTo(2.85));
+            view.SetAmbience(null);
+            yield return null;
+            view.SetAmbience("TheDemonKing");
+            deadline = Time.realtimeSinceStartup + 3f;
+            while (music.clip == null && Time.realtimeSinceStartup < deadline)
+            {
+                Assert.That(music.volume, Is.Zero);
+                yield return null;
+            }
+            Assert.That(Time.realtimeSinceStartupAsDouble - silentSince, Is.GreaterThanOrEqualTo(1.95));
+            Assert.That(music.clip?.name, Is.EqualTo("TheDemonKing"));
+            Assert.That(music.volume, Is.LessThan(.22f));
         }
 
         [UnityTest]
@@ -1842,7 +2058,7 @@ namespace IronTournament.Presentation.Tests
             run.cracksVisited |= 1 << (int)CrackContent.HealingPotion;
             run.crackItemsCollected |= 1 << (int)CrackContent.HealingPotion;
             run.healingPotion = true; controller.Render();
-            Click("Inventário"); Click("Poção de cura · x1"); Click("Usar");
+            Click("Inventário"); Click("Poção das Catacumbas · x1"); Click("Usar");
             Assert.That(run.mazeHealth, Is.EqualTo(55)); Assert.That(run.healingPotion, Is.False);
             Click("Voltar"); Assert.That(run.page, Is.EqualTo(StoryPage.MindMaze));
         }

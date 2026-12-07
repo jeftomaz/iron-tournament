@@ -15,6 +15,7 @@ namespace IronTournament.Core
         {
             switch (opponent)
             {
+                case CombatantId.CrystalKraken:
                 case CombatantId.PrimordialVampire:
                 case CombatantId.LupineBeast:
                 case CombatantId.StoneColossus:

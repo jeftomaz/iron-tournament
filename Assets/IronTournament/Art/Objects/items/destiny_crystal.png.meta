@@ -1,7 +1,31 @@
 fileFormatVersion: 2
 guid: 8541a10fb9044ade88ecedc61088d8e9
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 3237299596270765173
+    second: destiny_crystal_0
+  - first:
+      213: 5361532605693883457
+    second: destiny_crystal_1
+  - first:
+      213: 5555671614665795558
+    second: destiny_crystal_2
+  - first:
+      213: 5519473106589026227
+    second: destiny_crystal_3
+  - first:
+      213: 3834447264782822691
+    second: destiny_crystal_4
+  - first:
+      213: -604035474552022313
+    second: destiny_crystal_5
+  - first:
+      213: 7548783393243507803
+    second: destiny_crystal_6
+  - first:
+      213: -403200268833718179
+    second: destiny_crystal_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -21,7 +45,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 1
+  isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -34,7 +58,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,7 +67,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -72,7 +96,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -85,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -98,7 +122,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -108,12 +132,188 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: destiny_crystal_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1191
+        height: 1239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5740c33b4d23dec20800000000000000
+      internalID: 3237299596270765173
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destiny_crystal_1
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 931
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144fe0e8f7df76a40800000000000000
+      internalID: 5361532605693883457
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destiny_crystal_2
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 118
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e720e8f5e5b91d40800000000000000
+      internalID: 5555671614665795558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destiny_crystal_3
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 95
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b78f890c8b199c40800000000000000
+      internalID: 5519473106589026227
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destiny_crystal_4
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 83
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d2957b871b63530800000000000000
+      internalID: 3834447264782822691
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destiny_crystal_5
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da979bafe80e97f0800000000000000
+      internalID: -604035474552022313
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destiny_crystal_6
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 69
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ca5a0408aa2c860800000000000000
+      internalID: 7548783393243507803
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: destiny_crystal_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 55
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5003d2ed7b876af0800000000000000
+      internalID: -403200268833718179
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData:
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID:
     internalID: 0
     vertices: []
     indices:
@@ -122,7 +322,15 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      destiny_crystal_0: 3237299596270765173
+      destiny_crystal_1: 5361532605693883457
+      destiny_crystal_2: 5555671614665795558
+      destiny_crystal_3: 5519473106589026227
+      destiny_crystal_4: 3834447264782822691
+      destiny_crystal_5: -604035474552022313
+      destiny_crystal_6: 7548783393243507803
+      destiny_crystal_7: -403200268833718179
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

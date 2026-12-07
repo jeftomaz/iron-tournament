@@ -1,5 +1,35 @@
 # Progresso
 
+- 2026-12-07 — Arte reagrupada entre cenários, personagens e objetos com preservação dos GUIDs. Estaca e Chifre ligados à arte existente. Corrigidas quatro referências de sprites.
+
+- 2026-12-06 — Revisto o capítulo III da segunda campanha nas rotas 3A e 3B. Ajustados travessias, enquadramentos, coletas, Bestiário e variantes do Devorador. Conferidas composições estáticas, compilação e 224 testes do Core. PlayMode bloqueado pelo licenciamento do Unity.
+
+- 2026-12-06 — Revisto o capítulo II da segunda campanha, com as duas rotas da ponte, estados das gaiolas, desfecho da Armadura e sequência da Dama do Lago e do Colosso. Integrada Main Theme ao menu principal. Compilação e 224 testes do Core aprovados fora do editor. Composições estáticas conferidas. A validação oficial ficou bloqueada no licenciamento do Unity.
+
+- 2026-12-06 — Revisto o capítulo I da segunda campanha, da Vila Maldita à saída da clareira. Ajustados o reencontro, as aparições, o caixão e a coleta do Cristal. A surpresa do Esqueleto preserva cartas e fragmentos. Conferidas as composições estáticas e aprovados 222 testes do Core. EditMode e PlayMode bloqueados pelo banco local somente leitura.
+
+- 2026-12-06 — Ajustados os fades da trilha para 3 s nas entradas e saídas, com intervalo de pelo menos 2 s entre faixas e loop contínuo. A compilação e a simulação dos tempos passaram. O banco local somente leitura bloqueou o PlayMode.
+
+- 2026-12-06 — Poção e elixir de saque passam ao inventário das campanhas narrativas e gastam o turno em combate. Mantido o Cordeiro sobre quatro patas. Compilação e 218 testes do Core aprovados. EditMode e PlayMode do Unity bloqueados pelo banco local somente leitura.
+
+- 2026-12-06 — Revisto o capítulo V da primeira campanha. Ajustados corredor, frascos, aparições no círculo e transformação do Rei. Implementados fades da trilha com 2 s sem música, também nas repetições. Compilação, 216 testes do Core e simulação do temporizador aprovados. Composições estáticas conferidas. PlayMode bloqueado pelo licenciamento local.
+
+- 2026-12-06 — Animadas a porta da sala da águia e a montagem e dispersão do Guardião com recortes de arte existente. Compilação e 216 testes do Core aprovados. PlayMode pendente por falha no ambiente local do Unity.
+
+- 2026-12-06 — Restaurados os GUIDs da máscara e do retrato da Projeção. Integrados os suportes com relíquias, o cerco dos esqueletos e a travessia do portal. Compilação e 216 testes do Core passaram fora do editor. PlayMode e revisão visual em execução ficaram pendentes por falha no licenciamento do Unity.
+
+- 2026-12-05 — Consolidada a continuidade das duas campanhas até os créditos, com Ébano restrita a **O Mal Triunfa**, convocação abaixo de 30% de HP e recrutamento do Espírito do Cavaleiro e do Guardião. Reaplicada a atmosfera das arenas e ligadas as dez faixas do Obsidian com repetição e fades. Passaram 216 testes do Core fora do editor. A validação em Unity e WebGL ficou bloqueada pelo licenciamento local.
+
+- 2026-12-05 — Créditos em rolagem vertical com os 21 cargos e atribuições do Obsidian. Ligados o trecho solo do Vampiro Primordial e os recrutamentos restantes da Legião. Passaram 212 testes do Core fora do Unity. A validação oficial e visual ficou pendente no licenciamento local.
+
+- 2026-12-05 — Ligadas as rotas da segunda campanha até a coroa. Integrados os fragmentos da melodia, a Prisão, a escolha do Necromante, a convocação e as poses do desfecho. A captura conclui a primeira campanha. A auditoria das lacunas está no roadmap.
+
+- 2026-12-05 — Aplicadas a sucção do Vampiro e a duração do veneno do Serpentário na primeira campanha. Passaram 213 testes do Core fora do Unity, incluindo recarga, duração e reversão. O EditMode completo parou no licenciamento.
+
+- 2026-12-05 — PDF revisado visualmente após detalhar a Torre e o Recanto. Documentada a reversão do Mago. Passaram 210 testes do Core fora do Unity. O EditMode completo parou no licenciamento.
+
+- 2026-12-05 — Revisadas as exigências acadêmicas e confirmado o acesso anônimo ao repositório e à página Web. Pendências da primeira campanha registradas no roadmap.
+
 - 2026-12-05 — Publicada a primeira campanha no GitHub Pages. Validados o link público, o carregamento em desktop e retrato emulado, a vitória contra o Goblin e a retomada de checkpoint no Chrome. A CI aprovou 217 testes EditMode, 80 PlayMode e o build WebGL.
 
 - 2026-12-05 — Preparados o PDF, o roteiro de defesa e o README da primeira campanha. Configurados a entrada Web e o fluxo de publicação. A gravação da defesa segue pendente.

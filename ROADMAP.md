@@ -53,6 +53,14 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 - `todo` `JT` Após a publicação das alterações acumuladas, medir etapas e cache do build Unity/WebGL para identificar o custo necessário e possíveis falhas de desenvolvimento ou CI.
 - `done` `JT` Versionar o perfil Web de desenvolvimento e as configurações Unity/URP locais para reprodução em outras máquinas.
 
+## Entrega acadêmica — primeira campanha
+
+- `todo` Testar a versão Web pública da Vila Maldita ao cartão **O Fim?**, incluindo bifurcações, as duas classes e a retomada de checkpoint. Corrigir bloqueios encontrados, republicar e repetir os trechos afetados.
+- `done` Detalhar no PDF o quebra-cabeça da torre e as condições de vitória, derrota e retomada no Recanto da Morte.
+- `done` Explicar em `Battle.Revert` por que a carga é consumida após restaurar o snapshot e por que a sequência aleatória continua avançando.
+- `todo` Ensaiar e gravar a defesa de cinco minutos com pitch, escolhas de design e gameplay da versão pública. Revisar as perguntas técnicas do roteiro e conferir o acesso à gravação.
+- `todo` Confirmar a data da prova e o canal de entrega. Designar um integrante para enviar o PDF e os links do GitHub e do GitHub Pages no ZIP ou formulário, conforme orientação da disciplina.
+
 ## Prova narrativa — vila e Goblin
 
 - `doing` Avaliar o redesenho em Desenvolvimento → Prévia de interface com Vila Maldita, Máscara e Goblin.
@@ -98,14 +106,18 @@ Referências no Obsidian: `Protagonistas`, `Inimigos (Bestiário)`, `Looting` e 
 
 - `done` Atualizar as fichas de Guerreiro, Mago e inimigos das duas campanhas. Aplicar a fórmula de dano com DEF e penetração, mínimo de 1 por acerto, e os novos gatilhos e bônus de Fúria B/A.
 - `todo` Substituir os ganhos fixos por vitória por XP e patamares de HP/ATQ/DEF em 2, 4, 7 e 11 XP. Conceder XP uma vez por encontro superado conforme o Bestiário e zero por desvio. Preservar XP e recompensas ao retomar checkpoints e restaurar o estado anterior no retorno temporal.
-- `todo` Rever o saque narrativo, com poção armazenável de 50% do HP máximo, elixir de cura total e ganhos de +4/+6, limitados separadamente a +8 ATQ e +8 DEF por campanha. Atualizar a exibição de atributos, XP e efeitos na seleção, no HUD, no Bestiário e no inventário.
-- `todo` Aplicar os efeitos, penetrações e recargas revisados dos golpes de classe, incluindo Rajada de Gelo, Relâmpago Arcano e Riposta Secreta. Integrar Confusão Espacial e Trovão Metálico após definir onde são aprendidos. Impedir acúmulo dos efeitos de controle.
-- `todo` Alinhar Amuleto Ametista, Escudo Espelho e relíquias aos efeitos revisados de `Protagonistas`. Conferir Manto e Espada conforme a progressão dos encontros.
-- `todo` Aplicar o veneno do Serpentário (5% do HP máximo por rodada, por três rodadas, sem acúmulo), a sucção de vida do Vampiro e do Vampiro Primordial e os bônus do Guardião por desfecho (+8 ATQ ao Guardião no disciplinado, 0 XP na passagem pragmática, +6 ATQ ao protagonista no justo).
+- `done` Armazenar Poção de Cura e Elixir da Vida do saque narrativo. Permitir uso no inventário, com custo de uma ação durante o combate.
+- `todo` Rever os ganhos de saque de +4/+6, limitados separadamente a +8 ATQ e +8 DEF por campanha. Atualizar a exibição de atributos, XP e efeitos na seleção, no HUD, no Bestiário e no inventário.
+- `done` Aplicar os efeitos e recargas de Rajada de Gelo, Relâmpago Arcano e Riposta Secreta.
+- `todo` Definir onde Confusão Espacial e Trovão Metálico são aprendidos antes de ligar essas habilidades.
+- `done` Aplicar os efeitos revisados do Amuleto Ametista, Escudo Espelho e relíquias na campanha narrativa.
+- `done` Aplicar a sucção de vida do Vampiro e do Vampiro Primordial.
+- `done` Aplicar o veneno do Serpentário por três rodadas e os bônus de ATQ do Guardião por desfecho.
 - `todo` Validar as duas classes e as rotas com e sem desvios, incluindo o preparo por XP na entrada do Recanto, a retomada de checkpoints anteriores e a consistência entre combate e interface.
 
 ## Ajustes da primeira campanha
 
+- `done` Animar a abertura da porta da sala da águia e a montagem e dispersão das peças do Guardião com a arte existente.
 - `done` Exibir as respostas completas ao Guardião em retrato e paisagem, inclusive com Texto grande.
 - `done` Revisar a escala dos inimigos nas arenas e ampliar o Guardião para 1,4 vez o tamanho anterior.
 - `done` Destacar, em um card compacto, os ganhos de cada item recolhido e da experiência de batalha.
@@ -118,23 +130,33 @@ Referências no Obsidian: `Protagonistas`, `Inimigos (Bestiário)`, `Looting` e 
 - `done` Consultar o roteiro do Obsidian e aplicar os atributos do Guardião conforme as respostas do protagonista.
 - `done` Revisar a progressão por vitória para preparar o protagonista para o próximo encontro. Definir quais combates podem ser pulados e validar a dificuldade das rotas que abrem mão da experiência correspondente.
 - `done` Rebalancear Guardião e Rei Demônio junto à progressão. Testar primeiro ajustes de HP para alongar os duelos, depois calibrar ATQ, DEF e modificadores para aliviar o Guardião e tornar o Rei mais exigente.
-- `todo` Revisar as habilidades do Recanto pelo Bestiário, incluindo Espelho Maligno, Reflexo da Morte, Restrição Real e Absorção Vital. Na primeira campanha, restaurar o HP do protagonista entre formas e registrar como conclusão a captura ao cair na segunda forma ou atingir o selo de 126 HP. Permitir repetir derrotas anteriores à segunda forma.
+- `done` Na primeira campanha, a captura conclui a jornada ao cair na segunda forma ou atingir o selo de 126 HP. Derrotas anteriores permitem repetir o encontro. O roteiro 1.8 mantém o HP entre formas.
+- `done` Aplicar Espelho Maligno, Reflexo da Morte, Restrição Real e Absorção Vital no Recanto.
 
 ## Segunda campanha
 
-- `done` Oferecer continuação com o outro protagonista ou retorno ao menu após vencer a primeira campanha.
+- `done` Oferecer continuação com o outro protagonista ou retorno ao menu após concluir a primeira campanha.
 - `done` Disponibilizar no Desenvolvimento o seletor das duas campanhas e atalhos para as cenas jogáveis da segunda.
 - `done` Implementar as variações da vila, da floresta e da ponte e os trechos escritos até a decisão Áurea/Ébano e a aparição do Kraken de Cristal.
+- `doing` Revisar o capítulo I da segunda campanha do início à saída da clareira. Ajustes aplicados na vila, nos encontros e nos túmulos. Falta verificar em PlayMode em retrato e paisagem.
+- `doing` Revisar o capítulo II da segunda campanha da Ponte das Dores às saídas das rotas A e B. Cenas e coletas ajustadas, com validação em PlayMode pendente.
+- `doing` Revisar o capítulo III da segunda campanha nas rotas 3A e 3B. Conferir a travessia, os encontros e a leitura dos pontos em PlayMode em retrato e paisagem. Definir quais equipamentos o Rei retira do primeiro protagonista antes de transferir seus itens para o combate na Prisão.
 - `done` Integrar as poses da cabeça e dos tentáculos de `Assets/IronTournament/Art/Characters/Crystal_Kraken` à aparição, ao combate e ao recuo. Usar o cenário das Profundezas Sombrias e abrir a ponte de cristal após repelir o Kraken. Validar composição em retrato e paisagem.
 - `done` Validar o Lampejo Antigo, o sino que consome turno e o limite de 5 HP. Corrigir a regeneração para 25% do HP máximo quando outra ação é usada no limite. Conceder 2 XP e o fragmento da rota B ao repelir o Kraken.
 - `done` Registrar as fontes de fragmentos por rota e ativar o Amuleto da Legião com dois fragmentos. Persistir recrutamento separadamente e aplicar as condições e fichas de Vampiro, Lobisomem e Dama do Lago.
-- `todo` Após a liberação da Prisão de Almas, recrutar o primeiro protagonista ao resgatá-lo com a Chave Alva e entregar o Pergaminho ou o Chifre conforme a classe.
-- `todo` Antes de confirmar a Chave Ébano, exibir os fragmentos e aliados disponíveis. Levar direto à primeira forma do Rei, sem retorno, preservando apenas as recompensas e alianças já obtidas.
-- `todo` Implementar o encontro 2.8. Abrir a convocação quando o herói cair abaixo de 30% de HP na segunda forma, com dois fragmentos e a Gema da União. Alternar alvos, quebrar o selo com dois aliados distintos convocados juntos e registrar a vitória após vencer a segunda forma.
-- `todo` Ligar os trechos de `Campanha 2A` após a ponte de cristal e as escolhas da Antessala até o Recanto, incluindo a Prisão de Almas, o Necromante e o encontro 2.8. Confirmar as opções de roteiro para recrutar o Espírito do Cavaleiro e o Guardião do Tesouro.
-- `todo` Preparar os sprites isolados do corvo, Escudo Espelho, Amuleto Ametista, estaca, Armadura de Excelsior e Grimório do Apocalipse.
-- `doing` Compor investigação e coleta com camadas nas cenas das duas campanhas. As cenas jogáveis com sprites disponíveis já os exibem separadamente. Substituir os marcadores de arte pendentes nas gaiolas, no caldeirão e nos suportes das relíquias.
-- `todo` Revisar a arte do Morcego Primordial e compor as aparições do Espírito do Cavaleiro e dos aliados, a convocação e a quebra do selo do Rei Demônio.
+- `done` Distribuir os seis fragmentos da Melodia Anciã e consultar as notas no inventário.
+- `done` Ligar a ponte de cristal e a Áurea à Prisão de Almas e à Câmara das Relíquias. Usar Alva para resgatar o primeiro protagonista, com Pergaminho ou Chifre conforme a classe.
+- `done` Mostrar fragmentos e aliados antes de confirmar a Ébano. Levar direto à primeira forma do Rei, sem retorno e com desfecho exclusivo **O Mal Triunfa**.
+- `done` Ligar a Câmara, a Torre, os dois duelos do Necromante e as escolhas do sacrifício até o Recanto.
+- `done` Convocar a Legião abaixo de 30% do HP do herói na segunda forma, com dois fragmentos e a Gema da União. Dois aliados juntos quebram o selo. Ligar executar o Rei e tomar a coroa.
+- `done` Exibir os créditos do Obsidian em rolagem vertical depois do cartão final da segunda campanha.
+- `done` Aplicar a trilha original com repetição e transições por área e evento, do reencontro na vila aos créditos.
+- `done` Ligar o encontro solo com o Vampiro Primordial após queimar o Lobisomem e retomar checkpoints deixados na estante.
+- `done` Recrutar o Espírito do Cavaleiro ao libertá-lo após a Armadura Espectral e o Guardião após vencer no caminho justo.
+- `todo` Preparar os sprites isolados do corvo, Escudo Espelho, Amuleto Ametista, Armadura de Excelsior e Grimório do Apocalipse.
+- `doing` Compor investigação e coleta com camadas nas cenas das duas campanhas. As cenas jogáveis com sprites disponíveis já os exibem separadamente. Substituir os marcadores de arte pendentes nas gaiolas.
+- `todo` Revisar a arte do Morcego Primordial, compor as aparições restantes e validar visualmente a convocação, a quebra do selo e os finais da coroa.
+- `todo` Validar a build WebGL completa, do início aos créditos, pelas duas rotas principais e pelo atalho da Ébano.
 
 ## Melhorias futuras — não prioritárias
 

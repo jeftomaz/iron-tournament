@@ -12,7 +12,7 @@ RPG 2D de fantasia sombria em que exploração, escolhas e duelos por turnos def
 4. Após vencer, confira os ganhos de experiência e escolha um saque quando houver uma oferta. Use **Inventário** para consultar equipamentos e itens.
 5. Use **Continuar** no menu para retomar o checkpoint. Ao carregar durante um combate, o encontro recomeça com a mesma configuração. O progresso Web fica no navegador e na origem usados.
 
-A primeira campanha vai da Vila Maldita ao cartão **O Fim?**. Uma vitória permite começar a segunda com o outro protagonista. A continuação está em desenvolvimento.
+A primeira campanha vai da Vila Maldita ao cartão **O Fim?**. Concluí-la libera a segunda com o outro protagonista. A segunda campanha leva ao confronto pela coroa e termina com os créditos.
 
 ## Gameplay
 

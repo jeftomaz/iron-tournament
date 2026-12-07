@@ -1,7 +1,40 @@
 fileFormatVersion: 2
 guid: a859332c34fe48b2a839b46a78d567f4
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -4567159691736503736
+    second: vampire_child_embrace_0
+  - first:
+      213: 7268825993346875433
+    second: vampire_child_embrace_1
+  - first:
+      213: 2551274635797389002
+    second: vampire_child_embrace_2
+  - first:
+      213: -7837427404797848950
+    second: vampire_child_embrace_3
+  - first:
+      213: 2642197588412488878
+    second: vampire_child_embrace_4
+  - first:
+      213: 629408905906169428
+    second: vampire_child_embrace_5
+  - first:
+      213: -6306979778708622849
+    second: vampire_child_embrace_6
+  - first:
+      213: 400243856617417735
+    second: vampire_child_embrace_7
+  - first:
+      213: 7115951262205513259
+    second: vampire_child_embrace_8
+  - first:
+      213: 6317827918007747291
+    second: vampire_child_embrace_9
+  - first:
+      213: -2776870610354838734
+    second: vampire_child_embrace_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -21,7 +54,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 1
+  isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -34,7 +67,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,7 +76,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -72,7 +105,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -85,7 +118,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -98,7 +131,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -108,12 +141,254 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: vampire_child_embrace_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1203
+        height: 1184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a209d45703e90c0800000000000000
+      internalID: -4567159691736503736
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_1
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 441
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9200193aabe00e460800000000000000
+      internalID: 7268825993346875433
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_2
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 346
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aceda2793c2f76320800000000000000
+      internalID: 2551274635797389002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_3
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 288
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82dc10cc4ddb3390800000000000000
+      internalID: -7837427404797848950
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_4
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 242
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac58bb25b8faa420800000000000000
+      internalID: 2642197588412488878
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_5
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 97
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456210fa01c1cb800800000000000000
+      internalID: 629408905906169428
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_6
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 87
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1308c9e4b1978a0800000000000000
+      internalID: -6306979778708622849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_7
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 71
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ca631caa3fd8500800000000000000
+      internalID: 400243856617417735
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_8
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 63
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e80c698ffe0c260800000000000000
+      internalID: 7115951262205513259
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_9
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 69
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2c5e4a40f6da750800000000000000
+      internalID: 6317827918007747291
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vampire_child_embrace_10
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 19
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233e39274e29679d0800000000000000
+      internalID: -2776870610354838734
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData:
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID:
     internalID: 0
     vertices: []
     indices:
@@ -122,7 +397,18 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      vampire_child_embrace_0: -4567159691736503736
+      vampire_child_embrace_1: 7268825993346875433
+      vampire_child_embrace_10: -2776870610354838734
+      vampire_child_embrace_2: 2551274635797389002
+      vampire_child_embrace_3: -7837427404797848950
+      vampire_child_embrace_4: 2642197588412488878
+      vampire_child_embrace_5: 629408905906169428
+      vampire_child_embrace_6: -6306979778708622849
+      vampire_child_embrace_7: 400243856617417735
+      vampire_child_embrace_8: 7115951262205513259
+      vampire_child_embrace_9: 6317827918007747291
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:
