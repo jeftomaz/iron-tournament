@@ -1,5 +1,9 @@
 # Progresso
 
+- 2026-12-07 — Revisto o capítulo V da segunda campanha. Ajustados frascos, aparições, transformação, Legião e os dois finais da coroa. Conferidas as composições estáticas e 224 testes do Core. EditMode e PlayMode do Unity bloqueados pelo banco local somente leitura.
+
+- 2026-12-07 — Revisto o capítulo IV da segunda campanha. Ajustados a sala da águia, o Guardião, o cerco, os dois sacrifícios e o retorno à Torre. Conferidas as composições estáticas, a compilação e 224 testes do Core. EditMode e PlayMode do Unity bloqueados pelo licenciamento local.
+
 - 2026-12-07 — Arte reagrupada entre cenários, personagens e objetos com preservação dos GUIDs. Estaca e Chifre ligados à arte existente. Corrigidas cinco referências de sprites.
 
 - 2026-12-06 — Revisto o capítulo III da segunda campanha nas rotas 3A e 3B. Ajustados travessias, enquadramentos, coletas, Bestiário e variantes do Devorador. Conferidas composições estáticas, compilação e 224 testes do Core. PlayMode bloqueado pelo licenciamento do Unity.

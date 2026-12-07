@@ -141,6 +141,8 @@ Referências no Obsidian: `Protagonistas`, `Inimigos (Bestiário)`, `Looting` e 
 - `doing` Revisar o capítulo I da segunda campanha do início à saída da clareira. Ajustes aplicados na vila, nos encontros e nos túmulos. Falta verificar em PlayMode em retrato e paisagem.
 - `doing` Revisar o capítulo II da segunda campanha da Ponte das Dores às saídas das rotas A e B. Cenas e coletas ajustadas, com validação em PlayMode pendente.
 - `doing` Revisar o capítulo III da segunda campanha nas rotas 3A e 3B. Conferir a travessia, os encontros e a leitura dos pontos em PlayMode em retrato e paisagem. Definir quais equipamentos o Rei retira do primeiro protagonista antes de transferir seus itens para o combate na Prisão.
+- `doing` Revisar o capítulo IV da segunda campanha da sala da águia ao retorno à torre. Ajustes aplicados. Conferir as duas rotas e os sacrifícios em PlayMode em retrato e paisagem.
+- `doing` Revisar o capítulo V da segunda campanha. Conferir em PlayMode a antecâmara, as duas formas, a Ébano, a convocação e os desfechos. Confirmar a pose do Cordeiro e o momento da convocação diante das divergências entre as notas do Obsidian.
 - `done` Integrar as poses da cabeça e dos tentáculos de `Assets/IronTournament/Art/Characters/Crystal_Kraken` à aparição, ao combate e ao recuo. Usar o cenário das Profundezas Sombrias e abrir a ponte de cristal após repelir o Kraken. Validar composição em retrato e paisagem.
 - `done` Validar o Lampejo Antigo, o sino que consome turno e o limite de 5 HP. Corrigir a regeneração para 25% do HP máximo quando outra ação é usada no limite. Conceder 2 XP e o fragmento da rota B ao repelir o Kraken.
 - `done` Registrar as fontes de fragmentos por rota e ativar o Amuleto da Legião com dois fragmentos. Persistir recrutamento separadamente e aplicar as condições e fichas de Vampiro, Lobisomem e Dama do Lago.
@@ -155,7 +157,7 @@ Referências no Obsidian: `Protagonistas`, `Inimigos (Bestiário)`, `Looting` e 
 - `done` Recrutar o Espírito do Cavaleiro ao libertá-lo após a Armadura Espectral e o Guardião após vencer no caminho justo.
 - `todo` Preparar os sprites isolados do corvo, Escudo Espelho, Amuleto Ametista, Armadura de Excelsior e Grimório do Apocalipse.
 - `doing` Compor investigação e coleta com camadas nas cenas das duas campanhas. As cenas jogáveis com sprites disponíveis já os exibem separadamente. Substituir os marcadores de arte pendentes nas gaiolas.
-- `todo` Revisar a arte do Morcego Primordial, compor as aparições restantes e validar visualmente a convocação, a quebra do selo e os finais da coroa.
+- `todo` Revisar a arte do Morcego Primordial e compor as aparições restantes.
 - `todo` Validar a build WebGL completa, do início aos créditos, pelas duas rotas principais e pelo atalho da Ébano.
 
 ## Melhorias futuras — não prioritárias

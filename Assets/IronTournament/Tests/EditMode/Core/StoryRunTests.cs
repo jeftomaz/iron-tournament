@@ -443,9 +443,26 @@ namespace IronTournament.Core.Tests
             WinBattle();
             WinBattle();
             Assert.That(run.unionGem, Is.False);
-            StoryFinale.ChooseSacrifice(run, Restore(), NecromancerSacrifice.Hero);
+            Assert.That(run.ExperiencePoints, Is.EqualTo(just ? 6 : 4));
+            Assert.That(run.NecromancerCaptive, Is.EqualTo(LegionAlly.LakeLady));
+            if (just)
+            {
+                var health = Restore().CurrentHealth;
+                StoryFinale.ChooseSacrifice(run, Restore(), NecromancerSacrifice.Captive);
+                Assert.That(Restore().CurrentHealth, Is.EqualTo(health));
+                Assert.That(run.AvailableLegionAllies.HasFlag(LegionAlly.LakeLady), Is.False);
+            }
+            else
+            {
+                StoryFinale.ChooseSacrifice(run, Restore(), NecromancerSacrifice.Hero);
+                Assert.That(Restore().CurrentHealth, Is.EqualTo(1));
+                StoryFinale.ReviveSacrifice(run, Restore());
+                Assert.That(Restore().CurrentHealth, Is.EqualTo(Restore().Stats.MaximumHealth));
+                Assert.That(run.AvailableLegionAllies.HasFlag(LegionAlly.LakeLady), Is.True);
+            }
             WinBattle();
             Assert.That(run.unionGem, Is.True);
+            Assert.That(run.ExperiencePoints, Is.EqualTo(just ? 6 : 4));
 
             for (var stage = 2; stage <= 5; stage++)
             {
@@ -458,13 +475,15 @@ namespace IronTournament.Core.Tests
             Assert.That(king.Submit(AbilityId.BasicAttack).IsAccepted, Is.True);
             Assert.That(king.State.Opponent.CurrentHealth, Is.EqualTo(126));
             Assert.That(king.Submit(AbilityId.CallLegion).IsAccepted, Is.True);
-            var allies = just ? new[] { CombatantId.LakeLady, CombatantId.Mage, CombatantId.TreasureGuardian }
+            Assert.That(king.State.Opponent.CurrentHealth, Is.EqualTo(king.State.Opponent.Stats.MaximumHealth));
+            var allies = just ? new[] { CombatantId.Mage, CombatantId.TreasureGuardian }
                 : new[] { CombatantId.LakeLady, CombatantId.Mage };
             Assert.That(king.State.Legion.Select(ally => ally.Id), Is.EquivalentTo(allies));
             Assert.That(king.Submit(AbilityId.CallLegion).IsAccepted, Is.False);
             king.Submit(AbilityId.BasicAttack);
             StoryFinale.RecordBattle(run, king);
             Assert.That(run.finaleWon, Is.True);
+            Assert.That(run.finaleSurvivors, Is.EqualTo(LegionAlly.PreviousHero | (just ? LegionAlly.TreasureGuardian : LegionAlly.LakeLady)));
             run.AdvanceCrownEnding(CrownEnding.Revelation);
             run.AdvanceCrownEnding(choice);
             run.AdvanceCrownEnding(ending);

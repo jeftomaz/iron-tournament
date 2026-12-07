@@ -462,18 +462,22 @@
       {"speaker": "Protagonista", "text": "Obrigado."}
     ] },
     { "id": "secondReunification", "lines": [
+      {"speaker": "Narrador", "text": "À luz das tochas, uma escadaria desce de um lado. Do outro, a estátua da águia abre os olhos diante da porta de metal."},
       {"speaker": "Estátua", "text": "Você é melhor do que imaginei, [classe do protagonista]. Mas esse ainda não é o fim."},
-      {"speaker": "Protagonista", "text": "Onde está a chave para a prisão?"},
-      {"speaker": "Estátua", "text": "Você não está em posição de questionar esse lugar. Quanto mais o fizer, pior será seu destino."},
+      {"speaker": "Protagonista", "text": "Onde está a chave?"},
+      {"speaker": "Estátua", "text": "Há muitas chaves para esse lug…"},
+      {"speaker": "Protagonista", "text": "Não se faça de tolo. A chave para a prisão, onde vocês colocaram o [classe anterior]."},
+      {"speaker": "Estátua", "text": "Você não está em posição de questionar esse lugar, [classe do protagonista]. Quanto mais o fizer, pior será seu destino."},
       {"speaker": "Protagonista", "text": "Estou cansado de seus enigmas. Se não vai me ajudar, fique longe do meu caminho."},
-      {"speaker": "Estátua", "text": "Arrogante! Sua dor será incomparável."}
+      {"speaker": "Estátua", "text": "[classe do protagonista] arrogante! Sua dor será incomparável."}
     ] },
     { "id": "secondPassageIntro", "lines": [
-      {"speaker": "Voz do além", "text": "Você já foi longe demais."},
+      {"speaker": "Voz do além", "text": "[classe do protagonista], você já foi longe demais."},
       {"speaker": "Protagonista", "text": "Isso significa que estou próximo do meu objetivo."},
       {"speaker": "Voz do além", "text": "Seus semelhantes pensaram o mesmo. Você vai cair, assim como eles."},
       {"speaker": "Protagonista", "text": "Todos serão vingados, demônio."},
-      {"speaker": "Voz do além", "text": "Não sou o demônio que você busca. Mas não se preocupe. Irei entregar seu corpo a ele."}
+      {"speaker": "Voz do além", "text": "Não sou o demônio que você busca. Mas não se preocupe. Irei entregar seu corpo a ele."},
+      {"speaker": "Narrador", "text": "Três esqueletos surgem ao seu redor."}
     ] },
     { "id": "secondNecromancerIntro", "lines": [
       {"speaker": "Voz do além", "text": "[classe do protagonista] maldito! Se recusa a morrer?"},
@@ -482,35 +486,42 @@
       {"speaker": "Necromante", "text": "…receba a punição que merece!"}
     ] },
     { "id": "secondNecromancerCaptive", "lines": [
-      {"speaker": "Necromante", "text": "Arrrgghhh! Você nunca irá triunfar."},
+      {"speaker": "Necromante", "text": "Arrrgghhh! Você nunca irá triunfar, [classe do protagonista]."},
       {"speaker": "Protagonista", "text": "Não há nada que você possa fazer para me impedir."},
       {"speaker": "Necromante", "text": "É aí que você se engana. Todas as almas estão sob meu controle. A vida e a morte, em minhas mãos."},
       {"speaker": "Protagonista", "text": "Não!"},
-      {"speaker": "Necromante", "text": "Não importa quantos adversários você derrote. Ainda assim, não será capaz de salvar todos."},
-      {"speaker": "Protagonista", "text": "Deixe essa alma ir!"},
-      {"speaker": "Necromante", "text": "Você acredita que é um verdadeiro herói, não? Prove."}
+      {"speaker": "Necromante", "text": "Vê, [classe do protagonista]? Por mais adversários que derrote, você ainda não será capaz de salvar esses seres inferiores."},
+      {"speaker": "Protagonista", "text": "Deixe [cativo] ir!"},
+      {"speaker": "Necromante", "text": "Você acredita que é um verdadeiro herói, não? Prove."},
+      {"speaker": "Protagonista", "text": "O quê?"}
     ] },
     { "id": "secondSacrificeCaptive", "lines": [
       {"speaker": "Necromante", "text": "Que assim seja."},
       {"speaker": "Alma cativa", "text": "Aaaaarrrggghhh!"},
       {"speaker": "Protagonista", "text": "Não…"},
-      {"speaker": "Necromante", "text": "Mesmo com toda a força, você não é capaz de salvar a todos."},
+      {"speaker": "Necromante", "text": "Mesmo com toda a força, você não é capaz de salvar a todos, [classe do protagonista] egoísta."},
       {"speaker": "Protagonista", "text": "Você vai pagar por isso!"}
     ] },
     { "id": "secondSacrificeHero", "lines": [
       {"speaker": "Necromante", "text": "Que assim seja."},
       {"speaker": "Voz misteriosa", "text": "Acorde, [classe do protagonista]."},
-      {"speaker": "Protagonista", "text": "Não… não consigo continuar."},
-      {"speaker": "Alma cativa", "text": "Você já se esqueceu de sua missão? Esse não é o fim."},
-      {"speaker": "Protagonista", "text": "O que mais posso fazer?"},
+      {"speaker": "Protagonista", "text": "Não… não consigo continuar. Não posso derrotá-lo."},
+      {"speaker": "Voz misteriosa", "text": "Você já se esqueceu de sua missão? Esse não é o fim…"},
+      {"speaker": "Protagonista", "text": "O que mais posso fazer? Não posso derrotá-lo, muito menos o demônio que assola este lugar."},
       {"speaker": "Alma cativa", "text": "Contávamos com vocês, mas fomos covardes. Você não está sozinho."},
       {"speaker": "Necromante", "text": "O quê?!"},
       {"speaker": "Protagonista", "text": "Ainda tenho uma missão a cumprir, ser das trevas. Diga suas últimas palavras."},
-      {"speaker": "Necromante", "text": "Morra!"}
+      {"speaker": "Necromante", "text": "Morra, [classe do protagonista]!"}
     ] },
     { "id": "secondNecromancerVictory", "lines": [
       {"speaker": "Protagonista", "text": "Apodreça em seu plano amaldiçoado, lacaio."},
       {"speaker": "", "text": "Um portal pálido se abre na Dimensão Passagem."}
+    ] },
+    { "id": "secondNecromancerVictoryRescued", "lines": [
+      {"speaker": "Protagonista", "text": "Apodreça em seu plano amaldiçoado, lacaio."},
+      {"speaker": "Alma cativa", "text": "Está feito. Hora de continuar."},
+      {"speaker": "Protagonista", "text": "Obrigado."},
+      {"speaker": "Alma cativa", "text": "Vá em frente. O fim está próximo."}
     ] },
     { "id": "secondTowerReturn", "lines": [
       {"speaker": "Leão", "text": "Você já causou danos demais, [classe do protagonista]."},
@@ -522,7 +533,7 @@
       {"speaker": "Protagonista", "text": "O que será de mim já não importa mais. O exército maldito que assolou essas terras já está caindo. E, agora, é você que pagará pelo que fez… demônio."}
     ] },
     { "id": "secondKingDefeated", "lines": [
-      {"speaker": "Rei Demônio", "text": "Você não sabe o que faz, [classe do protagonista]."},
+      {"speaker": "Rei Demônio", "text": "Arrrghh… Você não sabe o que faz, [classe do protagonista]."},
       {"speaker": "Protagonista", "text": "Seu terror sobre essas terras termina aqui. Tanto sofrimento, tantas vidas destruídas."},
       {"speaker": "Rei Demônio", "text": "Sim. E ainda são poucas. Se não fosse por mim…"},
       {"speaker": "Protagonista", "text": "Ainda ousa ridicularizar essas pessoas? Sua morte será um livramento para esse mundo."},
@@ -531,9 +542,11 @@
     ] },
     { "id": "secondCrownRevelation", "lines": [
       {"speaker": "", "text": "Um clarão interrompe o golpe. Quando a luz se dissipa, o Rei ainda está de pé."},
-      {"speaker": "Rei Demônio", "text": "Eu te disse. Ela… não vai me deixar ir."},
+      {"speaker": "Rei Demônio", "text": "Eu te disse, [classe do protagonista]. Ela… não vai me deixar ir."},
       {"speaker": "Protagonista", "text": "Ela?"},
-      {"speaker": "Rei Demônio", "text": "A coroa precisa de um rei. Tentamos conter seu poder, mas ela buscava um hospedeiro."},
+      {"speaker": "Rei Demônio", "text": "Sim. A coroa precisa de um rei…"},
+      {"speaker": "Protagonista", "text": "Ainda tenta me iludir com suas palavras."},
+      {"speaker": "Rei Demônio", "text": "Não, [classe do protagonista]. Uso minhas últimas forças, enquanto ainda resisto, para te alertar. Tentamos conter seu poder de diversas formas, mas não foi o suficiente. A coroa buscava um rei, um… hospedeiro."},
       {"speaker": "Protagonista", "text": "Foi o que houve aqui?"},
       {"speaker": "Rei Demônio", "text": "Muitos caíram. Você pode me matar. Irei tentar contê-la, mas não sei se será suficiente."}
     ] },
@@ -544,23 +557,23 @@
       {"speaker": "Rei Demônio", "text": "Faça o que deve ser feito, [classe do protagonista]."}
     ] },
     { "id": "secondCrownKingExecuted", "lines": [
-      {"speaker": "", "text": "O Rei se desfaz em luz. A coroa permanece suspensa."},
+      {"speaker": "Rei Demônio", "text": "Aaaaarrrrgghhhhh!!!"},
       {"speaker": "Protagonista", "text": "E agora?"},
       {"speaker": "Coroa demoníaca", "text": "Humanos… Seu mundo será meu."},
       {"speaker": "Protagonista", "text": "Você será destruída e finalmente teremos paz."},
       {"speaker": "Coroa demoníaca", "text": "Tolos. O fim de tudo já começou."},
-      {"speaker": "", "text": "Os aliados gritam e desaparecem num clarão."},
+      {"speaker": "Legião", "text": "Aarrrghhh!!"},
       {"speaker": "Protagonista", "text": "O que você está fazendo?!"},
       {"speaker": "Coroa demoníaca", "text": "Um rei… não. Há muitos para continuarem o trabalho. E você será um bom arauto."},
       {"speaker": "Protagonista", "text": "Você nunca…"}
     ] },
     { "id": "secondCrownTaken", "lines": [
-      {"speaker": "", "text": "A coroa flutua. O Rei Demônio volta à forma humana."},
+      {"speaker": "Rei Demônio", "text": "Aaaaarrrrgghhhhh!!!"},
       {"speaker": "Rei caído", "text": "Estou livre? Esse pesadelo acabou?"},
-      {"speaker": "", "text": "O protagonista se contorce e assume uma forma demoníaca."},
-      {"speaker": "Rei caído", "text": "Não… Estamos condenados."},
+      {"speaker": "Protagonista", "text": "Aarrrghhh!!"},
+      {"speaker": "Rei caído", "text": "Não… Está acontecendo… Isso não pode estar acontecendo! Estamos condenados…"},
       {"speaker": "Protagonista", "text": "Ninguém deve ter esse poder."},
-      {"speaker": "", "text": "O protagonista usa o poder da coroa contra si. Os aliados correm em sua direção."},
+      {"speaker": "Rei caído", "text": "Como?"},
       {"speaker": "Protagonista", "text": "Não serei um arauto do fim desse mundo. Ninguém mais será."},
       {"speaker": "", "text": "O protagonista desaparece numa explosão de luz."}
     ] },
@@ -568,7 +581,18 @@
       {"speaker": "Protagonista", "text": "Argh…"},
       {"speaker": "Rei Demônio", "text": "[classe do protagonista] tolo! Achou que tinha alguma chance?"},
       {"speaker": "Protagonista", "text": "Eu… não estou morto, demônio."},
-      {"speaker": "Rei Demônio", "text": "Está quase. Seus golpes não serão capazes de me derrotar. Você vai morrer nesse plano sombrio, sozinho."}
+      {"speaker": "Rei Demônio", "text": "Está quase. E o que mais pode fazer? Seus golpes não serão capazes de me derrotar. Você vai morrer nesse plano sombrio, sozinho."}
+    ] },
+    { "id": "secondKingAlone", "lines": [
+      {"speaker": "Rei Demônio", "text": "Que assim seja, [classe do protagonista]."}
+    ] },
+    { "id": "secondKingLegion", "lines": [
+      {"speaker": "Rei Demônio", "text": "Isso… Onde conseguiu isso?"},
+      {"speaker": "Protagonista", "text": "Um amigo… disse que seria útil. Talvez… estivesse certo."},
+      {"speaker": "Rei Demônio", "text": "Acha que esses seres inferiores irão te ajudar?"},
+      {"speaker": "Protagonista", "text": "Não estão mais sob seu domínio, não é?"},
+      {"speaker": "Rei Demônio", "text": "Vão todos cair e passarão a eternidade em sofrimento."},
+      {"speaker": "Protagonista", "text": "Independente do que aconteça… Juntos."}
     ] },
     { "id": "directKingIntro", "lines": [
       {"speaker": "", "text": "O chão estremece. Pedras se erguem e pequenas chamas surgem ao redor do círculo."},
@@ -577,26 +601,31 @@
     { "id": "secondDenIntro", "lines": [
       {"speaker": "Rei Demônio", "text": "Você já testou demais minha paciência, [classe do protagonista]."},
       {"speaker": "Protagonista", "text": "Mostre-se, criatura. Seu fim te aguarda."},
-      {"speaker": "Rei Demônio", "text": "Certamente será o fim de alguém nesse cômodo."}
+      {"speaker": "Rei Demônio", "text": "Certamente será o fim de alguém nesse cômodo."},
+      {"speaker": "", "text": "O Leão de pedra surge no centro do círculo."}
     ] },
     { "id": "secondAfterLion", "lines": [
       {"speaker": "Rei Demônio", "text": "Você só está piorando sua situação, [classe do protagonista]."},
       {"speaker": "Protagonista", "text": "O mesmo vale para você."},
-      {"speaker": "Rei Demônio", "text": "Sua inocência será dolorosa."}
+      {"speaker": "Rei Demônio", "text": "Sua inocência será dolorosa."},
+      {"speaker": "", "text": "O Cordeiro de pedra surge no círculo."}
     ] },
     { "id": "secondAfterLamb", "lines": [
       {"speaker": "Rei Demônio", "text": "Insiste em continuar? Já não viu o que foi feito de seu semelhante?"},
-      {"speaker": "Protagonista", "text": "Exatamente por isso, não tenho o direito de parar. Especialmente agora."}
+      {"speaker": "Protagonista", "text": "Exatamente por isso, não tenho o direito de parar. Especialmente agora."},
+      {"speaker": "", "text": "A Águia de pedra surge no centro do círculo."}
     ] },
     { "id": "secondAfterEagle", "lines": [
       {"speaker": "Rei Demônio", "text": "Está, de fato, determinado a se sacrificar, [classe do protagonista]."},
       {"speaker": "Protagonista", "text": "Desistir ou não, já não importa mais. Faça seu melhor, monstro."},
-      {"speaker": "Rei Demônio", "text": "Descanse em paz, [classe do protagonista]."}
+      {"speaker": "Rei Demônio", "text": "Descanse em paz, [classe do protagonista]."},
+      {"speaker": "", "text": "O chão estremece. Uma criatura de três cabeças toma forma no círculo."}
     ] },
     { "id": "secondAfterKing", "lines": [
       {"speaker": "Rei Demônio", "text": "Arrgghh!!"},
       {"speaker": "Protagonista", "text": "Pronto para o fim?"},
-      {"speaker": "Rei Demônio", "text": "Você fala demais, [classe do protagonista]! Se ainda acha que é capaz…"}
+      {"speaker": "Rei Demônio", "text": "Você fala demais, [classe do protagonista]! Se ainda acha que é capaz…"},
+      {"speaker": "", "text": "O Rei se ergue sobre duas pernas. As paredes e parte do chão cedem ao abismo."}
     ] },
     { "id": "secondKingWins", "lines": [
       {"speaker": "Rei Demônio", "text": "Seres patéticos. Ousaram se opor a mim."},
@@ -716,6 +745,12 @@
     { "id": "guardianAfterJust", "lines": [
       { "speaker": "Guardião", "text": "Você provou sua força, [classe do protagonista]. Seu alma é digna de avançar. Carregue contigo a força que lhe será exigida" },
       { "speaker": "Narrador", "text": "O guardião se desfaz e o caminho fica livre." }
+    ] },
+    { "id": "secondGuardianAfterJust", "lines": [
+      { "speaker": "Guardião", "text": "Você provou sua força, [classe do protagonista]. Sua alma é digna de avançar. Carregue consigo a força que lhe será exigida." },
+      { "speaker": "Guardião", "text": "Leve isso contigo. Lhe será útil no momento de necessidade." },
+      { "speaker": "Protagonista", "text": "Obrigado." },
+      { "speaker": "Narrador", "text": "O Guardião se desfaz e o caminho fica livre." }
     ] },
     {
       "id": "reunification",

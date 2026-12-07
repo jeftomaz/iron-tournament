@@ -75,6 +75,7 @@ MonoBehaviour:
   guardianMask: {fileID: 21300000, guid: 5c81bcb00fa04e6bbb6da0dfd90670bc, type: 3}
   destinyCrystal: {fileID: 3237299596270765173, guid: 8541a10fb9044ade88ecedc61088d8e9, type: 3}
   legionFragment: {fileID: -3928238146763136466, guid: a1a6d1f5c33445a0a79140d6063a9327, type: 3}
+  legionAmulet: {fileID: -3331590025101489945, guid: e72745a9463c4140bf09cef707502a0f, type: 3}
   foodPortion: {fileID: 21300000, guid: 8651e0a1022945eab0c68705d11489c3, type: 3}
   chaosSword: {fileID: 2489548639863919351, guid: 8abab70d80ca4877b2604e66004c2fab, type: 3}
   flameCloak: {fileID: 21300000, guid: c74f2d96c5704463b44cdb285a778674, type: 3}
@@ -205,6 +206,11 @@ MonoBehaviour:
   towerLambStatue: {fileID: 2519629822925619990, guid: 70b4ed9ffab8344b7b5f491bf5b872db, type: 3}
   towerEagleStatue: {fileID: 283322359133774468, guid: 005b2ef2d4d4748bda10fa1bd4957ace, type: 3}
   passageFrontal: {fileID: 21300000, guid: 5e19b9dbeb0a74f6a9156d49a0adb8d3, type: 3}
+  sacrificeLightBeam: {fileID: 21300000, guid: 95d0ab82c8824789b35c431ae4b15bc4, type: 3}
+  unionGemArt: {fileID: 7489683018675971646, guid: f36688d7ead4404ba04a8f46c6e7063d, type: 3}
+  necromancerCaptureEnergy: {fileID: 21300000, guid: f8e42f039f9a4d0d936908b273ca2d20, type: 3}
+  necromancerProjection: {fileID: -1505471383403432660, guid: 84f0e4d461f1744f4a186f3dc87c9952, type: 3}
+  necromancerSoulDrain: {fileID: -1505471383403432660, guid: 4312d2c109d0f448189b31caffc24790, type: 3}
   passageArena: {fileID: 21300000, guid: 1ade28afd1da74a5aa49028545b03f7a, type: 3}
   passageSkeletonsCombat: {fileID: -309466908340187546, guid: 1ad8d7ca575684bf29e3da179d934025, type: 3}
   passageCombat: {fileID: -231687910115045716, guid: babb949e0e6344052a161fb95a7fbcec, type: 3}
@@ -222,6 +228,8 @@ MonoBehaviour:
   capturedVampire: {fileID: 21300000, guid: b98abca342174b2588ccb9a6bc411972, type: 3}
   capturedSpecter: {fileID: 21300000, guid: 3cba2136e67846b6b4b9cc556101f95e, type: 3}
   fallenKing: {fileID: 21300000, guid: 7b573a24e4ed4b8d80fdd6e8f66669b9, type: 3}
+  warriorCrownActivation: {fileID: -8959435104959665722, guid: f228a763bd2334eb78c64df6066eec21, type: 3}
+  mageCrownActivation: {fileID: -8959435104959665722, guid: 1dbbc11535bda4016a900e3d41fcf6ad, type: 3}
   demonWarriorFinal: {fileID: 21300000, guid: 979e31aed7f64efebb9d48b8625eaad3, type: 3}
   demonMageFinal: {fileID: 21300000, guid: 5658c43f09984b00bace6289ac40e277, type: 3}
   melodyFragments:
