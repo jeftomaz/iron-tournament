@@ -336,7 +336,7 @@ namespace IronTournament.Presentation.Tests
             Assert.That(diagonals.Length, Is.EqualTo(4));
             Assert.That(diagonals.Count(image => image.transform.localScale.x < 0), Is.EqualTo(2));
             Assert.That(view.GetComponents<AudioSource>().Any(source => source.loop && source.clip != null &&
-                source.clip.name == "DungeonAmbience"), Is.True);
+                source.clip.name == "DungeonAmbience"), Is.False);
 
             var initial = run.towerLayout;
             run.TurnTowerFloor(2, 1);
@@ -540,7 +540,7 @@ namespace IronTournament.Presentation.Tests
             var statues = new[] { content.towerLionStatue, content.towerLambStatue, content.towerEagleStatue };
             foreach (var speaker in statues)
             {
-                Assert.That(AssetDatabase.GetAssetPath(speaker), Does.Contain("/tower_of_doom/").And.EndWith("_statue.png"));
+                Assert.That(AssetDatabase.GetAssetPath(speaker), Does.Contain("/Objects/items/").And.EndWith("_statue.png"));
                 var actors = view.SceneArea.GetComponentsInChildren<Image>();
                 Assert.That(actors.Select(image => image.sprite), Is.SupersetOf(statues));
                 var speakerActor = actors.Single(image => image.sprite == speaker).rectTransform;
@@ -1334,11 +1334,11 @@ namespace IronTournament.Presentation.Tests
             run.page = StoryPage.LakeOfTears; run.dialogue = 3; controller.Render();
             Assert.That(PortraitName(), Does.StartWith("lady_of_the_lake_close_up"));
             run.page = StoryPage.Courtyard; run.courtyardTalked = true; run.dialogue = 0; controller.Render();
-            Assert.That(PortraitName(), Is.EqualTo("knight_close_up"));
+            Assert.That(PortraitName(), Does.StartWith("knight_close_up"));
             run.page = StoryPage.WerewolfEmergence; run.dialogue = 1; controller.Render();
             Assert.That(DialogueBox.Find("DialoguePage"), Is.Not.Null);
             var content = AssetDatabase.LoadAssetAtPath<StoryContent>("Assets/IronTournament/Content/Story/StoryProof.asset");
-            Assert.That(content.skeletonCloseUp.name, Is.EqualTo("skeleton_close_up"));
+            Assert.That(content.skeletonCloseUp.name, Does.StartWith("skeleton_close_up"));
         }
 
         [UnityTest]

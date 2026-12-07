@@ -1312,6 +1312,7 @@ namespace IronTournament.Presentation
 
         public IEnumerator Lunge(Image actor, Image target)
         {
+            if (actor == null || target == null) return null;
             var rect = actor.rectTransform;
             var destination = target.rectTransform;
             var delta = (destination.anchorMin + destination.anchorMax - rect.anchorMin - rect.anchorMax) / 2f;
@@ -1321,15 +1322,17 @@ namespace IronTournament.Presentation
 
         public IEnumerator Lunge(Image actor, Vector2 offset, float duration)
         {
+            if (actor == null) yield break;
             var rect = actor.rectTransform;
             var origin = rect.anchoredPosition;
             for (var elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
+                if (rect == null || !rect.gameObject.activeInHierarchy) yield break;
                 var travel = 1 - Mathf.Abs(2 * elapsed / duration - 1);
                 rect.anchoredPosition = origin + offset * Mathf.SmoothStep(0, 1, travel);
                 yield return null;
             }
-            rect.anchoredPosition = origin;
+            if (rect != null && rect.gameObject.activeInHierarchy) rect.anchoredPosition = origin;
         }
 
         public Coroutine MoveActor(Graphic actor, Vector2 offset, float duration, bool falling = false, bool hideAtEnd = false,
