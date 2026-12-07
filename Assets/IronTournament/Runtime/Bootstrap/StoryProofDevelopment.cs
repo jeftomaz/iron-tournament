@@ -232,7 +232,7 @@ namespace IronTournament.Bootstrap
             var street = isometricArea == IsometricVillageScene.Area.Street;
             var bedroom = isometricArea == IsometricVillageScene.Area.Bedroom;
             var inside = !arrival && !street;
-            view.SetAmbience(inside ? null : "WindAmbience");
+            view.SetAmbience("DammedVillage");
             var title = arrival ? "Trilha da entrada" : street ? "Rua da vila" : $"Casa {isometricHouse + 1} · {(bedroom ? "Quarto" : "Sala")}";
             view.Draw(null, title, "", notice: "Vila Maldita · Desenvolvimento");
             view.SetExplorationObjective(arrival ? "Siga pela trilha até a vila." : street

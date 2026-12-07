@@ -157,6 +157,8 @@ namespace IronTournament.Content.Tests
             Assert.That(story.Script.vampireDiary, Is.Not.Empty);
             Assert.That(story.Script.joanaLetter, Is.Not.Empty);
             Assert.That(story.reunionChamber, Is.Not.Null);
+            Assert.That(story.guardianMask, Is.Not.Null);
+            Assert.That(story.projectionCloseUp, Is.Not.Null);
             Assert.That(story.ripostePoses, Has.All.Not.Null);
             Assert.That(story.Art(CombatantId.Warrior, CombatantArtVariant.Legendary)?.idle, Has.All.Not.Null);
             Assert.That(story.Art(CombatantId.Mage, CombatantArtVariant.Legendary)?.idle, Has.All.Not.Null);

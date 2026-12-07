@@ -57,7 +57,7 @@ namespace IronTournament.Core
             var attack = ScaleAttack(attacker, heroAttackPercent);
             var damage = story ? StoryDamage(attack, target.Defense, penetration)
                 : Math.Max(0, attack - (int)((long)target.Defense * (100 - penetration) / 100));
-            var critical = canCrit && Roll(random, attacker.CriticalChancePercent);
+            var critical = canCrit && Roll(random, attacker.EffectiveCriticalChance);
             return new AttackOutcome(critical ? (int)Math.Min(int.MaxValue, (long)damage * CriticalMultiplier) : damage, critical, false);
         }
 
@@ -78,7 +78,7 @@ namespace IronTournament.Core
         {
             var isPiercing = !story && Roll(random, PiercingChancePercent);
             var damage = story ? StoryDamage(attack, target.Defense, 0) : isPiercing ? attack : Mitigate(attack, target);
-            var isCritical = Roll(random, attacker.CriticalChancePercent);
+            var isCritical = Roll(random, attacker.EffectiveCriticalChance);
             var total = isCritical ? Math.Min(int.MaxValue, (long)damage * CriticalMultiplier) : damage;
             return new AttackOutcome((int)total, isCritical, isPiercing);
         }

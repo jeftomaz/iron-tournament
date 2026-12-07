@@ -135,6 +135,8 @@ namespace IronTournament.Core
         public CombatantId Actor { get; }
     }
 
+    public sealed class KingConfrontationEvent : BattleEvent { }
+
     public sealed class BattleEndedEvent : BattleEvent
     {
         public BattleEndedEvent(BattlePhase result)

@@ -21,4 +21,4 @@ MonoBehaviour:
     defense: 10
   abilities:
   - {fileID: 11400000, guid: d9800e89631625a448a01de68c5f263b, type: 2}
-  portrait: {fileID: -8664095841575203199, guid: 411b868e44e2b41ea9dbeaba1056fc7a, type: 3}
+  portrait: {fileID: -2097619832946416524, guid: 9cfcdf277635f4f92a19d1a39ec0606d, type: 3}

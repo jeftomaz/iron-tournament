@@ -52,14 +52,16 @@ namespace IronTournament.Bootstrap
             "Cavaleiro" => content.knightCloseUp,
             "Dama do lago" => content.lakeLadyCloseUp,
             "Fantasma" => content.mediumSpecterCloseUp,
+            "Espectro Menor" => content.lesserSpecterCloseUp,
             "Espectro Maior" => content.greaterSpecterCloseUp,
-            "Devorador" => run.secondCampaign ? content.devourerAcidCloseUp : content.devourerCloseUp,
+            "Devorador" => run.secondCampaign && run.previousDevourerPoisoned ? content.devourerAcidCloseUp : content.devourerCloseUp,
             "Projeção Mortal" => content.projectionCloseUp,
             "Leão" => content.lionCloseUp,
             "Cordeiro" => content.lambCloseUp,
             "Águia" => content.eagleCloseUp,
             "Rei Demônio" when run.page == StoryPage.FinaleDialogue || run.page == StoryPage.FinaleIntro && run.finaleStage >= 5
-                => run.finaleStage == 6 ? content.kingFinalCloseUp : content.kingCloseUp,
+                => run.finaleStage == 6 && (run.secondCampaign || run.page == StoryPage.FinaleDialogue)
+                    ? content.kingFinalCloseUp : content.kingCloseUp,
             _ => null
         };
         private static Sprite Pose(Sprite[] sprites, int index, Sprite fallback) =>
@@ -86,7 +88,7 @@ namespace IronTournament.Bootstrap
             StoryPage.Battle or StoryPage.SkeletonBattle or StoryPage.KnightBattle or StoryPage.WerewolfBattle
                 or StoryPage.GreaterSpecterBattle or StoryPage.SerpentariumBattle or StoryPage.DevourerBattle
                 or StoryPage.GuardianBattle or StoryPage.VampireBattle or StoryPage.FinaleBattle => true,
-            _ => run.shadowDepths == ShadowDepthsStage.KrakenBattle
+            _ => run.shadowDepths == ShadowDepthsStage.KrakenBattle || run.secondPrison == SecondPrisonStage.Battle
         });
 
         private string InventoryStats
@@ -98,7 +100,12 @@ namespace IronTournament.Bootstrap
                     var hero = battle.State.Hero;
                     return $"HP: {hero.CurrentHealth} · ATQ: {hero.Stats.Attack} · DEF: {hero.Defense}";
                 }
-                if (run.shadowDepths != ShadowDepthsStage.None)
+                if (run.secondPrison != SecondPrisonStage.None && run.page < StoryPage.PassageIntro)
+                {
+                    var hero = run.guardianDefeated ? GuardianVictoryHero : SecondPrisonHero;
+                    return $"HP: {hero.CurrentHealth} · ATQ: {hero.Stats.Attack} · DEF: {hero.Defense}";
+                }
+                if (run.shadowDepths != ShadowDepthsStage.None && run.page < StoryPage.PassageIntro)
                 {
                     var hero = SpecterVictoryHero;
                     var stats = $"HP: {hero.CurrentHealth} · ATQ: {hero.Stats.Attack} · DEF: {hero.Defense}";
@@ -106,7 +113,7 @@ namespace IronTournament.Bootstrap
                 }
                 if (run.page >= StoryPage.PassageIntro || run.primordialReward != ItemId.None)
                 {
-                    var hero = run.primordialReward != ItemId.None ? VampireVictoryHero : RestoreFinaleHero(run);
+                    var hero = run.page >= StoryPage.PassageIntro ? RestoreFinaleHero(run) : VampireVictoryHero;
                     return $"HP: {hero.CurrentHealth} · ATQ: {hero.Stats.Attack} · DEF: {hero.Defense}";
                 }
                 if (run.reward == ItemId.None)
@@ -170,6 +177,11 @@ namespace IronTournament.Bootstrap
                 StoryEncounter.RestoreDevourerVictory(saved, ContentMapper.BuildCombatant(saved.hero == CombatantId.Warrior ? content.warrior : content.mage, story: true), first, skeleton);
             if (saved.vampireDefeated)
                 StoryEncounter.RestoreVampireVictory(saved, ContentMapper.BuildCombatant(saved.hero == CombatantId.Warrior ? content.warrior : content.mage, story: true), first, skeleton, knight, hall);
+            else if (saved.vampireAppeared)
+                StoryEncounter.RestoreVampireEntry(saved, ContentMapper.BuildCombatant(saved.hero == CombatantId.Warrior ? content.warrior : content.mage, story: true), first, skeleton, knight, hall);
+            if (saved.secondPrison != SecondPrisonStage.None)
+                StoryEncounter.RestoreSecondPrisonHero(saved, ContentMapper.BuildCombatant(saved.hero == CombatantId.Warrior
+                    ? content.warrior : content.mage, story: true), first, skeleton, knight, hall);
             if (saved.guardianDefeated)
                 StoryEncounter.RestoreGuardianVictory(saved, ContentMapper.BuildCombatant(saved.hero == CombatantId.Warrior ? content.warrior : content.mage, story: true), first, skeleton, knight, hall);
             if (saved.page >= StoryPage.PassageIntro) RestoreFinaleHero(saved);
@@ -186,10 +198,10 @@ namespace IronTournament.Bootstrap
         private void Go(StoryPage page) { run.page = page; run.dialogue = 0; Save(); Render(); }
         private void Home()
         {
-            view.SetAmbience(null);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (developmentRun) { ShowDevelopment(); return; }
 #endif
+            view.SetAmbience("MainTheme");
             atHome = true;
             inventoryReturn = null;
             resizeScreen = Home;
@@ -200,7 +212,7 @@ namespace IronTournament.Bootstrap
                 view.Choice("Continuar", () => { run = saved; atHome = false; battle = null; if (run.page == StoryPage.Battle) StartBattle(); else if (run.page == StoryPage.SkeletonBattle) StartSkeletonBattle(); else Render(); }, 0, 2);
                 view.Choice("Nova jornada", ConfirmNew, 1, 2, StoryButtonStyle.Secondary);
             }
-            else if (saved != null && saved.finaleWon)
+            else if (saved != null && saved.FirstCampaignCompleted)
             {
                 view.Choice("Continuar campanha", () => Begin(OtherProtagonist(saved.hero), Environment.TickCount), 0, 2);
                 view.Choice("Escolher protagonista", Selection, 1, 2, StoryButtonStyle.Secondary);
@@ -213,6 +225,7 @@ namespace IronTournament.Bootstrap
 
         private void ConfirmNew()
         {
+            view.SetAmbience(null);
             resizeScreen = ConfirmNew;
             view.Draw(content.distantVillage, "Nova jornada", "Deseja iniciar outra jornada? A partida salva será substituída ao confirmar a classe.", showChapter: false);
             view.Choice("Escolher classe", Selection, 0, 2); view.Choice("Voltar", Home, 1, 2, StoryButtonStyle.Secondary);
@@ -220,6 +233,7 @@ namespace IronTournament.Bootstrap
 
         private void Selection()
         {
+            view.SetAmbience(null);
             resizeScreen = Selection;
             view.Draw(null, "Escolha seu protagonista", "", showChapter: false, showContext: false);
             view.ClassPlates();
@@ -263,11 +277,12 @@ namespace IronTournament.Bootstrap
             view.OpenDevelopment = null;
 #endif
             completedCampaign.TryLoad(out var completed);
-            if (saves.TryLoad(out var latest) && !latest.secondCampaign && latest.finaleWon && latest.finaleClosed)
+            if (saves.TryLoad(out var latest) && latest.FirstCampaignCompleted && latest.finaleClosed)
             {
                 completed = latest;
                 completedCampaign.Save(latest);
             }
+            if (latest is { secondCampaign: true, finaleClosed: true, finaleWon: false }) completed = null;
             BeginRun(StoryRun.CreateFromCompletion(hero, seed, completed), save: true);
         }
 
@@ -294,16 +309,7 @@ namespace IronTournament.Bootstrap
             if (view == null || busy) return;
             if (atHome) { Home(); return; }
             resizeScreen = null;
-            view.SetAmbience(run.page switch
-            {
-                >= StoryPage.CatacombsEntrance and < StoryPage.TowerEntrance or
-                    StoryPage.Anteroom or StoryPage.CarnalHall or StoryPage.Cauldron or
-                    StoryPage.WerewolfEmergence or StoryPage.WerewolfBattle or StoryPage.WerewolfReward or
-                    >= StoryPage.TowerEntrance and < StoryPage.FinaleDialogue => "DungeonAmbience",
-                >= StoryPage.ColdForest and <= StoryPage.WanderersStairs or
-                    StoryPage.Arrival or StoryPage.Village or StoryPage.Approach => "WindAmbience",
-                _ => null
-            });
+            view.SetAmbience(CampaignTrack());
             if (run.secondCampaign && RenderSecondCampaign()) return;
             switch (run.page)
             {
@@ -328,7 +334,8 @@ namespace IronTournament.Bootstrap
                 case StoryPage.House: House(); break;
                 case StoryPage.Approach:
                     Draw(content.forestPath, "Entre as árvores"); view.Actor(HeroPoses[1], .50f, .06f, .30f);
-                    view.Text("Floresta alagada", run.secondCampaign || run.Fate != ChildFate.Saved ? "Grunhidos ecoam entre as árvores." : "Os gritos vêm de um trecho alagado da floresta.");
+                    if (!run.secondCampaign || run.previousChildSaved)
+                        view.Text("Floresta alagada", run.secondCampaign || run.Fate != ChildFate.Saved ? "Grunhidos ecoam entre as árvores." : "Os gritos vêm de um trecho alagado da floresta.");
                     view.Choice("Avançar", () => Go(StoryPage.Rescue)); break;
                 case StoryPage.Rescue: Dialogue("rescue" + Branch, BackgroundForEncounter, "A Vila Maldita", StartBattle, true); break;
                 case StoryPage.Battle: if (battle == null) StartBattle(); else BattleScreen(); break;
@@ -364,6 +371,7 @@ namespace IronTournament.Bootstrap
                     view.Text("A jornada", "O protagonista avança entre a floresta.");
                     view.Choice("Continuar", () => Go(StoryPage.Finished)); break;
                 case StoryPage.Finished:
+                    if (run.secondCampaign) { Go(StoryPage.ColdForest); break; }
                     Draw(content.forestPath, "Fim do primeiro encontro");
                     view.Text("A jornada continua", "O protagonista segue pela floresta.");
                     view.Choice("Continuar", () => Go(StoryPage.ColdForest), 0, 2);
@@ -461,7 +469,11 @@ namespace IronTournament.Bootstrap
                     Dialogue("devourerAfter", content.prisonScenes[gateIntact ? 1 : 10], "O Devorador caiu",
                         () => { run.ReturnToPrisonAfterDevourer(); battle = null; Save(); Render(); }); break;
                 case StoryPage.ReunificationEntrance:
-                    Dialogue("reunification", content.reunionChamber, "O caminho reunificado", () => { run.EnterTreasureRoom(); Save(); Render(); }); break;
+                    Dialogue("reunification", content.reunionChamber, "O caminho reunificado", () =>
+                    {
+                        if (run.secondCampaign) EnterRelicChamber();
+                        else StartCoroutine(OpenReunificationDoor());
+                    }); break;
                 case StoryPage.TreasureEntrance:
                     Dialogue("treasureEntrance", content.treasureScenes[run.dialogue == 0 ? 0 : 1], "Câmara das Relíquias",
                         () => { run.BeginGuardianQuestions(); Save(); Render(); }); break;
@@ -469,13 +481,12 @@ namespace IronTournament.Bootstrap
                 case StoryPage.GuardianJudgment:
                     var disposition = run.GuardianPath();
                     Dialogue(disposition == GuardianDisposition.Pragmatic ? "guardianPragmatic" : disposition == GuardianDisposition.Just ? "guardianJust" : "guardianDisciplined",
-                        content.treasureScenes[1], "O Guardião do Tesouro", disposition == GuardianDisposition.Pragmatic
-                            ? (Action)(() => { run.AcceptGuardianPassage(); Save(); Render(); }) : StartGuardianBattle); break;
+                        content.treasureScenes[1], "O Guardião do Tesouro", FinishGuardianScene); break;
                 case StoryPage.GuardianBattle:
                     if (battle == null || battle.State.Opponent.Id != CombatantId.TreasureGuardian) StartGuardianBattle(); else BattleScreen(); break;
                 case StoryPage.GuardianAfter:
                     Dialogue(run.GuardianPath() == GuardianDisposition.Just ? "guardianAfterJust" : "guardianAfterDisciplined",
-                        content.treasureScenes[1], "O Guardião do Tesouro", () => { run.FinishGuardianDialogue(); battle = null; Save(); Render(); }); break;
+                        content.treasureScenes[1], "O Guardião do Tesouro", FinishGuardianScene); break;
                 case StoryPage.TreasureExplore: TreasureExplore(); break;
                 case StoryPage.TreasureFinished:
                     Draw(content.treasureScenes[4], "A escadaria");
@@ -540,14 +551,44 @@ namespace IronTournament.Bootstrap
             : run.page == StoryPage.BridgeCage ? content.cageInterior
             : run.page == StoryPage.Bridge || run.page == StoryPage.BridgeFall ? content.bridge
             : run.page == StoryPage.Anteroom ? content.anteroom
+            : run.page == StoryPage.ColdForest ? content.coldForest
             : run.page == StoryPage.CarnalHall || run.page == StoryPage.Cauldron || run.page == StoryPage.WerewolfReward ? content.cauldrons
             : (int)run.page >= (int)StoryPage.Graveyard ? content.skeletonGraveyard : BackgroundForEncounter;
+        private string CampaignTrack()
+        {
+            if (run.villageMeeting == VillageMeeting.Reunion) return "ChildTheme";
+            if (run.secondPrison is > SecondPrisonStage.None and < SecondPrisonStage.Departed ||
+                run.secondPrison == SecondPrisonStage.None && run.shadowDepths != ShadowDepthsStage.None)
+                return "TheVerticalPrison";
+
+            return run.page switch
+            {
+                StoryPage.Arrival or StoryPage.Village or StoryPage.House => "DammedVillage",
+                StoryPage.BridgeFall when run.dialogue > 0 => "TheLake",
+                >= StoryPage.LakeOfTears and <= StoryPage.GreaterSpecterAfter => "TheLake",
+                StoryPage.Approach or StoryPage.Rescue or StoryPage.Battle or StoryPage.AfterBattle or
+                    StoryPage.Food or StoryPage.LootLead or StoryPage.Burial or StoryPage.Reward or StoryPage.Farewell or
+                    StoryPage.Exit or StoryPage.Finished or >= StoryPage.ColdForest and <= StoryPage.WerewolfEmergence or
+                    >= StoryPage.LibraryEntrance and <= StoryPage.AnteroomAfterLibrary => "BoneForest",
+                >= StoryPage.CatacombsEntrance and <= StoryPage.MindMaze or StoryPage.SerpentariumEntrance or
+                    StoryPage.SerpentariumBattle or StoryPage.SerpentariumAfter => "CavesOfDispair",
+                StoryPage.SoulsPrisonEntrance or >= StoryPage.SoulsPrison and <= StoryPage.DevourerAfter or
+                    >= StoryPage.TreasureEntrance and <= StoryPage.TreasureFinished => "TheVerticalPrison",
+                StoryPage.PassageThreat when run.necromancerSacrifice == NecromancerSacrifice.Hero => "Rebirth",
+                StoryPage.PassageIntro or StoryPage.PassageThreat or StoryPage.PassageVictory => "TheOtherSide",
+                StoryPage.FinaleBattle when run.finaleStage < 2 => "TheOtherSide",
+                >= StoryPage.DeathDenAnteroom and <= StoryPage.FinaleDialogue => "TheDemonKing",
+                _ => null
+            };
+        }
+
         private void Draw(Sprite image, string title, bool combat = false)
         {
+            view.SetAmbience(CampaignTrack());
             var mazeExit = run.page == StoryPage.SerpentariumEntrance || run.page == StoryPage.SoulsPrisonEntrance;
             var announcement = notice ?? (mazeExit && mazeAcidDamage > 0 ? $"Ácido: -{mazeAcidDamage} HP" : null);
             view.Draw(image, title, "", view.Portrait || combat ? "" : Hero.DisplayName + "\n" + InventoryStats, chapter:
-                    run.shadowDepths != ShadowDepthsStage.None ? 7 :
+                    run.shadowDepths != ShadowDepthsStage.None && run.secondPrison != SecondPrisonStage.Departed ? 7 :
                     run.page >= StoryPage.DeathDenChapter && run.finaleStage >= 2 && run.page != StoryPage.PassageVictory ? 6 :
                     run.page >= StoryPage.PassageIntro ? 5 :
                     run.page == StoryPage.ReunificationEntrance || run.page == StoryPage.TreasureEntrance ||
@@ -558,7 +599,7 @@ namespace IronTournament.Bootstrap
                     run.page == StoryPage.Cauldron || run.page == StoryPage.WerewolfBattle || run.page == StoryPage.WerewolfReward || run.page == StoryPage.WerewolfEmergence ? 4 :
                     run.page >= StoryPage.CatacombsEntrance ? 3 :
                     run.page >= StoryPage.Bridge || run.page == StoryPage.SkeletonFinished && run.dialogue > 0 ? 2 : 1, notice: announcement,
-                openInventory: inventoryReturn == null ? (Action)OpenInventory : null, combat: combat, page: run.page);
+                openInventory: inventoryReturn == null && !busy ? (Action)OpenInventory : null, combat: combat, page: run.page);
             if (image == content.swamp && ((run.secondCampaign && !run.previousChildSaved) ||
                 (run.page == StoryPage.Burial || run.page == StoryPage.Reward) &&
                 (run.Fate == ChildFate.Dying || run.Fate == ChildFate.Dead)))
@@ -573,12 +614,13 @@ namespace IronTournament.Bootstrap
             if (cinematic) view.ChapterCard(null);
             else Draw(background, title);
             if (actors) EncounterActors();
-            if (run.page >= StoryPage.PassageIntro) DrawFinaleDialogue(id, lines[run.dialogue].speaker);
-            if (id.StartsWith("second", StringComparison.Ordinal)) DrawSecondCampaignActors(id);
-            if ((id == "treasureEntrance" && run.dialogue != 0) || id is "guardianPragmatic" or "guardianJust" or "guardianDisciplined")
+            if (run.page >= StoryPage.PassageIntro) DrawFinaleDialogue(id, lines[run.dialogue - dialogueOffset].speaker);
+            if (id.StartsWith("second", StringComparison.Ordinal) || run.secondCampaign && id is ("libraryEntrance" or "libraryExit"))
+                DrawSecondCampaignActors(id);
+            if ((id == "treasureEntrance" && run.dialogue != 0) ||
+                (id == "guardianPragmatic" && run.dialogue < lines.Length - 1) ||
+                id is "guardianJust" or "guardianDisciplined")
                 DrawGuardianMask();
-            if (id == "secondSpecterSoup" && run.dialogue >= 2)
-                view.Actor(content.destinyCrystal, .50f, .43f, .13f);
             if (id == "courtyardIntro")
             {
                 view.Actor(HeroPoses[1], .29f, .20f, .15f);
@@ -604,7 +646,11 @@ namespace IronTournament.Bootstrap
                     view.Actor(content.hallCreature, .70f, .37f, .14f);
                 }
             }
-            if (id == "reunification" && run.dialogue >= 2 && run.dialogue < lines.Length - 1) view.StatueGlow(.81f, .77f);
+            if (id == "reunification")
+            {
+                DrawReunificationHero();
+                if (run.dialogue > 0 && run.dialogue < lines.Length - 1) view.StatueGlow(.81f, .77f);
+            }
             if (id == "bridgeFall") BridgeFallActors();
             if (id == "lakeOfTears" && run.dialogue < lines.Length - 1)
             {
@@ -645,7 +691,12 @@ namespace IronTournament.Bootstrap
             if (guardianDialogue)
             {
                 var sprite = Pose(content.Art(CombatantId.TreasureGuardian)?.hurt, 1, content.treasureGuardian.Portrait);
-                EncounterFraming(CombatantId.TreasureGuardian, HeroPoses[2], sprite, combat: false);
+                if (run.secondCampaign) EncounterFraming(CombatantId.TreasureGuardian, HeroPoses[2], sprite, combat: false);
+                else
+                {
+                    view.Actor(HeroPoses[2], .24f, .17f, .22f);
+                    view.Actor(sprite, .50f, .40f, .34f);
+                }
             }
             var vampireDialogue = id == "vampireIntro" && run.dialogue >= 2 || id == "vampireAfter";
             if (vampireDialogue)
@@ -657,27 +708,30 @@ namespace IronTournament.Bootstrap
             }
             if (id is "devourerIntro" or "devourerLastLine") PrisonOverviewActors(showDevourer: true);
             var line = lines[run.dialogue - dialogueOffset];
+            var lakeLadyVoice = line.speaker == "Dama do lago" && id is ("secondShadowTunnel" or "secondCemetery" or "secondKraken");
             view.Text(line.speaker == "Protagonista" ? Hero.DisplayName : line.speaker,
                 line.text.Replace("[classe do protagonista]", Hero.DisplayName)
                     .Replace("[classe anterior]", run.hero == CombatantId.Warrior ? "mago" : "guerreiro")
                     .Replace("[resposta a Charles]", run.villageVampireMet ? "Entendo. Pode me acompanhar?" : "Fique aqui. Estará seguro.")
                     .Replace("*coff*", "coff"), true,
-                cinematic, closeUp: CloseUp(id == "devourerAfter" && run.dialogue == lines.Length - 1 ? "Devorador" : line.speaker));
+                cinematic, closeUp: lakeLadyVoice ? null : CloseUp(id == "devourerAfter" && run.dialogue == lines.Length - 1 ? "Devorador" : line.speaker));
             view.Choice("Continuar", () => { if (view.AdvanceText()) return; run.dialogue++; Save(); Render(); });
             if (id == "devourerAfter") DevourerAfterActors();
         }
 
-        private void BridgeFallActors(Sprite pursuer = null)
+        private void BridgeFallActors(Sprite pursuer = null, bool towardCourtyard = false)
         {
             var falling = Pose(HeroArt?.falling, run.dialogue == 0 ? 1 : 0, HeroPoses[1]);
             if (run.dialogue == 0)
             {
                 var armor = pursuer != null;
-                var attacker = view.Actor(pursuer ?? content.primordialBat, armor ? .74f : .71f, armor ? .38f : .45f, armor ? .20f : .18f);
-                var hero = view.Actor(falling, armor ? .57f : .46f, armor ? .26f : .36f, .14f);
-                view.MoveActor(attacker, armor ? new Vector2(-.16f, -.09f) : new Vector2(-.25f, -.07f), .34f,
-                    onArrival: () => view.MoveActor(hero, armor ? new Vector2(-.41f, -.18f) : new Vector2(-.24f, -.21f),
-                        .68f, falling: true));
+                var attacker = view.Actor(pursuer ?? content.primordialBat, .71f, armor ? .57f : .45f, armor ? .17f : .18f);
+                var hero = view.Actor(falling, armor ? .57f : .46f, armor ? .32f : .36f, .14f);
+                var throwOffset = towardCourtyard ? new Vector2(.19f, .29f) :
+                    armor ? new Vector2(-.43f, -.19f) : new Vector2(-.24f, -.21f);
+                view.MoveActor(attacker, armor ? new Vector2(-.08f, -.21f) : new Vector2(-.25f, -.07f), .34f,
+                    onArrival: () => view.MoveActor(hero, throwOffset, .68f, falling: true,
+                        hideAtEnd: towardCourtyard, endScale: towardCourtyard ? .47f : 1f));
             }
             else
             {
@@ -850,9 +904,28 @@ namespace IronTournament.Bootstrap
             { if (has) entries.Add((name, description, status, actionLabel, action)); }
             if (inventoryCategory == 0)
             {
+                var battleHero = HasActiveBattle ? battle.State.Hero : null;
+                var potions = StoryEncounter.LootHealingCount(run, ItemId.HealingPotion, battleHero);
+                var elixirs = StoryEncounter.LootHealingCount(run, ItemId.LifeElixir, battleHero);
+                var explorationHero = battleHero == null && StoryEncounter.CanUseLootHealing(run) ? LootHealingHero() : null;
+                var healingActions = battleHero != null && CanUseBattleInventoryAction() ? battle.AvailableActions : null;
+                var canHealOutside = explorationHero != null && !explorationHero.IsDefeated &&
+                    explorationHero.CurrentHealth < explorationHero.Stats.MaximumHealth;
+                AddLootHealing(ItemId.HealingPotion, potions, AbilityId.UseHealingPotion);
+                AddLootHealing(ItemId.LifeElixir, elixirs, AbilityId.UseLifeElixir);
+                void AddLootHealing(ItemId item, int count, AbilityId ability)
+                {
+                    var usable = canHealOutside || healingActions?.Contains(ability) == true;
+                    var detail = LootHealingDescription(item) + (battleHero != null ? " Usa o turno." : "");
+                    Add(count > 0, LootHealingName(item), detail, $"x{count}", usable ? "Usar" : null,
+                        usable ? () => UseLootHealingFromInventory(item, ability) : null);
+                }
                 Add(run.food, "Porção de comida", "Sopa de legumes.");
-                Add(run.healingPotion || run.HasShadowCrystal(1) && !run.shadowPotionUsed, "Poção de cura", "Recupera 40 HP quando pode ser usada.", actionLabel: "Usar", action: UseInventoryPotion);
+                Add(run.healingPotion, "Poção das Catacumbas", "Recupera 40 HP quando pode ser usada.", actionLabel: "Usar", action: UseInventoryPotion);
                 Add(run.crystal, "Cristal do Destino", "Um cristal recebido durante a jornada.");
+                var melodyClues = Enumerable.Range(1, 6).Where(run.HasMelodyFragment)
+                    .Select(fragment => $"{fragment}. {MelodyFragmentNotes[fragment - 1]}").ToArray();
+                Add(melodyClues.Length > 0, "Pergaminho da Melodia Anciã", string.Join("\n", melodyClues), $"{melodyClues.Length}/6");
                 if (run.SalvationFragments > 0)
                 {
                     var sources = run.LegionFragmentSources.Select(LegionFragmentName);
@@ -860,10 +933,11 @@ namespace IronTournament.Bootstrap
                     Add(true, "Amuleto da Legião", "Fragmentos reunidos\n" +
                         string.Join("\n", sources), status);
                 }
-                if (run.legionAllies != LegionAlly.None)
+                Add(run.unionGem, "Gema da União", "Permite convocar aliados com o Amuleto da Legião.");
+                if (run.AvailableLegionAllies != LegionAlly.None)
                 {
                     var allies = Enum.GetValues(typeof(LegionAlly)).Cast<LegionAlly>()
-                        .Where(ally => ally != LegionAlly.None && (run.legionAllies & ally) != 0)
+                        .Where(ally => ally != LegionAlly.None && (run.AvailableLegionAllies & ally) != 0)
                         .Select(ally =>
                         {
                             var profile = StoryEncounter.LegionAllyProfile(ally);
@@ -879,8 +953,8 @@ namespace IronTournament.Bootstrap
                 Add(run.goldKey, "Chave Áurea", "Uma chave encontrada durante a jornada.");
                 Add(run.greenKey, "Chave Virente", "Uma chave encontrada durante a jornada.");
                 Add(run.ebonyKey, "Chave Ébano", "Uma chave encontrada durante a jornada.");
-                Add(run.whiteKey || run.HasShadowCrystal(2), "Chave Alva", "Uma chave encontrada durante a jornada.");
-                Add(run.indigoKey || run.HasShadowCrystal(5), "Chave Índigo", "Uma chave encontrada durante a jornada.");
+                Add(run.whiteKey || run.secondCampaign && run.HasSecondPrisonKey && !run.secondPrisonReleased, "Chave Alva", "Uma chave encontrada durante a jornada.");
+                Add(run.indigoKey || run.HasShadowCrystal(5) && run.secondPrisonIndigoCell == 0, "Chave Índigo", "Uma chave encontrada durante a jornada.");
                 Add(run.HasShadowCrystal(4), "Sino de bronze", "Um pequeno sino de bronze.");
                 Add(run.flint, "Pederneira e metal", "Instrumentos para acender fogo.");
                 Add(run.woodenStake, "Estaca de madeira", "Uma estaca encontrada no salão.");
@@ -925,6 +999,11 @@ namespace IronTournament.Bootstrap
             if (HasActiveBattle) return (battle.State.Hero.HopeScrolls, battle.State.Hero.GuardianHorns);
             if (run.page >= StoryPage.PassageIntro) return (run.finaleScrolls, run.finaleHorns);
             if (run.guardianDefeated) return (run.guardianScrolls, run.guardianHorns);
+            if (run.secondPrison != SecondPrisonStage.None)
+            {
+                var hero = SecondPrisonHero;
+                return (hero.HopeScrolls, hero.GuardianHorns);
+            }
             if (run.primordialReward != ItemId.None)
             {
                 var hero = VampireVictoryHero;
@@ -947,12 +1026,58 @@ namespace IronTournament.Bootstrap
             else Message("Poção de cura", "A poção não pode ser usada agora.", InventoryScreen);
         }
 
+        private bool CanUseBattleInventoryAction() =>
+            !battle.State.KingConfrontation || shownKingConfrontation == battle &&
+                kingConfrontationLine >= content.Dialogue("secondKingConfrontation").Length;
+
+        private CombatantState LootHealingHero()
+        {
+            if (run.page >= StoryPage.PassageIntro) return RestoreFinaleHero(run);
+            if (run.guardianDefeated) return GuardianVictoryHero;
+            if (run.secondPrison != SecondPrisonStage.None) return SecondPrisonHero;
+            if (run.vampireDefeated) return VampireVictoryHero;
+            if (run.vampireAppeared)
+                return StoryEncounter.RestoreVampireEntry(run, HeroConfiguration, Encounter, SkeletonEncounter, KnightEncounter, WerewolfEncounter);
+            if (run.devourerDefeated) return DevourerVictoryHero;
+            if (run.serpentDefeated) return SerpentVictoryHero;
+            if (run.mazeStarted) return StoryEncounter.RestoreMazeHero(run, HeroConfiguration, Encounter, SkeletonEncounter);
+            if (run.specterDefeated) return SpecterVictoryHero;
+            if (run.werewolfDefeated)
+                return StoryEncounter.RestoreWerewolfVictory(run, HeroConfiguration, Encounter, SkeletonEncounter, KnightEncounter, WerewolfEncounter);
+            if (run.knightDefeated)
+                return StoryEncounter.RestoreKnightVictory(run, HeroConfiguration, Encounter, SkeletonEncounter, KnightEncounter);
+            return StoryEncounter.RestoreEarlyInventoryHero(run, HeroConfiguration, Encounter, SkeletonEncounter);
+        }
+
+        private void UseLootHealingFromInventory(ItemId item, AbilityId ability)
+        {
+            if (busy || inventoryReturn == null) return;
+            if (HasActiveBattle)
+            {
+                if (!CanUseBattleInventoryAction() || !battle.AvailableActions.Contains(ability)) return;
+                ReturnFromInventory();
+                SubmitBattle(ability);
+                return;
+            }
+            if (!StoryEncounter.CanUseLootHealing(run)) return;
+            var healed = StoryEncounter.UseLootHealing(run, LootHealingHero(), item);
+            if (healed == 0) return;
+            Save();
+            ReturnFromInventory();
+            view.PlaySound("Heal");
+            view.ShowGain(LootHealingName(item), HealingDetail(healed));
+        }
+
         private void Bestiary()
         {
             var current = battle?.State.Opponent.Id ?? CombatantId.None;
             bool Known(CombatantId id, bool encountered) => encountered || current == id;
             var entries = new List<string>();
-            if (run.secondCampaign)
+            if (run.secondCampaign && run.villageReunited && run.bestiary)
+            {
+                entries.AddRange(content.Script.secondBestiary.Select(entry => entry.title + "\n" + entry.text));
+            }
+            else if (run.secondCampaign)
             {
                 var known = new HashSet<string> { current.ToString() };
                 void Record(CombatantId id, bool encountered)
@@ -968,6 +1093,9 @@ namespace IronTournament.Bootstrap
                 Record(run.LibraryOpponent, run.vampireDefeated);
                 Record(CombatantId.Vampire, run.villageVampireMet);
                 Record(CombatantId.CrystalKraken, run.shadowDepths == ShadowDepthsStage.Bridge);
+                Record(CombatantId.HumanDevourer, run.secondPrisonDevourerDefeated);
+                Record(CombatantId.TreasureGuardian, run.guardianResolved);
+                Record(CombatantId.Necromancer, run.necromancerFirstDefeated);
                 entries.AddRange(content.Script.secondBestiary.Where(entry => known.Contains(entry.id))
                     .Select(entry => entry.title + "\n" + entry.text));
             }
@@ -986,6 +1114,10 @@ namespace IronTournament.Bootstrap
                 if (Known(CombatantId.TreasureGuardian, run.guardianDefeated))
                     entries.Add(Entry(TreasureGuardian));
             }
+            if (run.page >= StoryPage.FinaleIntro && run.finaleStage >= 5)
+                entries.Add("REI DEMÔNIO · FORMA 1\nLança Demoníaca atravessa a defesa. Espelho Maligno reflete de 50% a 75% do golpe.");
+            if (run.page >= StoryPage.FinaleIntro && run.finaleStage == 6)
+                entries.Add("REI DEMÔNIO · FORMA 2\nAprende ataques repetidos com Reflexo da Morte. Restrição Real suprime um equipamento e Absorção Vital drena HP.");
             Message("Bestiário", entries.Count == 0 ? "Nenhuma criatura registrada." : string.Join("\n\n", entries), InventoryScreen);
 
             static string Entry(CombatantConfiguration combatant, string description = "")
@@ -1051,13 +1183,15 @@ namespace IronTournament.Bootstrap
         private void Bridge()
         {
             Draw(content.bridge, "Ponte das Dores");
-            var points = new[] { new Vector2(.16f,.43f), new Vector2(.32f,.49f), new Vector2(.45f,.52f),
-                new Vector2(.57f,.54f), new Vector2(.70f,.50f), new Vector2(.81f,.47f), new Vector2(.85f,.39f) };
+            if (run.secondCampaign) view.Actor(HeroPoses[1], .54f, .12f, .20f);
+            var points = new[] { new Vector2(.165f,.43f), new Vector2(.28f,.50f), new Vector2(.40f,.55f),
+                new Vector2(.51f,.61f), new Vector2(.79f,.63f), new Vector2(.83f,.51f), new Vector2(.87f,.39f) };
             for (var i = 0; i < points.Length; i++)
             {
                 var slot = i; var cage = (CageContent)run.cages[i];
                 var visited = (run.cagesVisited & (1 << run.cages[i])) != 0;
-                var reward = run.crystal && (cage == CageContent.LetterAndAmulet && run.hero == CombatantId.Mage && !run.amethystAmulet ||
+                var reward = run.crystal && (cage == CageContent.RedKey && !run.redKey ||
+                    cage == CageContent.LetterAndAmulet && run.hero == CombatantId.Mage && !run.amethystAmulet ||
                     cage == CageContent.MirrorShield && run.hero == CombatantId.Warrior && !run.mirrorShield ||
                     cage == CageContent.IceBlast && run.hero == CombatantId.Mage && !run.iceBlast ||
                     cage == CageContent.ForbiddenGuillotine && run.hero == CombatantId.Warrior && !run.forbiddenGuillotine);
@@ -1065,6 +1199,8 @@ namespace IronTournament.Bootstrap
                     () => { run.EnterCage(slot, explorationRandom); Save(); Render(); }, visited, reward: reward, display: "Examinar");
             }
             view.SetContext($"Gaiolas examinadas: {run.CagesExplored}/7.");
+            if (run.secondCampaign && run.CagesExplored == 0)
+                view.Text("Narrador", "Há corpos nas gaiolas. Algumas das pessoas ainda vivas pedem ajuda.");
             view.Choice("Entrar no castelo", () => { run.LeaveBridge(); run.dialogue = 0; Save(); Render(); }, 0, 2);
             view.Choice("Menu", Home, 1, 2, StoryButtonStyle.Secondary);
         }
@@ -1076,23 +1212,31 @@ namespace IronTournament.Bootstrap
                 cage == CageContent.MirrorShield && run.mirrorShield || cage == CageContent.Flint && run.flint || cage == CageContent.BlueKey && run.blueKey ||
                 cage == CageContent.IceBlast && run.iceBlast || cage == CageContent.ForbiddenGuillotine && run.forbiddenGuillotine;
             Draw(content.cageInterior, "Dentro da gaiola");
-            if (run.activeCage < (int)CageContent.Flint)
-                view.Actor(content.cages[run.activeCage], .5f, .10f, .65f);
-            if (cage == CageContent.LetterAndAmulet)
-                view.Actor(content.graveObjects[0], .43f, .32f, .13f);
-            if (!collected && cage != CageContent.Remains)
+            var melodyFragment = run.secondCampaign && cage == CageContent.Remains && !run.HasMelodyFragment(5);
+            var remains = cage switch
+            {
+                CageContent.LetterAndAmulet when !collected => content.bridgeLetterAmulet,
+                CageContent.MirrorShield when !run.crowScared => content.bridgeCrow,
+                CageContent.MirrorShield when !collected => content.bridgeShield,
+                _ when run.activeCage < (int)CageContent.Flint => content.cages[run.activeCage],
+                _ => null
+            };
+            if (remains != null) view.Actor(remains, .51f, .16f, .48f);
+            if (melodyFragment) DrawSceneItem(content.melodyFragments[4], "Fragmento 5 da Melodia Anciã", .67f, .23f, .085f);
+            if (cage == CageContent.LetterAndAmulet && collected)
+                view.Actor(content.graveObjects[0], .51f, .26f, .09f);
+            if (!collected && cage is not (CageContent.Remains or CageContent.LetterAndAmulet or CageContent.MirrorShield))
             {
                 (Sprite item, string label) = cage switch
                 {
-                    CageContent.LetterAndAmulet => (null, "Amuleto Ametista"),
                     CageContent.RedKey => (content.redKeyArt, "Chave Rubra"),
-                    CageContent.MirrorShield => (null, run.crowScared ? "Escudo Espelho" : "Corvo"),
                     CageContent.Flint => (content.cages[run.activeCage], "Pederneira e metal"),
                     CageContent.BlueKey => (content.crackItems[5], "Chave Azul"),
                     CageContent.IceBlast => (content.iceBlastScroll, "Rajada de Gelo"),
                     _ => (content.guillotinePage, "Guilhotina Proibida")
                 };
-                DrawSceneItem(item, label, cage == CageContent.LetterAndAmulet ? .64f : .52f, .26f, .20f);
+                DrawSceneItem(item, label, cage == CageContent.RedKey ? .55f : .52f,
+                    cage == CageContent.RedKey ? .24f : .27f, cage == CageContent.RedKey ? .08f : .14f);
             }
             var descriptions = new[] { "Restos de uma pessoa, algemas e trapos repousam no fundo.",
                 "Há ossos, uma carta e um amuleto arroxeado.", "Uma chave avermelhada está entre os ossos.",
@@ -1102,9 +1246,11 @@ namespace IronTournament.Bootstrap
             view.Text("Investigar", collected ? "O objeto já foi recolhido." :
                 cage == CageContent.MirrorShield && run.crowScared ? "Os restos escondiam um escudo espelhado." : descriptions[run.activeCage]);
             if (cage == CageContent.LetterAndAmulet)
-                view.Hotspot("Ler carta", .12f, .25f, () => Letter(content.Script.prisonerLetter, Render));
-            var hasObject = cage != CageContent.Remains && !collected;
-            if (cage == CageContent.MirrorShield && !run.crowScared && hasObject)
+                view.Hotspot("Ler carta", .45f, .26f, () => Letter(content.Script.prisonerLetter, Render));
+            var hasObject = melodyFragment || cage != CageContent.Remains && !collected;
+            if (melodyFragment)
+                view.Choice("Recolher fragmento", () => Collected(run.CollectMelodyKeepsake(), "Fragmento 5 da Melodia Anciã", "Si"), 0, 2);
+            else if (cage == CageContent.MirrorShield && !run.crowScared && hasObject)
                 view.Choice("Espantar corvo", () => { run.ScareBridgeCrow(); Save(); Render(); }, 0, 2);
             else if (hasObject)
                 view.Choice("Recolher objeto", () =>
@@ -1112,7 +1258,7 @@ namespace IronTournament.Bootstrap
                     var obtained = run.CollectBridgeItem(); Save();
                     var result = obtained ? cage == CageContent.IceBlast ? "Você aprendeu Rajada de Gelo." : cage == CageContent.ForbiddenGuillotine ? "Você aprendeu Guilhotina Proibida." : "Objeto recolhido." : cage == CageContent.MirrorShield && run.hero == CombatantId.Mage
                         ? "O escudo é pesado demais para levantar." : cage == CageContent.LetterAndAmulet && run.hero == CombatantId.Warrior
-                        ? "O amuleto se expande em espinhos e fere sua mão antes de cair na gaiola." : cage == CageContent.IceBlast && run.hero == CombatantId.Warrior
+                        ? "Você tenta pegar o amuleto arroxeado, porém ele se expande, criando espinhos, e fura sua mão, caindo de volta no fundo da gaiola." : cage == CageContent.IceBlast && run.hero == CombatantId.Warrior
                         ? "Um pergaminho com uma linguagem arcana que você não entende." : cage == CageContent.ForbiddenGuillotine && run.hero == CombatantId.Mage
                         ? "A página ensina um golpe com uma arma que você não possui." : "Não há outro objeto para recolher.";
                     Message("Gaiola", result, Render);
@@ -1127,16 +1273,25 @@ namespace IronTournament.Bootstrap
             Dialogue(id, content.anteroomStatue ?? content.anteroom, "Antessala Efêmera", done);
         }
 
-        private void Passage(Sprite background, string title, Color? portal = null)
+        private void Passage(Sprite background, string title, Color? portal = null, Action compose = null)
         {
             Draw(background, title);
-            if (portal.HasValue) view.Effect("anteroom-portal", .50f, .565f, .36f, loop: true, heightScale: 1.57f, tint: portal);
-            resizeScreen = () => Passage(background, title, portal);
+            if (portal.HasValue) DrawAnteroomPortal(portal.Value);
+            compose?.Invoke();
+            resizeScreen = () => Passage(background, title, portal, compose);
             view.Choice("Continuar", Render);
         }
 
-        private void OpenAnteroom(Action open, Color32 portal)
+        private void DrawAnteroomPortal(Color portal) =>
+            view.Effect("anteroom-portal", .50f, .565f, .36f, loop: true, heightScale: 1.57f, tint: portal);
+
+        private void OpenAnteroom(Action open, Color32 portal, bool rewind = false)
         {
+            if (run.secondCampaign)
+            {
+                StartCoroutine(CrossSecondAnteroom(open, portal, rewind));
+                return;
+            }
             open(); Save();
             view.PlaySound("Lock");
             Passage(content.anteroomOpenedDoor ?? content.anteroom, "Antessala Efêmera", portal);
@@ -1153,10 +1308,10 @@ namespace IronTournament.Bootstrap
             view.Text(run.hero == CombatantId.Mage ? "Fenda Espaço-Temporal" : "Portal Misterioso", "Escolha como abrir a porta.");
             var choices = new List<(string label, Action action)>();
             choices.Add(("Abrir sem chave", () => OpenAnteroom(() => { run.ReturnToColdForest(); battle = null; },
-                new Color32(155, 205, 227, 255))));
+                run.secondCampaign ? new Color32(255, 255, 255, 255) : new Color32(155, 205, 227, 255), rewind: true)));
             if (run.redKey) choices.Add(("Usar Chave Rubra", () => OpenAnteroom(run.EnterCarnalHall, new Color32(255, 100, 85, 255))));
             if (run.purpleKey) choices.Add(("Usar Chave Púrpura", () => OpenAnteroom(run.EnterLibrary, new Color32(213, 130, 255, 255))));
-            if (run.blueKey) choices.Add(("Usar Chave Azul", () => Message("Em desenvolvimento", "O caminho da chave azul ainda está em desenvolvimento.", Render)));
+            if (!run.secondCampaign && run.blueKey) choices.Add(("Usar Chave Azul", () => Message("Em desenvolvimento", "O caminho da chave azul ainda está em desenvolvimento.", Render)));
             choices.Add(("Menu", Home));
             for (var i = 0; i < choices.Count; i++)
             { var choice = choices[i]; view.Choice(choice.label, choice.action, i, choices.Count); }
@@ -1165,7 +1320,9 @@ namespace IronTournament.Bootstrap
         private void Library()
         {
             Draw(content.libraryScenes[1], "Biblioteca Viva");
-            view.Actor(content.libraryScenes[10], .50f, .04f, .25f);
+            if (run.secondCampaign)
+                view.Actor(HeroPoses[1], .31f, .24f, .14f);
+            else view.Actor(content.libraryScenes[10], .50f, .04f, .25f);
             var points = new[] { new Vector2(.03f,.24f), new Vector2(.08f,.55f), new Vector2(.27f,.66f),
                 new Vector2(.65f,.66f), new Vector2(.81f,.55f), new Vector2(.86f,.24f), new Vector2(.45f,.14f) };
             for (var i = 0; i < points.Length; i++)
@@ -1209,7 +1366,7 @@ namespace IronTournament.Bootstrap
                 label = "Ler"; var text = shelf == 0 ? content.Script.warriorDiary : shelf == 2 ? content.Script.vampireDiary : content.Script.joanaLetter;
                 action = () => Letter(text, Render);
             }
-            else if (shelf == 1 && !run.goldKey || shelf == 4 && !run.arcaneLightning || shelf == 5 && !run.secretRiposte || shelf == 6 && !run.bestiary)
+            else if (shelf == 1 && !run.goldKey || shelf == 4 && !run.arcaneLightning || shelf == 5 && !run.secretRiposte || shelf == 6 && !run.bestiary && !run.secondCampaign)
             {
                 label = shelf == 4 || shelf == 5 ? "Examinar habilidade" : "Recolher";
                 action = () =>
@@ -1266,9 +1423,10 @@ namespace IronTournament.Bootstrap
         private void DrawEbonyOffer()
         {
             Draw(content.anteroomStatue, "Antessala Efêmera");
+            if (run.secondCampaign) view.Actor(HeroPoses[1], .38f, .23f, .21f);
             if (!run.ebonyKey)
             {
-                var key = view.Actor(content.ebonyKeyArt, .62f, .62f, .12f);
+                var key = view.Actor(content.ebonyKeyArt, run.secondCampaign ? .623f : .62f, run.secondCampaign ? .648f : .62f, run.secondCampaign ? .065f : .12f);
                 key.rectTransform.localRotation = Quaternion.Euler(0, 0, 28f);
             }
             view.Text("A porta", run.ebonyKey ? "A porta permanece fechada." :
@@ -1645,6 +1803,103 @@ namespace IronTournament.Bootstrap
             view.Choice("Guardar", () => { run.ChooseVenom(false); Save(); Render(); }, 1, 2, StoryButtonStyle.Secondary);
         }
 
+        private Image DrawReunificationHero() => view.Actor(HeroPoses[1], .39f, .13f, .21f);
+
+        private void EnterRelicChamber()
+        {
+            run.EnterTreasureRoom();
+            Save();
+            Render();
+        }
+
+        private IEnumerator OpenReunificationDoor()
+        {
+            DrawTreasureTransition(content.reunionChamber, "O caminho reunificado");
+            var hero = DrawReunificationHero();
+            view.PlaySound("Lock");
+            yield return view.OpenDoubleDoor(content.reunionChamber, content.treasureScenes[0], new Rect(.38f, .615f, .25f, .25f));
+            hero.transform.SetAsLastSibling();
+            yield return view.MoveActor(hero, new Vector2(.115f, .47f), .60f, hideAtEnd: true, endScale: .52f);
+            busy = false;
+            EnterRelicChamber();
+        }
+
+        private void FinishGuardianScene()
+        {
+            if (run.secondCampaign) AdvanceGuardianScene();
+            else StartCoroutine(AnimateGuardian());
+        }
+
+        private void AdvanceGuardianScene()
+        {
+            if (run.page == StoryPage.GuardianAfter)
+            {
+                run.FinishGuardianDialogue();
+                battle = null;
+            }
+            else if (run.GuardianPath() == GuardianDisposition.Pragmatic) run.AcceptGuardianPassage();
+            else
+            {
+                StartGuardianBattle();
+                return;
+            }
+            Save();
+            Render();
+        }
+
+        private IEnumerator AnimateGuardian()
+        {
+            DrawTreasureTransition(content.treasureScenes[1], "O Guardião do Tesouro");
+            view.Actor(HeroPoses[2], .24f, .17f, .22f);
+            var art = content.Art(CombatantId.TreasureGuardian);
+            var defeated = run.page == StoryPage.GuardianAfter;
+            if (!defeated && run.GuardianPath() == GuardianDisposition.Pragmatic)
+                yield return view.MoveActor(DrawGuardianMask(), new Vector2(0, -.03f), .45f, hideAtEnd: true, endScale: .25f);
+            else
+            {
+                if (defeated)
+                {
+                    var wounded = view.Actor(art.hurt[1], .50f, .40f, .34f);
+                    yield return view.MoveActor(wounded, Vector2.zero, .24f, hideAtEnd: true, endScale: .34f);
+                }
+                else view.MoveActor(DrawGuardianMask(), new Vector2(-.035f, .13f), .65f, hideAtEnd: true, endScale: .72f);
+
+                yield return MoveGuardianTreasure(art.down[1], defeated);
+                if (!defeated)
+                {
+                    view.Actor(art.combat[1], .50f, .40f, .34f);
+                    yield return new WaitForSecondsRealtime(.30f);
+                }
+            }
+            busy = false;
+            AdvanceGuardianScene();
+        }
+
+        private IEnumerator MoveGuardianTreasure(Sprite pile, bool scatter)
+        {
+            var offsets = new[] { new Vector2(-.30f, -.17f), new Vector2(-.16f, .18f),
+                new Vector2(.19f, .16f), new Vector2(.33f, -.18f) };
+            const float height = .09f;
+            var width = height * pile.rect.width / pile.rect.height / offsets.Length;
+            Coroutine movement = null;
+            for (var i = 0; i < offsets.Length; i++)
+            {
+                var source = new Rect((float)i / offsets.Length, 0, 1f / offsets.Length, 1);
+                var floor = new Vector2(.50f + (i - offsets.Length / 2f) * width, .40f);
+                var position = scatter ? floor : floor + offsets[i];
+                var piece = view.SpriteSection(pile, source, new Rect(position, new Vector2(width, height)));
+                movement = view.MoveActor(piece, scatter ? offsets[i] : -offsets[i], .65f, hideAtEnd: !scatter);
+            }
+            yield return movement;
+        }
+
+        private void DrawTreasureTransition(Sprite background, string title)
+        {
+            busy = true;
+            Draw(background, title);
+            foreach (var button in view.GetComponentsInChildren<Button>()) button.interactable = false;
+        }
+
         private void GuardianQuestions()
         {
             Draw(content.treasureScenes[1], "O Guardião do Tesouro");
@@ -1674,7 +1929,7 @@ namespace IronTournament.Bootstrap
             }
         }
 
-        private void DrawGuardianMask() => view.Actor(content.guardianMask, .50f, .45f, .10f);
+        private Image DrawGuardianMask() => view.Actor(content.guardianMask, .50f, .45f, .10f);
 
         private void TreasureExplore()
         {
@@ -1682,19 +1937,12 @@ namespace IronTournament.Bootstrap
             var warrior = run.hero == CombatantId.Warrior;
             view.Actor(HeroPoses[1], .19f, .09f, .23f);
             var available = run.LegendaryAvailable && !run.legendaryCollected;
-            view.Actor(content.treasureScenes[warrior ? 6 : 8], .50f, .20f, .35f);
-            if (available)
-                DrawSceneItem(null, warrior ? "Armadura de Excelsior" : "Grimório do Apocalipse", .50f, .43f, .16f);
+            var stand = warrior ? 5 : 7;
+            view.Actor(content.treasureScenes[stand + (available ? 0 : 1)], .50f, .40f, warrior ? .23f : .16f);
             view.Text("Câmara das Relíquias", "Os tesouros retornaram aos seus lugares. Um raio de luz ilumina o centro da sala.");
             if (available) view.Choice(warrior ? "Recolher armadura" : "Recolher grimório", () =>
-            {
-                if (!run.CollectLegendary()) return;
-                Save();
-                Message("Relíquia", warrior ? "Você encontrou a Armadura de Excelsior." : "Você encontrou o Grimório do Apocalipse.", Render);
-                view.ShowGain(warrior ? "Armadura de Excelsior" : "Grimório do Apocalipse", warrior
-                    ? "No trecho final, ataques mais fortes e proteção adicional."
-                    : "No trecho final, ataques mais fortes e queimadura do manto em dobro.");
-            }, 0, 2);
+                Collected(run.CollectLegendary(), warrior ? "Armadura de Excelsior" : "Grimório do Apocalipse",
+                    warrior ? "+20% de ATQ · +10 DEF." : "+10% no ataque básico · Manto de Chamas: 7 de dano por ação."), 0, 2);
             view.Choice("Seguir pelo corredor", () => { run.LeaveTreasureRoom(); Save(); Render(); }, available ? 1 : 0, available ? 2 : 1);
         }
 
@@ -1709,27 +1957,36 @@ namespace IronTournament.Bootstrap
                     5 => content.cauldrons,
                     _ => content.hall
                 };
-                Dialogue("hallIntro", background, "Salão Carnal", () => { run.hallIntroSeen = true; run.dialogue = 0; Save(); Render(); });
+                if (run.secondCampaign)
+                    background = run.dialogue == 0 ? content.hall : content.cauldrons;
+                Dialogue(run.secondCampaign ? "secondHallIntro" : "hallIntro", background, "Salão Carnal",
+                    () => { run.hallIntroSeen = true; run.dialogue = 0; Save(); Render(); });
                 return;
             }
             Draw(content.cauldrons, "Salão Carnal");
             if (run.werewolfDefeated && !run.werewolfBurned) view.Actor(run.secondCampaign ? EnemyArt(run.HallOpponent).down[1] : content.werewolfDead, .50f, .12f, .18f);
             var points = new[] { new Vector2(.10f,.48f), new Vector2(.27f,.48f), new Vector2(.43f,.48f),
                 new Vector2(.60f,.48f), new Vector2(.76f,.48f) };
+            if (run.secondCampaign)
+            {
+                view.Actor(HeroPoses[1], .39f, .15f, ApparentHeight(.21f, HeroPoses[1], run.hero, 4f));
+                for (var i = 0; i < points.Length; i++) points[i] = new Vector2(.115f + .165f * i, .50f);
+            }
             for (var i = 0; i < points.Length; i++)
             {
                 var slot = i; var visited = (run.cauldronsVisited & (1 << i)) != 0;
                 view.Hotspot("Caldeirão " + (i + 1), points[i].x, points[i].y,
-                    () => { run.EnterCauldron(slot, explorationRandom); Save(); Render(); }, visited, display: "Examinar");
+                    () => { run.EnterCauldron(slot, explorationRandom); Save(); Render(); }, visited,
+                    reward: run.secondCampaign && run.crystal && (slot == 1 && !run.woodenStake || slot == 4 && !run.purpleKey), display: "Examinar");
             }
-            view.Text("Investigar", run.werewolfDefeated ? run.secondCampaign ? "A Besta Lupina foi derrotada. A porta está aberta." : "O lobisomem foi derrotado. A porta está aberta." : "As criaturas fugiram para a escuridão. A porta está fechada.");
+            view.Text("Investigar", run.werewolfDefeated ? run.secondCampaign ? "A Besta Lupina foi derrotada. A porta está aberta." : "O lobisomem foi derrotado. A porta está aberta." : run.secondCampaign ? "A porta está fechada." : "As criaturas fugiram para a escuridão. A porta está fechada.");
             if (run.werewolfDefeated)
             {
                 var canBurn = run.flint && !run.werewolfBurned && !run.villageReunited;
                 if (canBurn)
                     view.Choice("Queimar o corpo", () => { run.BurnWerewolf(); Save(); Message("Pederneira",
                         run.secondCampaign ? "Você ateia fogo ao corpo da Besta Lupina." : "Você ateia fogo ao corpo do lobisomem.", Render); }, 0, 2);
-                view.Choice("Deixar o salão", () => { run.LeaveCarnalHall(); Save(); Passage(content.hallExit, "Salão Carnal"); }, canBurn ? 1 : 0, canBurn ? 2 : 1);
+                view.Choice("Deixar o salão", () => { run.LeaveCarnalHall(); Save(); Passage(content.hallExit, "Salão Carnal", compose: run.secondCampaign ? DrawSecondHallExit : null); }, canBurn ? 1 : 0, canBurn ? 2 : 1);
             }
             else view.Choice("Menu", Home);
         }
@@ -1737,17 +1994,40 @@ namespace IronTournament.Bootstrap
         private void Cauldron()
         {
             var slot = run.activeCauldron;
-            Draw(content.cauldronContents[slot], "Caldeirão " + (slot + 1));
+            var background = slot == 1 && !run.woodenStake && content.cauldronWithStake != null
+                ? content.cauldronWithStake : content.cauldronContents[run.secondCampaign && slot == 2 ? 3 : slot];
+            Draw(background, "Caldeirão " + (slot + 1));
             var descriptions = new[] { "Restos fétidos flutuam no líquido avermelhado.", "Há uma estaca de madeira na mistura rasa.",
                 "Uma ninhada de ratos dorme no caldeirão.", "O caldeirão está vazio.", "Uma chave púrpura boia na mistura." };
             view.Text("Investigar", slot == 1 && run.woodenStake ? "A estaca foi recolhida." :
                 slot == 4 && run.purpleKey ? "A chave foi recolhida." : descriptions[slot]);
-            var hasItem = (slot == 1 && !run.woodenStake) || (slot == 4 && !run.purpleKey);
-            if (hasItem)
-                DrawSceneItem(slot == 4 ? content.purpleKeyArt : null, slot == 4 ? "Chave Púrpura" : "Estaca de madeira", .52f, .51f, .14f);
+            var whiteKey = run.secondCampaign && slot == 2;
+            if (whiteKey) view.Text("Investigar", run.secondHallWhiteKey ? "A chave foi recolhida." : "Uma chave pálida repousa no fundo.");
+            if (run.secondCampaign && slot == 3)
+            {
+                view.Text("Investigar", run.secondHallPotionTaken ? "O caldeirão está vazio." : "Um frasco de poção repousa no caldeirão.");
+                if (!run.secondHallPotionTaken)
+                {
+                    view.Actor(content.finalFlask, .52f, .40f, .14f);
+                    view.Choice("Beber poção", () =>
+                    {
+                        var healed = StoryEncounter.UseSecondHallPotion(run, HeroConfiguration, Encounter, SkeletonEncounter,
+                            KnightEncounter, WerewolfEncounter);
+                        Save();
+                        Render();
+                        view.ShowGain("Poção de cura", HealingDetail(healed));
+                    }, 0, 2);
+                }
+                view.Choice("Voltar ao salão", () => { run.LeaveCauldron(); Save(); Render(); },
+                    run.secondHallPotionTaken ? 0 : 1, run.secondHallPotionTaken ? 1 : 2, StoryButtonStyle.Secondary);
+                return;
+            }
+            var hasItem = slot == 1 && !run.woodenStake || slot == 4 && !run.purpleKey || whiteKey && !run.secondHallWhiteKey;
+            var item = slot == 1 ? "Estaca de madeira" : whiteKey ? "Chave Alva" : "Chave Púrpura";
+            if (hasItem && (slot != 1 || content.cauldronWithStake == null))
+                DrawSceneItem(slot == 4 ? content.purpleKeyArt : whiteKey ? content.crackItems[1] : null, item, .52f, whiteKey ? .44f : .47f, .14f);
             if (hasItem) view.Choice("Recolher", () => Collected(run.CollectCauldronItem(),
-                slot == 1 ? "Estaca de madeira" : "Chave Púrpura",
-                slot == 1 ? "Uma estaca de ponta afiada." : "Uma chave púrpura."), 0, 2);
+                item, slot == 1 ? "Uma estaca de ponta afiada." : whiteKey ? "Uma chave pálida." : "Uma chave púrpura."), 0, 2);
             view.Choice("Voltar ao salão", () => { run.LeaveCauldron(); Save(); Render(); }, hasItem ? 1 : 0, hasItem ? 2 : 1);
         }
 
@@ -1762,8 +2042,24 @@ namespace IronTournament.Bootstrap
                 view.Choice("Voltar aos túmulos", () => Go(StoryPage.Graveyard)); return;
             }
             Draw(content.coffin, "Dentro do túmulo");
+            if (run.secondCampaign && grave is not (GraveContent.Empty or GraveContent.Cat))
+                DrawCoffinRemains();
             var letter = grave == GraveContent.LucyLetter || grave == GraveContent.SamuelLetter;
-            if ((int)grave < content.graveObjects.Length) view.Actor(content.graveObjects[(int)grave], .49f, .31f, .32f);
+            var fragment = run.secondCampaign ? grave == GraveContent.Doll ? 4 : grave == GraveContent.Cat ? 6 : 0 : 0;
+            if (fragment != 0)
+            {
+                var available = !run.HasMelodyFragment(fragment);
+                if (grave == GraveContent.Cat) view.Actor(content.graveObjects[(int)grave], .48f, .29f, .30f);
+                if (available) DrawSceneItem(content.melodyFragments[fragment - 1], $"Fragmento {fragment} da Melodia Anciã", .52f, .32f, .14f);
+                view.Text("Investigar", available ? "Um fragmento de pergaminho repousa junto aos restos mortais." : "O fragmento foi recolhido.");
+                if (available)
+                    view.Choice("Recolher fragmento", () => Collected(run.CollectMelodyKeepsake(),
+                        $"Fragmento {fragment} da Melodia Anciã", MelodyFragmentNotes[fragment - 1]), 0, 2);
+                view.Choice("Voltar aos túmulos", () => Go(StoryPage.Graveyard), available ? 1 : 0, available ? 2 : 1);
+                return;
+            }
+            if ((int)grave < content.graveObjects.Length)
+                view.Actor(content.graveObjects[(int)grave], run.secondCampaign ? .51f : .49f, .31f, run.secondCampaign ? .15f : .32f);
             view.Text("Investigar", letter ? "Há uma carta junto aos restos mortais." : content.Script.graves[(int)grave]);
             if (letter)
             {
@@ -1772,6 +2068,10 @@ namespace IronTournament.Bootstrap
             }
             else view.Choice("Voltar aos túmulos", () => Go(StoryPage.Graveyard));
         }
+
+        private void DrawCoffinRemains() =>
+            view.SpriteSection(content.graveObjects[(int)GraveContent.Cat],
+                new Rect(0, .52f, 1, .48f), new Rect(.405f, .43f, .14f, .10f));
 
         private void SkeletonReward()
         {
@@ -1789,9 +2089,8 @@ namespace IronTournament.Bootstrap
                 {
                     var hero = battle != null && battle.State.Opponent.Id == run.GraveOpponent && battle.State.Phase == BattlePhase.Victory
                         ? battle.State.Hero : StoryEncounter.RestoreSkeletonHero(run, HeroConfiguration, Encounter, true);
-                    var before = hero.CurrentHealth;
                     StoryEncounter.ChooseSkeletonReward(run, SkeletonEncounter, item.Id, hero); Save(); Render();
-                    ShowReward(item, hero.CurrentHealth - before, experience);
+                    ShowReward(item, experience);
                 }, i, offer.Count);
             }
         }
@@ -1799,23 +2098,29 @@ namespace IronTournament.Bootstrap
         private void LaterReward(EncounterConfiguration encounter)
         {
             var knight = encounter.Opponent.Id == run.CourtyardOpponent;
-            Draw(knight ? content.courtyardBattle : content.hall, "Escolha um saque");
+            Draw(knight ? run.secondCampaign ? content.spectralArmorArena : content.courtyardBattle : content.hall, "Escolha um saque");
             if (run.secondCampaign)
             {
                 var opponent = encounter.Opponent.Id;
                 var fallen = EnemyArt(opponent).down[1];
-                view.Actor(HeroPoses[1], knight ? .36f : .43f, knight ? .17f : .13f, .19f);
-                view.Actor(fallen, knight ? .67f : .59f, knight ? .26f : .27f, knight ? .16f : .18f);
+                if (knight) SpectralArmorRemains(fallen);
+                else
+                {
+                    view.Actor(HeroPoses[1], .43f, .13f, .19f);
+                    view.Actor(fallen, .59f, .27f, .18f);
+                }
             }
             else if (knight)
                 WideEncounterActors(run.CourtyardOpponent, Pose(content.Art(run.CourtyardOpponent)?.down, 1, content.knightPose));
             var gain = BattleExperience.For(encounter.Opponent.Id);
             if (encounter.Opponent.Id == CombatantId.SpectralArmor)
-                view.Annotation("Fragmento do Amuleto da Legião", .06f, .66f);
+                DrawSceneItem(content.legionFragment, "Fragmento do Amuleto da Legião", .61f, .38f, .085f);
             view.Text(run.secondCampaign ? encounter.Opponent.DisplayName : knight ? "O Cavaleiro caiu" : "O Lobisomem caiu",
                 run.secondCampaign ? $"ATQ +{gain.Attack} · DEF +{gain.Defense}\nEscolha um saque." : knight ? $"Sua marca foi apagada, mas reconheço um {(run.hero == CombatantId.Warrior ? "de nós" : "de vocês")}. Descanse em paz.\nATQ +{gain.Attack} · DEF +{gain.Defense}" :
                 $"A criatura caiu.\nATQ +{gain.Attack} · DEF +{gain.Defense}");
             var offer = StoryEncounter.LaterRewards(run, encounter);
+            var canFreeSpirit = run.CanFreeKnightSpirit;
+            var choices = offer.Count + (canFreeSpirit ? 1 : 0);
             for (var i = 0; i < offer.Count; i++)
             {
                 var item = offer[i];
@@ -1824,13 +2129,20 @@ namespace IronTournament.Bootstrap
                     var hero = HeroConfiguration;
                     var player = knight ? StoryEncounter.RestoreKnightVictory(run, hero, Encounter, SkeletonEncounter, KnightEncounter)
                         : StoryEncounter.RestoreWerewolfVictory(run, hero, Encounter, SkeletonEncounter, KnightEncounter, WerewolfEncounter);
-                    var before = player.CurrentHealth;
                     StoryEncounter.ChooseLaterReward(run, encounter, item.Id, player); battle = null; Save();
                     if (knight && !run.secondCampaign) Passage(content.anteroomEntrance ?? content.anteroom, "Antessala Efêmera");
                     else Render();
-                    ShowReward(item, player.CurrentHealth - before, gain);
-                }, i, offer.Count);
+                    ShowReward(item, gain);
+                }, i, choices);
             }
+            if (canFreeSpirit)
+                view.RewardChoice("Libertar o espírito do Cavaleiro", "Recruta o Cavaleiro para a Legião.", () =>
+                {
+                    run.FreeKnightSpirit();
+                    Save();
+                    Render();
+                    view.ShowGain("Cavaleiro recrutado", "Espírito do Cavaleiro adicionado aos aliados da Legião.");
+                }, offer.Count, choices);
         }
 
         private void House()
@@ -1848,7 +2160,7 @@ namespace IronTournament.Bootstrap
             }
             if (!run.room && id == 3 && !run.foodCollected)
             {
-                view.Actor(content.foodPortion, .48f, .32f, .07f);
+                view.Actor(content.foodPortion, .48f, run.secondCampaign ? .28f : .32f, .07f);
                 view.Hotspot("Caldeirão", .41f, .38f, () => Collected(run.CollectFood(), "Porção de comida", "Sopa de legumes."));
             }
             if (!run.room && id >= 2)
@@ -1895,7 +2207,8 @@ namespace IronTournament.Bootstrap
         private void Reward()
         {
             Draw(BackgroundForEncounter, "Escolha um saque");
-            if (run.Fate == ChildFate.Saved) EncounterActors();
+            if (run.secondCampaign) SecondForestActors(run.FirstOpponent == CombatantId.LesserSpecter, defeated: true);
+            else if (run.Fate == ChildFate.Saved) EncounterActors();
             var offer = StoryEncounter.Rewards(run, Encounter);
             var experience = BattleExperience.For(run.FirstOpponent);
             view.Text("Experiência de batalha", $"ATQ +{experience.Attack} · DEF +{experience.Defense}\nEscolha um dos itens encontrados.");
@@ -1905,7 +2218,6 @@ namespace IronTournament.Bootstrap
                 view.RewardChoice(item.DisplayName, DescribeItem(item), () =>
                 {
                     var rewarded = battle?.State.Hero ?? StoryEncounter.RestoreVictoryHero(run, HeroConfiguration);
-                    var before = rewarded.CurrentHealth;
                     StoryEncounter.ChooseReward(run, Encounter, item.Id);
                     StoryEncounter.ApplyGoblinExperience(run, rewarded);
                     StoryEncounter.ApplyReward(run, Encounter, rewarded);
@@ -1913,7 +2225,7 @@ namespace IronTournament.Bootstrap
                     run.rewardAttack = rewarded.Stats.Attack;
                     run.rewardDefense = rewarded.Stats.Defense;
                     Save(); Render();
-                    ShowReward(item, rewarded.CurrentHealth - before, experience);
+                    ShowReward(item, experience);
                 }, i, offer.Count);
             }
         }
@@ -1936,9 +2248,9 @@ namespace IronTournament.Bootstrap
         {
             var (name, detail) = cage switch
             {
-                CageContent.LetterAndAmulet => ("Amuleto Ametista", "Absorve de 15% a 75% do dano de cada ataque recebido."),
+                CageContent.LetterAndAmulet => ("Amuleto Ametista", "Absorve de 15% a 30% do dano de cada ataque recebido."),
                 CageContent.RedKey => ("Chave Rubra", "Uma chave avermelhada."),
-                CageContent.MirrorShield => ("Escudo Espelho", "DEF +10. Ao defender, reflete 50% do ataque inimigo."),
+                CageContent.MirrorShield => ("Escudo Espelho", "DEF +10. Ao defender, bloqueia 60% do dano restante e reflete metade do que bloqueou."),
                 CageContent.Flint => ("Pederneira e metal", "Uma pederneira e um pedaço de metal."),
                 CageContent.BlueKey => ("Chave Azul", "Adicionada ao inventário."),
                 CageContent.IceBlast => ("Rajada de Gelo", "Habilidade aprendida. Enfraquece o próximo ataque inimigo."),
@@ -1960,21 +2272,26 @@ namespace IronTournament.Bootstrap
                 view.ShowGain("Experiência de batalha", ExperienceDetail(gain));
         }
 
-        private void ShowReward(ItemConfiguration item, int healed, ExperienceGain? experience = null)
+        private void ShowReward(ItemConfiguration item, ExperienceGain? experience = null)
         {
-            var detail = item.Id is ItemId.HealingPotion or ItemId.LifeElixir ? HealingDetail(healed) : DescribeItem(item);
+            var detail = item.Id is ItemId.HealingPotion or ItemId.LifeElixir ? "Guardado no inventário." : DescribeItem(item);
             if (experience.HasValue) detail += $"\nExperiência: {ExperienceDetail(experience.Value)}";
             view.ShowGain(item.DisplayName, detail);
         }
 
         private static string HealingDetail(int healed) => healed > 0 ? $"HP +{healed}" : "HP já estava cheio.";
 
+        private static string LootHealingName(ItemId item) => item == ItemId.HealingPotion ? "Poção de Cura" : "Elixir da Vida";
+
+        private static string LootHealingDescription(ItemId item) =>
+            item == ItemId.HealingPotion ? "Recupera 50% do HP máximo." : "Recupera todo o HP.";
+
         private static string DescribeItem(ItemConfiguration item)
         {
             switch (item.Id)
             {
-                case ItemId.HealingPotion: return "recupera 40 HP";
-                case ItemId.LifeElixir: return "recupera todo o HP";
+                case ItemId.HealingPotion:
+                case ItemId.LifeElixir: return LootHealingDescription(item.Id) + " Guardado no inventário.";
                 case ItemId.HopeScroll: return "cura 50% do HP máximo com HP ≤ 30%";
                 case ItemId.BrotherhoodHorn: return "Ao ser armado, protege de um golpe letal.";
                 default: return string.Join(", ", item.Modifiers.Select(x => (x.Kind == ItemModifierKind.Attack ? "ATQ" : x.Kind == ItemModifierKind.Defense ? "DEF" : "HP máximo") + " +" + x.Amount));
@@ -2053,7 +2370,7 @@ namespace IronTournament.Bootstrap
         {
             run.page = StoryPage.VampireBattle; run.dialogue = 0;
             battle = StoryEncounter.CreateVampire(run, HeroConfiguration, Encounter, SkeletonEncounter, KnightEncounter, WerewolfEncounter, VampireStory,
-                run.secondCampaign ? ContentMapper.BuildCombatant(content.lupineBeast) : null);
+                run.secondCampaign && !run.werewolfBurned ? ContentMapper.BuildCombatant(content.lupineBeast) : null);
             Save(); BattleScreen();
         }
 
@@ -2093,9 +2410,9 @@ namespace IronTournament.Bootstrap
                     CombatantId.Vampire => ("Vampiro", content.vampireStory.Portrait),
                     _ => ("A Vila Maldita", content.goblinPoses[2])
                 };
-                Draw(BattleBackground(opponentId), run.secondCampaign ? state.Opponent.Configuration.DisplayName : title, combat: true);
+                DrawBattleArena(opponentId, run.secondCampaign ? state.Opponent.Configuration.DisplayName : title);
                 var heroSprite = Pose(HeroArt?.combat, 0, HeroPoses[3]);
-                var opponentSprite = Pose(content.Art(opponentId)?.combat, 1, run.secondCampaign ? SecondBattlePortrait(opponentId) ?? fallback : fallback);
+                var opponentSprite = Pose(EnemyArt(opponentId)?.combat, 1, run.secondCampaign ? SecondBattlePortrait(opponentId) ?? fallback : fallback);
                 (heroImage, opponentImage) = run.secondCampaign ? SecondBattleActors(opponentId, heroSprite, opponentSprite)
                     : EncounterFraming(opponentId, heroSprite, opponentSprite);
                 if (state.Ally != null) DrawBattleAlly(state.Ally);
@@ -2109,6 +2426,7 @@ namespace IronTournament.Bootstrap
             var abilities = Hero.Abilities;
             var visible = abilities.Where(x => battle.AvailableActions.Contains(x.Id))
                 .Select(x => (x.Id, x.DisplayName)).ToList();
+            if (battle.AvailableActions.Contains(AbilityId.CallLegion)) visible.Add((AbilityId.CallLegion, "Convocar a Legião"));
             if (battle.AvailableActions.Contains(AbilityId.RingBronzeBell)) visible.Add((AbilityId.RingBronzeBell, "Tocar sino"));
             if (battle.AvailableActions.Contains(AbilityId.IceBlast)) visible.Add((AbilityId.IceBlast, "Rajada de Gelo"));
             if (battle.AvailableActions.Contains(AbilityId.ForbiddenGuillotine)) visible.Add((AbilityId.ForbiddenGuillotine, "Guilhotina Proibida"));
@@ -2140,17 +2458,18 @@ namespace IronTournament.Bootstrap
             {
                 var ability = visible[i];
                 var consumesTurn = battle.State.Hero.Configuration.Abilities.FirstOrDefault(candidate => candidate.Id == ability.Id)?.ConsumesTurn
-                    ?? (ability.Id is not (AbilityId.RevertTurn or AbilityId.RevertBattle));
+                    ?? (ability.Id is not (AbilityId.RevertTurn or AbilityId.RevertBattle or AbilityId.CallLegion));
                 var effect = ability.Id switch
                 {
                     AbilityId.RingBronzeBell => "Sino de bronze",
+                    AbilityId.CallLegion => "Convoca os aliados recrutados",
                     AbilityId.BasicAttack => run.hero == CombatantId.Mage ? "Dano mágico" : "Dano físico",
                     AbilityId.Guard => "Reduz dano recebido",
                     AbilityId.RevertTurn => "Volta ao turno anterior",
                     AbilityId.RevertBattle => "Reinicia o encontro",
                     AbilityId.IceBlast => "Enfraquece o inimigo",
                     AbilityId.ForbiddenGuillotine => "Penetra a defesa",
-                    AbilityId.ArcaneLightning => "Paralisa o inimigo",
+                    AbilityId.ArcaneLightning => "Paralisa ou enfraquece chefes",
                     AbilityId.SecretRiposte => "Desvia e contra-ataca",
                     AbilityId.UseHopeScroll => "Recupera HP",
                     AbilityId.ArmGuardian => "Protege de golpe letal",
@@ -2165,6 +2484,29 @@ namespace IronTournament.Bootstrap
 
         private bool DevourerHitByVenom => run.venomDecisionMade && run.serpentDefeated &&
             !run.emptyFlask && !run.poisonFlask && (run.crackItemsCollected & (1 << (int)CrackContent.EmptyFlask)) != 0;
+
+        private void DrawBattleArena(CombatantId opponent, string title)
+        {
+            Draw(BattleBackground(opponent), title, combat: true);
+            view.ArenaAtmosphere(opponent switch
+            {
+                CombatantId.Skeleton or CombatantId.BoneAmalgamation => StoryArenaAtmosphere.Style.GraveDust,
+                CombatantId.Knight or CombatantId.SpectralArmor => StoryArenaAtmosphere.Style.ForgeSparks,
+                CombatantId.Werewolf or CombatantId.LupineBeast => StoryArenaAtmosphere.Style.HallEmbers,
+                CombatantId.GreaterSpecter or CombatantId.StoneColossus => StoryArenaAtmosphere.Style.SpectralWisps,
+                CombatantId.Serpentarium => StoryArenaAtmosphere.Style.VenomHaze,
+                CombatantId.HumanDevourer when (run.secondCampaign ? run.previousDevourerPoisoned : DevourerHitByVenom) => StoryArenaAtmosphere.Style.AcidBubbles,
+                CombatantId.HumanDevourer or CombatantId.CrystalKraken => StoryArenaAtmosphere.Style.PrisonDrips,
+                CombatantId.TreasureGuardian => StoryArenaAtmosphere.Style.TreasureGlints,
+                CombatantId.Vampire or CombatantId.PrimordialVampire => StoryArenaAtmosphere.Style.LibraryAsh,
+                CombatantId.PassageSkeletonFront => StoryArenaAtmosphere.Style.BoneShards,
+                CombatantId.MortalProjection or CombatantId.Necromancer => StoryArenaAtmosphere.Style.ProjectionFlare,
+                CombatantId.LionStatue or CombatantId.LambStatue or CombatantId.EagleStatue => StoryArenaAtmosphere.Style.StatueGleams,
+                CombatantId.DemonKing => StoryArenaAtmosphere.Style.KingCinders,
+                CombatantId.DemonKingFinal => StoryArenaAtmosphere.Style.DimensionalRifts,
+                _ => StoryArenaAtmosphere.Style.ForestSpores
+            });
+        }
 
         private Sprite BattleBackground(CombatantId id) => run.secondCampaign ? SecondBattleArena(id) : id switch
         {
@@ -2232,6 +2574,7 @@ namespace IronTournament.Bootstrap
             if (busy || inventoryReturn != null || !HasActiveBattle) return;
             var heroHp = battle.State.Hero.CurrentHealth;
             var opponentHp = battle.State.Opponents.ToDictionary(opponent => opponent.Id, opponent => opponent.CurrentHealth);
+            foreach (var member in battle.State.Legion) opponentHp.Add(member.Id, member.CurrentHealth);
             if (battle.State.Ally != null) opponentHp.Add(battle.State.Ally.Id, battle.State.Ally.CurrentHealth);
             var result = run.page == StoryPage.FinaleBattle && battle is Battle finale
                 ? finale.Submit(action, finaleTarget)
@@ -2263,17 +2606,24 @@ namespace IronTournament.Bootstrap
                 if (change is AllyJoinedEvent joined)
                 {
                     FinishAttackPose();
-                    var ally = battle.State.Ally;
+                    var ally = battle.State.Ally ?? battle.State.Legion.Single(member => member.Id == joined.Ally);
                     opponentHp[joined.Ally] = ally.CurrentHealth;
-                    DrawBattleAlly(ally);
+                    if (run.page == StoryPage.FinaleBattle) DrawFinaleAlly(ally);
+                    else DrawBattleAlly(ally);
                     view.SetBattleStatus(ally.Configuration.DisplayName + " se junta à batalha");
                     yield return new WaitForSecondsRealtime(.28f);
+                }
+                else if (change is KingConfrontationEvent)
+                {
+                    view.SetBattleStatus("O Rei recupera todo o HP");
+                    yield return new WaitForSecondsRealtime(.45f);
                 }
                 else if (change is DamageDealtEvent damage)
                 {
                     var hero = damage.Target == run.hero;
-                    var ally = battle.State.Ally?.Id == damage.Target;
-                    var target = hero ? heroImage : ally ? allyImage : OpponentImage(damage.Target);
+                    var legionMember = battle.State.Legion.Any(member => member.Id == damage.Target);
+                    var ally = legionMember || battle.State.Ally?.Id == damage.Target;
+                    var target = hero ? heroImage : ally && !legionMember ? allyImage : OpponentImage(damage.Target);
                     if (damage.Kind == DamageKind.Burn) view.Effect("embers", target, .24f);
                     if (!hero && iceBlast && damage.Kind == DamageKind.Attack) view.Effect("ice-shatter", target, .28f);
                     var lostHealth = (hero ? heroHp : opponentHp[damage.Target]) - damage.RemainingHealth;
@@ -2316,8 +2666,9 @@ namespace IronTournament.Bootstrap
                     view.PlaySound("Heal");
                     var hero = healed.Target == run.hero;
                     if (hero) heroHp = healed.CurrentHealth; else opponentHp[healed.Target] = healed.CurrentHealth;
-                    view.SetHealth(hero ? heroHealth : opponentHealth, healed.CurrentHealth,
-                        hero ? battle.State.Hero.Stats.MaximumHealth : battle.State.Opponent.Stats.MaximumHealth);
+                    if (!battle.State.Legion.Any(member => member.Id == healed.Target))
+                        view.SetHealth(hero ? heroHealth : opponentHealth, healed.CurrentHealth,
+                            hero ? battle.State.Hero.Stats.MaximumHealth : battle.State.Opponent.Stats.MaximumHealth);
                 }
                 else if (change is RiposteTriggeredEvent)
                 {
@@ -2335,13 +2686,21 @@ namespace IronTournament.Bootstrap
                 {
                     FinishAttackPose();
                     var heroActing = used.Actor == run.hero;
-                    var allyActing = battle.State.Ally?.Id == used.Actor;
+                    var legionActing = battle.State.Legion.Any(member => member.Id == used.Actor);
+                    var allyActing = legionActing || battle.State.Ally?.Id == used.Actor;
                     view.SetBattleStatus(heroActing ? "Sua ação" : allyActing ? "Turno do aliado" : "Turno inimigo");
                     view.PlayAbilitySound(used.Actor, used.Ability);
                     iceBlast = used.Ability == AbilityId.IceBlast && heroActing;
                     if (used.Ability == AbilityId.Fury)
                     {
                         view.SetBattleStatus("Golpe de Fúria");
+                        yield return new WaitForSecondsRealtime(.45f);
+                        continue;
+                    }
+                    if (used.Ability == AbilityId.CallLegion)
+                    {
+                        view.SetBattleStatus(battle.State.Legion.Count >= 2 ? "O selo se rompe" : "O Amuleto da Legião brilha");
+                        view.Effect("violet-glow", .50f, .40f, .27f);
                         yield return new WaitForSecondsRealtime(.45f);
                         continue;
                     }
@@ -2378,9 +2737,25 @@ namespace IronTournament.Bootstrap
                         continue;
                     }
                     if (used.Ability == AbilityId.LifeDrain) view.SetBattleStatus("Drenagem vital");
+                    if (used.Ability is AbilityId.UseHealingPotion or AbilityId.UseLifeElixir)
+                    {
+                        view.SetBattleStatus(LootHealingName(used.Ability == AbilityId.UseHealingPotion ? ItemId.HealingPotion : ItemId.LifeElixir));
+                        continue;
+                    }
+                    var abilityStatus = used.Ability switch
+                    {
+                        AbilityId.VitalAbsorption => "Absorção Vital",
+                        AbilityId.RoyalRestriction => "Restrição Real",
+                        AbilityId.NecromanticEruption => "Erupção necromântica",
+                        AbilityId.SoulDrain => "Drenagem da Alma",
+                        AbilityId.BarrierOfTheDead => "Barreira dos Mortos",
+                        _ => null
+                    };
+                    if (abilityStatus != null) view.SetBattleStatus(abilityStatus);
                     var strike = used.Ability is AbilityId.BasicAttack or AbilityId.IceBlast or AbilityId.LifeDrain ||
                         used.Ability is AbilityId.ForbiddenGuillotine or AbilityId.ArcaneLightning
-                            or AbilityId.DemonicSpear or AbilityId.DeathReflection;
+                            or AbilityId.DemonicSpear or AbilityId.DeathReflection or AbilityId.VitalAbsorption
+                            or AbilityId.NecromanticEruption or AbilityId.SoulDrain;
                     if (used.Ability is AbilityId.StatueBarrier or AbilityId.MalignantMirror or AbilityId.EagleScream)
                         view.SetBattleStatus(used.Ability == AbilityId.StatueBarrier ? "Barreira de pedra" :
                             used.Ability == AbilityId.MalignantMirror ? "Espelho maligno" : "Grito da Águia");
@@ -2410,7 +2785,7 @@ namespace IronTournament.Bootstrap
                         yield return view.Lunge(attacker, heroImage);
                         continue;
                     }
-                    var image = heroActing ? heroImage : allyActing ? allyImage : OpponentImage(used.Actor);
+                    var image = heroActing ? heroImage : allyActing && !legionActing ? allyImage : OpponentImage(used.Actor);
                     var art = heroActing ? HeroArt : EnemyArt(used.Actor);
                     var direction = heroActing || allyActing ? 0 : 1;
                     var previous = image.sprite;
@@ -2421,7 +2796,7 @@ namespace IronTournament.Bootstrap
                                 ? content.guillotinePose : null;
                         view.SetActorPose(image, dedicatedPose ?? Pose(art?.attack, direction, previous));
                     }
-                    else if (used.Ability is AbilityId.StatueBarrier or AbilityId.EagleScream)
+                    else if (used.Ability is AbilityId.StatueBarrier or AbilityId.EagleScream or AbilityId.BarrierOfTheDead)
                         view.SetActorPose(image, Pose(art?.defend, direction, previous));
                     else if (used.Ability == AbilityId.SecretRiposte)
                         view.SetActorPose(image, HeroEquipment == CombatantArtVariant.Standard ? content.ripostePoses[0] : Pose(art?.defend, direction, previous));
@@ -2439,7 +2814,7 @@ namespace IronTournament.Bootstrap
             if (run.page == StoryPage.FinaleBattle)
             {
                 if (battle.State.IsOver) CompleteFinaleBattle();
-                else BattleScreen();
+                else RenderFinaleBattle();
                 yield break;
             }
             var skeleton = run.page == StoryPage.SkeletonBattle;
@@ -2459,6 +2834,7 @@ namespace IronTournament.Bootstrap
                 if (skeleton)
                 {
                     var hero = battle.State.Hero; run.skeletonDefeated = true; run.skeletonHealth = hero.CurrentHealth;
+                    StoryEncounter.RecordBattleLootHealing(run, battle);
                     run.skeletonScrolls = hero.HopeScrolls; run.skeletonHorns = hero.GuardianHorns;
                     run.skeletonGuardianArmed = hero.IsGuardianArmed; Go(run.secondCampaign ? StoryPage.SkeletonReward : StoryPage.SkeletonLetter);
                 }
@@ -2466,6 +2842,14 @@ namespace IronTournament.Bootstrap
                 {
                     StoryEncounter.RecordKrakenVictory(run, battle); battle = null; Save(); Render();
                     view.ShowGain("Kraken repelido", $"+{run.ExperiencePoints} XP · +1 fragmento do Amuleto da Legião");
+                }
+                else if (run.secondPrison == SecondPrisonStage.Battle)
+                {
+                    StoryEncounter.RecordSecondDevourerVictory(run, battle);
+                    battle = null;
+                    Save();
+                    Render();
+                    ShowExperience(BattleExperience.For(CombatantId.HumanDevourer));
                 }
                 else if (knight || werewolf) { StoryEncounter.RecordLaterVictory(run, battle); Save(); Render(); }
                 else if (specter) { StoryEncounter.RecordGreaterSpecterVictory(run, battle); Save(); Render(); }
@@ -2475,7 +2859,7 @@ namespace IronTournament.Bootstrap
                 else if (vampire) { StoryEncounter.RecordVampireVictory(run, battle); Save(); Render(); }
                 else { run.victoryHealth = battle.State.Hero.CurrentHealth; Go(StoryPage.AfterBattle); }
 
-                if (specter || serpent || vampire || guardian && run.GuardianPath() == GuardianDisposition.Just)
+                if (specter || serpent || vampire || guardian)
                 {
                     var gain = BattleExperience.For(battle.State.Opponent.Id);
                     if (specter && run.secondCampaign)
@@ -2486,7 +2870,7 @@ namespace IronTournament.Bootstrap
             else if (battle.State.Phase == BattlePhase.Defeat)
             {
                 Draw(BattleBackground(battle.State.Opponent.Id), "Derrota"); view.Text("Tentar novamente", "O estado anterior à batalha foi preservado. Você não precisa repetir a exploração.");
-                view.Choice("Repetir batalha", skeleton ? (Action)StartSkeletonBattle : knight ? (Action)StartKnightBattle : werewolf ? (Action)StartWerewolfBattle : specter ? (Action)StartGreaterSpecterBattle : serpent ? (Action)StartSerpentariumBattle : devourer ? (Action)StartDevourerBattle : guardian ? (Action)StartGuardianBattle : vampire ? (Action)StartVampireBattle : run.shadowDepths == ShadowDepthsStage.KrakenBattle ? StartKrakenBattle : StartBattle, 0, 2); view.Choice("Menu", Home, 1, 2, StoryButtonStyle.Secondary);
+                view.Choice("Repetir batalha", skeleton ? (Action)StartSkeletonBattle : knight ? (Action)StartKnightBattle : werewolf ? (Action)StartWerewolfBattle : specter ? (Action)StartGreaterSpecterBattle : serpent ? (Action)StartSerpentariumBattle : devourer ? (Action)StartDevourerBattle : guardian ? (Action)StartGuardianBattle : vampire ? (Action)StartVampireBattle : run.shadowDepths == ShadowDepthsStage.KrakenBattle ? StartKrakenBattle : run.secondPrison == SecondPrisonStage.Battle ? StartSecondDevourer : StartBattle, 0, 2); view.Choice("Menu", Home, 1, 2, StoryButtonStyle.Secondary);
             }
             else BattleScreen();
         }

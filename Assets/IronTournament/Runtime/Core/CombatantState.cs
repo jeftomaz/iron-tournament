@@ -39,13 +39,20 @@ namespace IronTournament.Core
 
         public int GuardBonus { get; private set; }
 
-        public int Defense => (int)Math.Min(int.MaxValue, (long)Stats.Defense + GuardBonus);
+        public int Defense => (int)Math.Min(int.MaxValue, (long)Stats.Defense + GuardBonus -
+            (SuppressedEquipment == ItemId.MirrorShield ? 10 : 0) +
+            (HasExcelsiorArmor && SuppressedEquipment != ItemId.LegendaryGear ? 10 : 0));
+        public ItemId SuppressedEquipment { get; internal set; }
+        internal bool HasExcelsiorArmor { get; set; }
+        internal int EffectiveCriticalChance => SuppressedEquipment == ItemId.ChaosSword ? 7 : CriticalChancePercent;
 
         public bool CanRage { get; private set; }
 
         public bool HasRaged { get; private set; }
 
         public int HopeScrolls { get; private set; }
+        internal int LootPotions { get; set; }
+        internal int LootElixirs { get; set; }
 
         public int GuardianHorns { get; private set; }
 
@@ -158,6 +165,7 @@ namespace IronTournament.Core
         internal void PrepareForEncounter()
         {
             GuardBonus = 0;
+            SuppressedEquipment = ItemId.None;
             HasRaged = false;
         }
 
@@ -239,9 +247,13 @@ namespace IronTournament.Core
             Stats = source.Stats;
             CurrentHealth = source.CurrentHealth;
             GuardBonus = source.GuardBonus;
+            SuppressedEquipment = source.SuppressedEquipment;
+            HasExcelsiorArmor = source.HasExcelsiorArmor;
             CanRage = source.CanRage;
             HasRaged = source.HasRaged;
             HopeScrolls = source.HopeScrolls;
+            LootPotions = source.LootPotions;
+            LootElixirs = source.LootElixirs;
             GuardianHorns = source.GuardianHorns;
             IsGuardianArmed = source.IsGuardianArmed;
             HasFlameCloak = source.HasFlameCloak;

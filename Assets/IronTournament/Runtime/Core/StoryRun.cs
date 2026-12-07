@@ -19,14 +19,17 @@ namespace IronTournament.Core
         DeathDenChapter, DeathDenAnteroom, DeathDenCorridor, FinaleIntro, FinaleBattle, FinaleReward, FinaleDialogue, FinaleCard }
     public enum SecondCampaignStop { None, Catacombs, PrimordialShelf, GoldDoor, EbonyDoor, CrystalBridge }
     public enum ShadowDepthsStage { None, Tunnel, Cavern, Collapse, Cemetery, Melody, KrakenIntro, KrakenBattle, Bridge }
+    public enum SecondPrisonStage { None, Entrance, Cells, Battle, Rescue, Departed }
     public enum VillageMeeting { None, Vampire, Charles, Reunion }
     [Flags]
-    public enum LegionAlly { None = 0, Vampire = 1, Werewolf = 2, LakeLady = 4 }
+    public enum LegionAlly { None = 0, Vampire = 1, Werewolf = 2, LakeLady = 4, PreviousHero = 8, KnightSpirit = 16, TreasureGuardian = 32 }
     public enum ChildFate { Saved, Dying, Dead, Absent }
     public enum GraveContent { LucyLetter, SamuelLetter, Rosary, Doll, Cat, Empty, Skeleton }
     public enum CageContent { Remains, LetterAndAmulet, RedKey, MirrorShield, Flint, BlueKey, IceBlast, ForbiddenGuillotine }
     public enum CrackContent { LegionDiary, WhiteKey, HealingPotion, EmptyFlask, SleepingSnake, IndigoKey }
     public enum MazeLocation { A, B, C, D, E, F, G, H, I, J, K, L, M, Serpentarium, Exit }
+    public enum CrownEnding { None, Revelation, ExecuteKing, TakeCrown, KingExecuted, CrownTaken }
+    public enum NecromancerSacrifice { None, Captive, Hero }
     public enum GuardianDisposition { Disciplined, Pragmatic, Just }
 
     [Serializable]
@@ -51,17 +54,108 @@ namespace IronTournament.Core
         public bool secondCampaign;
         public bool previousChildSaved;
         public int completionOrigin;
-        public bool previousVampireSpared, previousGraveyardExplored;
+        public bool previousVampireSpared, previousGraveyardExplored, previousDevourerPoisoned, previousLakeLadyMet;
         public bool villageVampireMet, villageChildMet, villageReunited;
         public LegionAlly legionAllies;
+        public bool knightSpiritFreed;
         public SecondCampaignStop secondCampaignBoundary;
         public VillageMeeting villageMeeting;
         public ShadowDepthsStage shadowDepths;
-        private const int ShadowItems = (1 << 1) | (1 << 2) | (1 << 4) | (1 << 5);
-        private bool KrakenRepelled => secondCampaign && shadowDepths == ShadowDepthsStage.Bridge &&
-            secondCampaignBoundary == SecondCampaignStop.CrystalBridge;
+        private const int ShadowItems = 1 | (1 << 1) | (1 << 2) | (1 << 4) | (1 << 5);
+        private bool KrakenRepelled => secondCampaign && shadowDepths == ShadowDepthsStage.Bridge;
+        public SecondPrisonStage secondPrison;
+        public bool secondPrisonReleased, secondPrisonDevourerDefeated, secondPrisonPotion;
+        public int secondPrisonHealth, secondPrisonScrolls, secondPrisonHorns;
+        public bool secondPrisonGuardianArmed;
+        public bool HasSecondPrisonKey => bridgeFell ? HasShadowCrystal(2) : secondHallWhiteKey;
+        public bool secondHallWhiteKey, secondHallPotionTaken;
+        public int secondPrisonIndigoCell;
+        public bool SecondPrisonActive => secondPrison is > SecondPrisonStage.None and < SecondPrisonStage.Departed;
+
+        public void EnterSecondPrison()
+        {
+            Validate();
+            if (!secondCampaign || secondPrison != SecondPrisonStage.None ||
+                (bridgeFell ? !KrakenRepelled || page != StoryPage.GreaterSpecterAfter : page != StoryPage.ReunificationEntrance))
+                throw new InvalidOperationException("The prison is unavailable.");
+            secondCampaignBoundary = SecondCampaignStop.None;
+            secondPrison = SecondPrisonStage.Entrance;
+            dialogue = 0;
+        }
+
+        public void ReachSecondPrisonCells()
+        {
+            if (secondPrison != SecondPrisonStage.Entrance) throw new InvalidOperationException("The stairs are unavailable.");
+            MoveSecondPrison(bridgeFell && previousDevourerPoisoned ? SecondPrisonStage.Battle : SecondPrisonStage.Cells);
+        }
+
+        public void OpenSecondPrisonCell()
+        {
+            if (secondPrison != SecondPrisonStage.Cells || !HasSecondPrisonKey || secondPrisonReleased)
+                throw new InvalidOperationException("The cell is locked.");
+            secondPrisonReleased = true;
+            MoveSecondPrison(secondPrisonDevourerDefeated ? SecondPrisonStage.Rescue : SecondPrisonStage.Battle);
+        }
+
+        public void OpenSecondIndigoCell(int cell)
+        {
+            if (secondPrison != SecondPrisonStage.Cells || !bridgeFell || !HasShadowCrystal(5) ||
+                secondPrisonIndigoCell != 0 || cell is not (3 or 4))
+                throw new InvalidOperationException("The cell is locked.");
+            secondPrisonIndigoCell = cell;
+        }
+
+        public bool LearnSecondPrisonSkill(int cell)
+        {
+            if (secondPrison != SecondPrisonStage.Cells || secondPrisonIndigoCell != cell) return false;
+            if (cell == 3 && hero == CombatantId.Warrior && !secretRiposte) { secretRiposte = true; return true; }
+            if (cell == 4 && hero == CombatantId.Mage && !arcaneLightning) { arcaneLightning = true; return true; }
+            return false;
+        }
+
+        public void DepartSecondPrison()
+        {
+            if (secondPrison != SecondPrisonStage.Cells) throw new InvalidOperationException("The exit is unavailable.");
+            if (!secondPrisonDevourerDefeated) MoveSecondPrison(SecondPrisonStage.Battle);
+            else
+            {
+                page = StoryPage.ReunificationEntrance;
+                MoveSecondPrison(SecondPrisonStage.Departed);
+            }
+        }
+
+        internal void MoveSecondPrison(SecondPrisonStage stage)
+        {
+            secondPrison = stage;
+            dialogue = 0;
+        }
         public int shadowCrystalsCollected;
         public bool shadowPotionUsed;
+        public int melodyKeepsakes;
+
+        public bool HasMelodyFragment(int fragment) => secondCampaign && (fragment switch
+        {
+            1 => specterDefeated,
+            2 => HasShadowCrystal(0),
+            3 => HasShadowCrystal(1),
+            4 or 5 or 6 => (melodyKeepsakes & (1 << (fragment - 1))) != 0,
+            _ => false
+        });
+
+        public bool CollectMelodyKeepsake()
+        {
+            if (!secondCampaign) return false;
+            var fragment = page == StoryPage.BridgeCage && activeCage == (int)CageContent.Remains ? 5 :
+                page != StoryPage.Grave ? 0 : graves[activeGrave] switch
+                {
+                    (int)GraveContent.Doll => 4,
+                    (int)GraveContent.Cat => 6,
+                    _ => 0
+                };
+            if (fragment == 0 || HasMelodyFragment(fragment)) return false;
+            melodyKeepsakes |= 1 << (fragment - 1);
+            return true;
+        }
 
         public bool HasShadowCrystal(int crystal) => crystal is >= 0 and < 6 && (shadowCrystalsCollected & (1 << crystal)) != 0;
 
@@ -77,10 +171,19 @@ namespace IronTournament.Core
 
         public void CollectShadowCrystal(int crystal)
         {
-            if (shadowDepths != ShadowDepthsStage.Cavern || crystal is not (1 or 2 or 4 or 5) || HasShadowCrystal(crystal))
+            if (shadowDepths != ShadowDepthsStage.Cavern || crystal is not (0 or 1 or 2 or 4 or 5) || HasShadowCrystal(crystal))
                 throw new InvalidOperationException("The crystal item is unavailable.");
             shadowCrystalsCollected |= 1 << crystal;
             if (crystal == 4) AdvanceShadowDepths(ShadowDepthsStage.Collapse);
+        }
+
+        public void MigrateSecondCampaignBoundary()
+        {
+            if (secondCampaignBoundary == SecondCampaignStop.PrimordialShelf)
+            {
+                secondCampaignBoundary = SecondCampaignStop.None;
+                dialogue = 0;
+            }
         }
 
         public void MigrateShadowDepths()
@@ -112,12 +215,15 @@ namespace IronTournament.Core
                 if (!bridgeFell && vampireDefeated) yield return CombatantId.PrimordialVampire;
                 if (bridgeFell && specterDefeated) yield return CombatantId.StoneColossus;
                 if (KrakenRepelled) yield return CombatantId.CrystalKraken;
+                if (GuardianRecruited) yield return CombatantId.TreasureGuardian;
             }
         }
 
         private LegionAlly RequiredLegionAllies => !secondCampaign ? LegionAlly.None :
             (villageReunited ? LegionAlly.Vampire : LegionAlly.None) |
-            (specterDefeated ? LegionAlly.LakeLady : LegionAlly.None);
+            (specterDefeated ? LegionAlly.LakeLady : LegionAlly.None) |
+            (secondPrisonReleased && secondPrison is SecondPrisonStage.Cells or SecondPrisonStage.Departed
+                ? LegionAlly.PreviousHero : LegionAlly.None);
 
         private bool CanRecruitWerewolf => secondCampaign && vampireDefeated && !werewolfBurned;
 
@@ -141,7 +247,15 @@ namespace IronTournament.Core
             if (FirstOpponent != CombatantId.LesserSpecter || page != StoryPage.AfterBattle || !food || victoryHealth <= 0)
                 return false;
             food = false;
-            foodGiven = crystal = true;
+            foodGiven = true;
+            return true;
+        }
+
+        public bool CollectSpecterCrystal()
+        {
+            if (FirstOpponent != CombatantId.LesserSpecter || page != StoryPage.AfterBattle || !foodGiven || crystal)
+                return false;
+            crystal = true;
             return true;
         }
 
@@ -155,6 +269,15 @@ namespace IronTournament.Core
             _ => false
         };
 
+        public void ReopenSecondCampaignDoor(SecondCampaignStop door)
+        {
+            if (door is not (SecondCampaignStop.EbonyDoor or SecondCampaignStop.GoldDoor) ||
+                !secondCampaign || !IsSecondCampaignStopAvailable(door) ||
+                secondCampaignBoundary != SecondCampaignStop.None && secondCampaignBoundary != door)
+                throw new InvalidOperationException("The door is unavailable.");
+            secondCampaignBoundary = SecondCampaignStop.None;
+        }
+
         public void FinishSecondCampaignExcerpt(SecondCampaignStop stop)
         {
             if (!secondCampaign || secondCampaignBoundary != SecondCampaignStop.None || !IsSecondCampaignStopAvailable(stop))
@@ -164,6 +287,8 @@ namespace IronTournament.Core
         }
 
         public ItemId reward;
+        public int lootHealingEarned, lootHealingAvailable;
+        public bool goblinHealingAtGraveEntry;
         public bool pendingCry;
         public int victoryHealth;
         public int rewardAttack;
@@ -189,6 +314,7 @@ namespace IronTournament.Core
         public int cagesVisited;
         public int activeCage = -1;
         public bool bridgeFell;
+        public bool bridgeThrewIntoCourtyard;
         public bool redKey;
         public bool blueKey;
         public bool flint;
@@ -280,7 +406,42 @@ namespace IronTournament.Core
         public bool vampireGuardianArmed;
         public int guardianHealth;
         public int towerLayout;
-        public bool finaleShortcut, finaleGuardianArmed, finaleWon, finaleClosed;
+        public bool finaleShortcut, finaleGuardianArmed, finaleWon, finaleClosed, finaleCaptured;
+        public void AdvanceCrownEnding(CrownEnding next)
+        {
+            if (!secondCampaign || !finaleWon || page != StoryPage.FinaleDialogue ||
+                !(crownEnding == CrownEnding.None && next == CrownEnding.Revelation ||
+                  crownEnding == CrownEnding.Revelation && next is CrownEnding.ExecuteKing or CrownEnding.TakeCrown ||
+                  crownEnding == CrownEnding.ExecuteKing && next == CrownEnding.KingExecuted ||
+                  crownEnding == CrownEnding.TakeCrown && next == CrownEnding.CrownTaken))
+                throw new InvalidOperationException("The crown choice is unavailable.");
+            crownEnding = next;
+            dialogue = 0;
+        }
+
+        public bool FirstCampaignCompleted => !secondCampaign && (finaleCaptured || finaleWon);
+        public bool finaleDirect;
+        public bool necromancerFirstDefeated, unionGem;
+        public CrownEnding crownEnding;
+        public NecromancerSacrifice necromancerSacrifice;
+        private bool GuardianRecruited => secondCampaign && guardianDefeated && GuardianPath() == GuardianDisposition.Just;
+        private LegionAlly RecruitedLegionAllies => legionAllies |
+            (knightSpiritFreed ? LegionAlly.KnightSpirit : LegionAlly.None) |
+            (GuardianRecruited ? LegionAlly.TreasureGuardian : LegionAlly.None);
+        public LegionAlly NecromancerCaptive => previousLakeLadyMet || bridgeFell ? LegionAlly.LakeLady
+            : !previousChildSaved ? LegionAlly.None : previousVampireSpared ? LegionAlly.Vampire : LegionAlly.TreasureGuardian;
+        public LegionAlly AvailableLegionAllies => necromancerSacrifice == NecromancerSacrifice.Captive
+            ? RecruitedLegionAllies & ~NecromancerCaptive : RecruitedLegionAllies;
+
+        public bool CanFreeKnightSpirit => secondCampaign && page == StoryPage.KnightReward && knightDefeated && !knightSpiritFreed;
+
+        public void FreeKnightSpirit()
+        {
+            if (!CanFreeKnightSpirit) throw new InvalidOperationException("The spirit is unavailable.");
+            Validate();
+            knightSpiritFreed = true;
+        }
+        public int FirstFinaleRewardStage => finaleDirect ? 5 : 2;
         public int finaleStage, finaleHealth, finaleScrolls, finaleHorns, finaleFlask;
         public ItemId[] finaleRewards;
 
@@ -299,7 +460,7 @@ namespace IronTournament.Core
 
         public void EnterTower()
         {
-            if (secondCampaign || page != StoryPage.TreasureFinished && (page != StoryPage.AnteroomAfterLibrary || !greenKey || !vampireDefeated))
+            if (page != StoryPage.TreasureFinished && (secondCampaign || page != StoryPage.AnteroomAfterLibrary || !greenKey || !vampireDefeated))
                 throw new InvalidOperationException("The tower is not available.");
             Validate();
             goldKey = greenKey = false;
@@ -389,6 +550,7 @@ namespace IronTournament.Core
         {
             if (page != StoryPage.Cauldron) return false;
             Validate();
+            if (secondCampaign && activeCauldron == 2 && !secondHallWhiteKey) { secondHallWhiteKey = true; return true; }
             if (activeCauldron == 1 && !woodenStake) { woodenStake = true; return true; }
             if (activeCauldron == 4 && !purpleKey) { purpleKey = true; redKey = false; return true; }
             return false;
@@ -485,7 +647,7 @@ namespace IronTournament.Core
         public void ReturnFromLibrary() { if (page != StoryPage.LibraryExit || !vampireDefeated) throw new InvalidOperationException(); Validate(); page = StoryPage.AnteroomAfterLibrary; dialogue = 0; }
         public void OpenTreasureWithGoldKey()
         {
-            if (secondCampaign || page != StoryPage.AnteroomAfterLibrary || !goldKey || !vampireDefeated) throw new InvalidOperationException();
+            if (page != StoryPage.AnteroomAfterLibrary || !goldKey || !vampireDefeated) throw new InvalidOperationException();
             Validate(); goldKey = greenKey = false; page = StoryPage.ReunificationEntrance; dialogue = 0;
         }
 
@@ -540,7 +702,9 @@ namespace IronTournament.Core
             if (fresh && count > 0 && random.Next(0, 100) < chances[count])
             {
                 bridgeFell = !secondCampaign || random.Next(0, 2) == 0;
+                bridgeThrewIntoCourtyard = !bridgeFell;
                 activeCage = -1;
+                dialogue = 0;
                 page = bridgeFell ? StoryPage.BridgeFall : StoryPage.Courtyard;
                 return;
             }
@@ -617,6 +781,15 @@ namespace IronTournament.Core
         {
             if (page != StoryPage.BridgeFall || !bridgeFell) throw new InvalidOperationException("The lake is not available.");
             Validate(); page = StoryPage.LakeOfTears; dialogue = 0;
+        }
+
+        public void LandInCourtyard()
+        {
+            if (!bridgeThrewIntoCourtyard || page != StoryPage.Courtyard)
+                throw new InvalidOperationException("The courtyard throw is unavailable.");
+            Validate();
+            bridgeThrewIntoCourtyard = false;
+            dialogue = 0;
         }
 
         public void ReachWanderersStairs()
@@ -873,7 +1046,8 @@ namespace IronTournament.Core
 
         public void EnterTreasureRoom()
         {
-            if (page != StoryPage.ReunificationEntrance || (bridgeFell ? !devourerDefeated : !vampireDefeated))
+            if (page != StoryPage.ReunificationEntrance || SecondPrisonActive ||
+                (bridgeFell ? !(secondCampaign ? secondPrisonDevourerDefeated : devourerDefeated) : !vampireDefeated))
                 throw new InvalidOperationException("The treasure room is not available.");
             Validate(); page = StoryPage.TreasureEntrance; dialogue = 0;
         }
@@ -907,19 +1081,9 @@ namespace IronTournament.Core
             return (GuardianDisposition)(winners == 1 ? winner : guardianAnswers[guardianAnswers.Length - 1]);
         }
 
-        public int GuardianAttackBonus()
-        {
-            if (guardianAnswers == null || guardianAnswers.Length != GuardianQuestionCount) throw new InvalidOperationException("The guardian questions are incomplete.");
-            var count = 0; foreach (var answer in guardianAnswers) if (answer == (int)GuardianDisposition.Disciplined) count++;
-            return count * 10;
-        }
+        public int GuardianAttackBonus() => GuardianPath() == GuardianDisposition.Disciplined ? 8 : 0;
 
-        public int GuardianHeroBonus()
-        {
-            if (guardianAnswers == null || guardianAnswers.Length != GuardianQuestionCount) throw new InvalidOperationException("The guardian questions are incomplete.");
-            var count = 0; foreach (var answer in guardianAnswers) if (answer == (int)GuardianDisposition.Just) count++;
-            return count * 5;
-        }
+        public int GuardianHeroBonus() => GuardianPath() == GuardianDisposition.Just ? 6 : 0;
 
         public void BeginGuardianBattle()
         {
@@ -963,6 +1127,8 @@ namespace IronTournament.Core
             skeletonAppeared = false; skeletonDefeated = false; skeletonHealth = 0; skeletonScrolls = 0;
             skeletonHorns = 0; skeletonGuardianArmed = false; skeletonReward = ItemId.None;
             skeletonAttack = 0; skeletonDefense = 0; skeletonExperience = false; castleSeen = false;
+            lootHealingEarned &= 1;
+            lootHealingAvailable = goblinHealingAtGraveEntry ? 1 : 0;
             cagesVisited = 0; activeCage = -1; bridgeFell = false; redKey = false; blueKey = false;
             flint = false; mirrorShield = false; amethystAmulet = false; iceBlast = false; forbiddenGuillotine = false; crowScared = false; knightDefeated = false;
             knightHealth = 0; knightScrolls = 0; knightHorns = 0; knightGuardianArmed = false;
@@ -970,11 +1136,13 @@ namespace IronTournament.Core
             werewolfHealth = 0; werewolfScrolls = 0; werewolfHorns = 0; werewolfGuardianArmed = false;
             werewolfReward = ItemId.None; werewolfAttack = 0; werewolfDefense = 0;
             cauldronsVisited = 0; activeCauldron = -1; werewolfAppeared = false; werewolfDefeated = false;
-            purpleKey = false; woodenStake = false; werewolfBurned = false;
+            purpleKey = false; woodenStake = false; werewolfBurned = false; secondHallWhiteKey = secondHallPotionTaken = false;
             anteroomTalked = false;
             courtyardTalked = false;
             hallIntroSeen = false;
             legionAllies &= LegionAlly.Vampire;
+            knightSpiritFreed = false;
+            melodyKeepsakes = 0;
             page = StoryPage.ColdForest; dialogue = 0;
             Validate();
         }
@@ -1002,11 +1170,28 @@ namespace IronTournament.Core
 
         public void MigrateLegacyGrave()
         {
-            if (graves == null || graves.Length == 0 || skeletonGraveNumber != 0) return;
+            if (graves == null || graves.Length == 0) return;
+            if (skeletonGraveNumber != 0)
+            {
+                if (KeepSurprisedGraveContents && skeletonAppeared &&
+                    graves[skeletonGraveNumber - 1] == (int)GraveContent.Skeleton)
+                {
+                    for (var contents = 0; contents <= (int)GraveContent.Empty; contents++)
+                    {
+                        if (Array.IndexOf(graves, contents) >= 0) continue;
+                        graves[skeletonGraveNumber - 1] = contents;
+                        break;
+                    }
+                }
+                return;
+            }
             if (skeletonAppeared)
             {
                 if (!skeletonDefeated || page == StoryPage.SkeletonLetter || page == StoryPage.SkeletonReward || page == StoryPage.Castle)
-                { skeletonGraveNumber = activeGrave + 1; graves[activeGrave] = (int)GraveContent.Skeleton; }
+                {
+                    skeletonGraveNumber = activeGrave + 1;
+                    if (!KeepSurprisedGraveContents) graves[activeGrave] = (int)GraveContent.Skeleton;
+                }
                 return;
             }
             if (!crystal) return;
@@ -1036,21 +1221,29 @@ namespace IronTournament.Core
                     slot = Array.IndexOf(graves, (int)GraveContent.Empty);
                     skeletonGraveNumber = slot + 1;
                 }
-                graves[slot] = (int)GraveContent.Skeleton; page = StoryPage.SkeletonEmergence; return;
+                if (!KeepSurprisedGraveContents) graves[slot] = (int)GraveContent.Skeleton;
+                page = StoryPage.SkeletonEmergence;
+                return;
             }
             gravesVisited |= 1 << slot;
             page = StoryPage.Grave;
         }
 
+        private bool KeepSurprisedGraveContents => secondCampaign && !crystal && GraveOpponent == CombatantId.Skeleton;
+
         public static StoryRun CreateFromCompletion(CombatantId hero, int seed, StoryRun completed)
         {
-            var hasCompletion = completed != null && !completed.secondCampaign && completed.finaleWon && completed.finaleClosed;
+            var hasCompletion = completed != null && completed.FirstCampaignCompleted && completed.finaleClosed;
             var run = Create(hero, seed, hasCompletion ? completed.hero : CombatantId.None,
                 hasCompletion && completed.Fate == ChildFate.Saved, hasCompletion ? 1 : 0);
             if (run.secondCampaign)
             {
                 run.previousVampireSpared = completed.vampireDefeated && !completed.vampireKilled;
                 run.previousGraveyardExplored = completed.GravesExplored == 6;
+                run.previousLakeLadyMet = completed.bridgeFell;
+                run.previousDevourerPoisoned = completed.venomDecisionMade && completed.serpentDefeated &&
+                    !completed.poisonFlask && !completed.emptyFlask &&
+                    (completed.crackItemsCollected & (1 << (int)CrackContent.EmptyFlask)) != 0;
             }
             return run;
         }
@@ -1122,7 +1315,7 @@ namespace IronTournament.Core
 
         public void Validate()
         {
-            if (version != 1 || (hero != CombatantId.Warrior && hero != CombatantId.Mage) ||
+            if (!StoryEncounter.ValidLootHealing(this) || version != 1 || (hero != CombatantId.Warrior && hero != CombatantId.Mage) ||
                 !Enum.IsDefined(typeof(StoryPage), page) || houses == null || houses.Length != 5 ||
                 visited < 0 || visited > 31 || activeHouse < -1 || activeHouse > 4 || dialogue < 0 || dialogue > 80 ||
                 completionOrigin < 0 || victoryHealth < 0 || victoryHealth > 9999 ||
@@ -1170,7 +1363,7 @@ namespace IronTournament.Core
                 if (!mazeStarted || (mazePassages & ~allowed) != 0)
                     throw new ArgumentException("Invalid maze passages.");
             }
-            if ((!secondCampaign && (previousVampireSpared || previousGraveyardExplored || villageVampireMet ||
+            if ((!secondCampaign && (previousVampireSpared || previousGraveyardExplored || previousDevourerPoisoned || previousLakeLadyMet || villageVampireMet ||
                 villageChildMet || villageReunited || secondCampaignBoundary != SecondCampaignStop.None || villageMeeting != VillageMeeting.None)) ||
                 (!Enum.IsDefined(typeof(VillageMeeting), villageMeeting)) ||
                 !Enum.IsDefined(typeof(ItemId), primordialReward) ||
@@ -1179,10 +1372,10 @@ namespace IronTournament.Core
                 (villageMeeting == VillageMeeting.Charles && (page != StoryPage.House || activeHouse != 3 || !previousChildSaved)) ||
                 (villageMeeting == VillageMeeting.Reunion && (page != StoryPage.Village || !villageVampireMet || !villageChildMet)) ||
                 (werewolfBurned && villageReunited) ||
+                (knightSpiritFreed && (!secondCampaign || !knightDefeated)) ||
                 (villageVampireMet && !previousVampireSpared) || (villageChildMet && !previousChildSaved) ||
                 (villageReunited && (!villageVampireMet || !villageChildMet || !crystal)) ||
-                (secondCampaign && page is >= StoryPage.CatacombsEntrance and < StoryPage.LibraryEntrance or
-                    StoryPage.VampireDecision or >= StoryPage.TowerEntrance) ||
+                (secondCampaign && page is >= StoryPage.CatacombsEntrance and < StoryPage.ReunificationEntrance or StoryPage.VampireDecision) ||
                 (secondCampaign && vampireAppeared && (libraryVisited & (1 << 6)) == 0) ||
                 (secondCampaignBoundary != SecondCampaignStop.None && !IsSecondCampaignStopAvailable(secondCampaignBoundary)))
                 throw new ArgumentException("Invalid second campaign checkpoint.");
@@ -1191,14 +1384,34 @@ namespace IronTournament.Core
                 throw new ArgumentException("Invalid Legion allies checkpoint.");
             if (!Enum.IsDefined(typeof(ShadowDepthsStage), shadowDepths) ||
                 (shadowDepths != ShadowDepthsStage.None &&
-                    (!secondCampaign || page != StoryPage.GreaterSpecterAfter || !specterDefeated ||
+                    (!secondCampaign || !specterDefeated ||
+                     (secondPrison == SecondPrisonStage.Departed ? page < StoryPage.ReunificationEntrance : page != StoryPage.GreaterSpecterAfter) ||
                      secondCampaignBoundary is not (SecondCampaignStop.None or SecondCampaignStop.CrystalBridge))) ||
                 (shadowCrystalsCollected & ~ShadowItems) != 0 ||
+                (melodyKeepsakes & ~56) != 0 || melodyKeepsakes != 0 && (!secondCampaign || !hasGraves) ||
+                HasMelodyFragment(5) && (cagesVisited & (1 << (int)CageContent.Remains)) == 0 ||
                 (shadowDepths < ShadowDepthsStage.Cavern && shadowCrystalsCollected != 0) ||
                 (HasShadowCrystal(4) != (shadowDepths >= ShadowDepthsStage.Collapse)) ||
                 (shadowPotionUsed && !HasShadowCrystal(1)) ||
-                ((secondCampaignBoundary == SecondCampaignStop.CrystalBridge) != (shadowDepths == ShadowDepthsStage.Bridge)))
+                ((secondCampaignBoundary == SecondCampaignStop.CrystalBridge) != (KrakenRepelled && secondPrison == SecondPrisonStage.None)))
                 throw new ArgumentException("Invalid Shadow Depths checkpoint.");
+            if (!Enum.IsDefined(typeof(SecondPrisonStage), secondPrison) ||
+                secondHallWhiteKey && (!secondCampaign || (cauldronsVisited & 4) == 0) ||
+                secondHallPotionTaken && (!secondCampaign || (cauldronsVisited & 8) == 0) ||
+                secondPrison != SecondPrisonStage.None && (!secondCampaign ||
+                    (SecondPrisonActive ? page != (bridgeFell ? StoryPage.GreaterSpecterAfter : StoryPage.ReunificationEntrance)
+                        : page < StoryPage.ReunificationEntrance) || bridgeFell && !KrakenRepelled) ||
+                secondPrisonReleased && (!HasSecondPrisonKey || secondPrison < SecondPrisonStage.Cells) ||
+                secondPrisonDevourerDefeated && secondPrison < SecondPrisonStage.Cells ||
+                secondPrison == SecondPrisonStage.Rescue && (!secondPrisonDevourerDefeated || !secondPrisonReleased) ||
+                secondPrison == SecondPrisonStage.Departed && !secondPrisonDevourerDefeated ||
+                secondPrisonIndigoCell != 0 && (secondPrison < SecondPrisonStage.Cells || !bridgeFell ||
+                    !HasShadowCrystal(5) || secondPrisonIndigoCell is not (3 or 4)) ||
+                secondPrisonHealth < 0 || (secondPrisonHealth > 0) != (secondPrisonDevourerDefeated || secondPrisonPotion) ||
+                secondPrisonPotion && (!bridgeFell || secondPrison < SecondPrisonStage.Cells) ||
+                secondPrisonScrolls is < 0 or > 2 || secondPrisonHorns is < 0 or > 2 ||
+                secondPrisonHealth == 0 && (secondPrisonScrolls != 0 || secondPrisonHorns != 0 || secondPrisonGuardianArmed))
+                throw new ArgumentException("Invalid second prison checkpoint.");
             var atFinale = page >= StoryPage.PassageIntro;
             StoryFinale.ValidateCheckpoint(this, atFinale);
             var atTower = page is StoryPage.TowerEntrance or StoryPage.TowerPuzzle or StoryPage.TowerPortal;
@@ -1225,13 +1438,13 @@ namespace IronTournament.Core
                 mask = 0; foreach (var shelf in libraryShelves)
                 { if (shelf < 0 || shelf > 6 || (mask & (1 << shelf)) != 0) throw new ArgumentException("Invalid library layout."); mask |= 1 << shelf; }
             }
-            var atPrison = page == StoryPage.SoulsPrison || page == StoryPage.SoulsCell || page == StoryPage.PrisonerIntro || page == StoryPage.DevourerIntro ||
+            var atPrison = !secondCampaign && (page == StoryPage.SoulsPrison || page == StoryPage.SoulsCell || page == StoryPage.PrisonerIntro || page == StoryPage.DevourerIntro ||
                 page == StoryPage.DevourerChoice || page == StoryPage.DevourerLastLine || page == StoryPage.DevourerBattle || page == StoryPage.DevourerAfter ||
-                ((page == StoryPage.ReunificationEntrance || page == StoryPage.TreasureEntrance || atGuardian) && bridgeFell);
+                ((page == StoryPage.ReunificationEntrance || page == StoryPage.TreasureEntrance || atGuardian) && bridgeFell));
             var atMaze = page == StoryPage.MindMazeAcid || page == StoryPage.MindMaze || page == StoryPage.MindMazeGameOver ||
                 page == StoryPage.SerpentariumEntrance || page == StoryPage.SoulsPrisonEntrance || page == StoryPage.SerpentariumBattle || page == StoryPage.SerpentariumAfter || atPrison;
             var afterCollapse = page == StoryPage.CatacombsCollapse || page == StoryPage.MindMazeEntrance || atMaze;
-            var afterSpecter = page == StoryPage.GreaterSpecterAfter || page == StoryPage.CatacombsEntrance ||
+            var afterSpecter = page == StoryPage.GreaterSpecterAfter || (secondCampaign && bridgeFell && secondPrison == SecondPrisonStage.Departed) || page == StoryPage.CatacombsEntrance ||
                 page == StoryPage.CatacombsCracks || page == StoryPage.CatacombsCrack || afterCollapse;
             var onAlternativePath = page == StoryPage.BridgeFall || page == StoryPage.LakeOfTears || page == StoryPage.WanderersStairs ||
                 page == StoryPage.GreaterSpecterIntro || page == StoryPage.GreaterSpecterBattle || afterSpecter;
@@ -1265,9 +1478,15 @@ namespace IronTournament.Core
                     throw new ArgumentException("Letters must be adjacent.");
                 if ((lucy < 0 || samuel < 0) && (!skeletonAppeared || skeletonGraveNumber == 0))
                     throw new ArgumentException("Missing grave letter.");
-                if (skeletonGraveNumber != 0 && graves[skeletonGraveNumber - 1] !=
-                    (int)(skeletonAppeared ? GraveContent.Skeleton : GraveContent.Empty))
-                    throw new ArgumentException("Invalid skeleton grave.");
+                if (skeletonGraveNumber != 0)
+                {
+                    var skeletonGrave = (GraveContent)graves[skeletonGraveNumber - 1];
+                    var validGrave = skeletonAppeared
+                        ? skeletonGrave == GraveContent.Skeleton ||
+                            KeepSurprisedGraveContents && (mask & (1 << (int)GraveContent.Skeleton)) == 0
+                        : skeletonGrave == GraveContent.Empty;
+                    if (!validGrave) throw new ArgumentException("Invalid skeleton grave.");
+                }
             }
             if ((page == StoryPage.House && activeHouse < 0) ||
                 (room && (page != StoryPage.House || activeHouse < 2)) ||
@@ -1314,6 +1533,7 @@ namespace IronTournament.Core
                 (page == StoryPage.CarnalHall && werewolfDefeated && werewolfReward == ItemId.None) ||
                 (page == StoryPage.BridgeCage ? activeCage < 0 || (cagesVisited & (1 << activeCage)) == 0 : activeCage != -1) ||
                 (bridgeFell != onAlternativePath) ||
+                (bridgeThrewIntoCourtyard && (!secondCampaign || page != StoryPage.Courtyard || CagesExplored == 0)) ||
                 (!specterDefeated && (specterHealth != 0 || specterScrolls != 0 || specterHorns != 0 || specterGuardianArmed)) ||
                 (specterDefeated != afterSpecter) || (specterDefeated && specterHealth <= 0) ||
                 (!hasCracks && (cracksVisited != 0 || crackItemsCollected != 0 || activeCrack != -1 || whiteKey || indigoKey || emptyFlask || healingPotion)) ||
@@ -1333,15 +1553,15 @@ namespace IronTournament.Core
                 (indigoKey && (crackItemsCollected & (1 << (int)CrackContent.IndigoKey)) == 0) ||
                 (emptyFlask && (crackItemsCollected & (1 << (int)CrackContent.EmptyFlask)) == 0) ||
                 (healingPotion && (crackItemsCollected & (1 << (int)CrackContent.HealingPotion)) == 0) ||
-                (!atPrison && (prisonVisited != 0 || prisonOpened != 0 || activeCell != -1 || prisonerEncountered || (!atLibrary && (arcaneLightning || secretRiposte)) ||
+                (!atPrison && (prisonVisited != 0 || prisonOpened != 0 || activeCell != -1 || prisonerEncountered || (!atLibrary && secondPrisonIndigoCell == 0 && (arcaneLightning || secretRiposte)) ||
                     venomDecisionMade || devourerDefeated || devourerScrolls != 0 || devourerHorns != 0 || devourerGuardianArmed)) ||
                 (atPrison && (prisonOpened & (1 << 1)) == 0) ||
                 ((prisonOpened & ~(prisonVisited | (1 << 1))) != 0) ||
                 ((prisonOpened & (1 << 2)) != 0 && (prisonOpened & (1 << 3)) != 0) ||
                 (whiteKey && (prisonOpened & 1) != 0) || (indigoKey && (prisonOpened & 12) != 0) ||
                 (page == StoryPage.SoulsCell ? activeCell < 0 || (prisonVisited & (1 << activeCell)) == 0 : activeCell != -1) ||
-                (arcaneLightning && (hero != CombatantId.Mage || ((prisonOpened & (1 << 3)) == 0 && (libraryVisited & (1 << 4)) == 0))) ||
-                (secretRiposte && (hero != CombatantId.Warrior || ((prisonOpened & (1 << 2)) == 0 && (libraryVisited & (1 << 5)) == 0))) ||
+                (arcaneLightning && (hero != CombatantId.Mage || ((prisonOpened & (1 << 3)) == 0 && secondPrisonIndigoCell != 4 && (libraryVisited & (1 << 4)) == 0))) ||
+                (secretRiposte && (hero != CombatantId.Warrior || ((prisonOpened & (1 << 2)) == 0 && secondPrisonIndigoCell != 3 && (libraryVisited & (1 << 5)) == 0))) ||
                 ((page == StoryPage.PrisonerIntro || page == StoryPage.DevourerIntro || page == StoryPage.DevourerChoice || page == StoryPage.DevourerLastLine ||
                     page == StoryPage.DevourerBattle || page == StoryPage.DevourerAfter) && (!prisonerEncountered || (prisonVisited & (1 << 4)) == 0)) ||
                 (prisonerEncountered && (prisonVisited & (1 << 4)) == 0) || (venomDecisionMade && !prisonerEncountered) ||
@@ -1349,7 +1569,7 @@ namespace IronTournament.Core
                 (!devourerDefeated && (devourerScrolls != 0 || devourerHorns != 0 || devourerGuardianArmed || (prisonOpened & (1 << 4)) != 0)) ||
                 (devourerDefeated && (page != StoryPage.DevourerAfter && page != StoryPage.SoulsPrison && page != StoryPage.SoulsCell &&
                     page != StoryPage.ReunificationEntrance && page != StoryPage.TreasureEntrance && !atGuardian)) ||
-                (atGuardian && (guardianAnswers == null || (bridgeFell ? !devourerDefeated : !vampireDefeated))) ||
+                (atGuardian && (guardianAnswers == null || (bridgeFell ? !(secondCampaign ? secondPrisonDevourerDefeated : devourerDefeated) : !vampireDefeated))) ||
                 (page == StoryPage.GuardianQuestions && guardianAnswers.Length >= GuardianQuestionCount) ||
                 (atGuardian && page != StoryPage.GuardianQuestions && guardianAnswers.Length != GuardianQuestionCount) ||
                 (!atGuardian && guardianAnswers != null && guardianAnswers.Length != 0) ||

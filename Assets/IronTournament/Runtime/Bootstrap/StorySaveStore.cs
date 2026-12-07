@@ -23,6 +23,7 @@ namespace IronTournament.Bootstrap
             if (best == null) return false;
             run = Deserialize(best.payload);
             run.MigrateShadowDepths();
+            run.MigrateSecondCampaignBoundary();
             run.MigrateLegacyGrave();
             run.MigrateLegacyCages();
             return true;

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using IronTournament.Core;
 using UnityEngine;
@@ -8,7 +9,13 @@ namespace IronTournament.Presentation
     internal sealed class StoryAudio : MonoBehaviour
     {
         private static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+        private const float MusicVolume = .22f;
+        private const float FadeDuration = 3f;
+        private const float SilenceDuration = 2f;
         private AudioSource effects, ambient;
+        private AudioClip requestedAmbience;
+        private Coroutine ambienceTransition;
+        private double silentUntil;
         private static readonly float[] crystalFrequencies = { 523.25f, 293.66f, 329.63f, 349.23f, 392f, 440f, 493.88f, 231f };
         private static readonly AudioClip[] crystalNotes = new AudioClip[crystalFrequencies.Length];
 
@@ -67,17 +74,60 @@ namespace IronTournament.Presentation
         public void SetAmbience(string name)
         {
             var clip = Clip(name);
-            if (ambient == null && clip == null) return;
+            if (requestedAmbience == clip) return;
+            requestedAmbience = clip;
             if (ambient == null)
             {
                 ambient = CreateSource();
                 ambient.loop = true;
-                ambient.volume = .16f;
+                ambient.volume = 0;
             }
-            if (ambient.clip == clip) return;
+            if (ambienceTransition == null)
+                ambienceTransition = StartCoroutine(PlayAmbience());
+        }
+
+        private IEnumerator PlayAmbience()
+        {
+            while (requestedAmbience != null)
+            {
+                while (requestedAmbience != null && Time.unscaledTimeAsDouble < silentUntil)
+                    yield return null;
+                var clip = requestedAmbience;
+                if (clip == null) break;
+                var started = Time.unscaledTimeAsDouble;
+                ambient.clip = clip;
+                ambient.Play();
+                while (requestedAmbience == clip)
+                {
+                    ambient.volume = MusicVolume * Mathf.Clamp01((float)(Time.unscaledTimeAsDouble - started) / FadeDuration);
+                    yield return null;
+                }
+                var fadeOutStart = Time.unscaledTimeAsDouble;
+                var volume = ambient.volume;
+                while (Time.unscaledTimeAsDouble < fadeOutStart + FadeDuration)
+                {
+                    ambient.volume = volume * (1 - (float)(Time.unscaledTimeAsDouble - fadeOutStart) / FadeDuration);
+                    yield return null;
+                }
+                ambient.volume = 0;
+                ambient.Stop();
+                ambient.clip = null;
+                silentUntil = Time.unscaledTimeAsDouble + SilenceDuration;
+            }
+            ambienceTransition = null;
+        }
+
+        private void OnEnable() => silentUntil = Time.unscaledTimeAsDouble + SilenceDuration;
+
+        private void OnDisable()
+        {
+            if (ambienceTransition != null) StopCoroutine(ambienceTransition);
+            ambienceTransition = null;
+            requestedAmbience = null;
+            if (ambient == null) return;
             ambient.Stop();
-            ambient.clip = clip;
-            if (clip != null) ambient.Play();
+            ambient.clip = null;
+            ambient.volume = 0;
         }
 
         public void PlayAbility(CombatantId actor, AbilityId ability)
@@ -92,7 +142,7 @@ namespace IronTournament.Presentation
                 AbilityId.AncientFlash => "Magic",
                 AbilityId.Fury or AbilityId.EagleScream or AbilityId.CrystalRoar => "Rage",
                 AbilityId.MalignantMirror or AbilityId.StatueBarrier => "Shield",
-                AbilityId.DemonicSpear or AbilityId.DeathReflection => "Arcane",
+                AbilityId.DemonicSpear or AbilityId.DeathReflection or AbilityId.VitalAbsorption => "Arcane",
                 _ => null
             });
         }

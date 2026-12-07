@@ -20,6 +20,16 @@ namespace IronTournament.Core
         private int opponentIndex;
         private readonly CombatantState reinforcement;
         private bool allyJoined;
+        private CombatantState[] legion = Array.Empty<CombatantState>();
+        public IReadOnlyList<CombatantState> Legion => Array.AsReadOnly(legion);
+        public bool KingConfrontation { get; internal set; }
+        internal int KingTargetIndex;
+        internal bool LegionVampireHealed;
+
+        internal void JoinLegion(CombatantState[] allies)
+        {
+            legion = allies.Select(ally => ally.Clone()).ToArray();
+        }
         public CombatantState Ally => allyJoined ? reinforcement : null;
 
         internal bool TryDeployAlly()
@@ -89,6 +99,10 @@ namespace IronTournament.Core
 
         public bool HeroBlinded { get; internal set; }
 
+        internal bool KingDrainedLife;
+        internal int RestrictionExpires, EruptionDamage, EruptionTicks, NecromancerRotation, SerpentPoisonTicks;
+        internal int EruptionReady, SoulDrainReady, NecromancerBarrierReady;
+        internal bool HeroSpecialsLocked;
         internal int SpecialReady, MirrorReady, BlockPercent, ReflectPercent, HeroAttackPercent = 100;
         internal readonly Dictionary<AbilityId, int> ReceivedAbilities = new();
         internal readonly Dictionary<AbilityId, int> ReflectedReady = new();
@@ -96,6 +110,20 @@ namespace IronTournament.Core
         private void RestoreOpponentAbilities(BattleState source)
         {
             HeroBlinded = source.HeroBlinded;
+            KingConfrontation = source.KingConfrontation;
+            KingTargetIndex = source.KingTargetIndex;
+            LegionVampireHealed = source.LegionVampireHealed;
+            JoinLegion(source.legion);
+            KingDrainedLife = source.KingDrainedLife;
+            RestrictionExpires = source.RestrictionExpires;
+            EruptionDamage = source.EruptionDamage;
+            EruptionTicks = source.EruptionTicks;
+            NecromancerRotation = source.NecromancerRotation;
+            SerpentPoisonTicks = source.SerpentPoisonTicks;
+            EruptionReady = source.EruptionReady;
+            SoulDrainReady = source.SoulDrainReady;
+            NecromancerBarrierReady = source.NecromancerBarrierReady;
+            HeroSpecialsLocked = source.HeroSpecialsLocked;
             SpecialReady = source.SpecialReady;
             MirrorReady = source.MirrorReady;
             BlockPercent = source.BlockPercent;
@@ -118,7 +146,7 @@ namespace IronTournament.Core
         public bool OpponentStunned { get; private set; }
         public bool RipostePrepared { get; private set; }
         public bool OpponentWeakened { get; private set; }
-        internal void StartStoryAbilityCooldown() => StoryAbilityCooldown = 1;
+        internal void StartStoryAbilityCooldown(int turns) => StoryAbilityCooldown = turns;
         internal void AdvanceStoryAbilityCooldown()
         {
             StoryAbilityCooldown = Math.Max(0, StoryAbilityCooldown - 1);
