@@ -796,35 +796,6 @@ namespace IronTournament.Presentation
         public void PlayCrystalNote(int note) => sounds.PlayCrystalNote(note);
         public void ShakeScene() => StartCoroutine(ShakeTower(scene, null));
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        public Button MapHotspot(string caption, Vector2 anchor, Action action, bool visited = false, bool reward = false, string label = "")
-        {
-            var rect = Rect(caption, scene, anchor.x, anchor.y, 0, 0);
-            rect.sizeDelta = Vector2.one * 44;
-            var hit = rect.gameObject.AddComponent<Image>();
-            hit.color = Color.clear;
-            var button = rect.gameObject.AddComponent<Button>();
-            var diamond = Rect("Losango", rect, .5f, .5f, 0, 0);
-            diamond.sizeDelta = Vector2.one * (string.IsNullOrEmpty(label) && !visited ? 12 : 17);
-            diamond.localRotation = Quaternion.Euler(0, 0, 45);
-            var marker = diamond.gameObject.AddComponent<Image>();
-            marker.color = reward ? new Color32(137, 213, 233, 255) : visited ? new Color32(177, 174, 180, 255) : Gold;
-            marker.raycastTarget = false;
-            AddOutline(marker, new Vector2(2, -2));
-            button.targetGraphic = marker;
-            var legend = Label(rect, visited ? "✓" : label, 0, 0, 1, 1, 12, Ink);
-            legend.alignment = TextAnchor.MiddleCenter;
-            button.onClick.AddListener(() =>
-            {
-                if (!button.isActiveAndEnabled || !button.interactable) return;
-                PlaySound("Inspect");
-                action();
-            });
-            return button;
-        }
-
-#endif
-
         public void Hotspot(string caption, float x, float y, Action action, bool visited = false, bool reward = false, bool danger = false, string display = null, bool investigation = true)
         {
             var width = investigation ? .11f : display == null ? .16f : .11f;
