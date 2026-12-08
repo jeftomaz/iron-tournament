@@ -199,7 +199,8 @@ namespace IronTournament.Core
         public CombatantId RuinsOpponent => secondCampaign ? CombatantId.StoneColossus : CombatantId.GreaterSpecter;
         public CombatantId HallOpponent => secondCampaign ? CombatantId.LupineBeast : CombatantId.Werewolf;
         public CombatantId LibraryOpponent => secondCampaign ? CombatantId.PrimordialVampire : CombatantId.Vampire;
-        public int ExperiencePoints => KrakenRepelled ? 2 : 0;
+        public int ExperiencePoints => (KrakenRepelled ? 2 : 0) +
+            (secondCampaign && guardianDefeated ? 2 : 0) + (secondCampaign && necromancerFirstDefeated ? 2 : 0);
         public int SalvationFragments => LegionFragmentSources.Count();
         public bool LegionAmuletActive => SalvationFragments >= 2;
 
@@ -423,6 +424,7 @@ namespace IronTournament.Core
         public bool finaleDirect;
         public bool necromancerFirstDefeated, unionGem;
         public CrownEnding crownEnding;
+        public LegionAlly finaleSurvivors;
         public NecromancerSacrifice necromancerSacrifice;
         private bool GuardianRecruited => secondCampaign && guardianDefeated && GuardianPath() == GuardianDisposition.Just;
         private LegionAlly RecruitedLegionAllies => legionAllies |

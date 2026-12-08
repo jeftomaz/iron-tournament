@@ -66,7 +66,16 @@ namespace IronTournament.Bootstrap
             switch (run.page)
             {
                 case StoryPage.ReunificationEntrance:
-                    Dialogue("secondReunification", content.reunionChamber, "O caminho reunificado", DrawSecondReunification);
+                    if (!run.bridgeFell && run.secondPrison == SecondPrisonStage.Departed)
+                    {
+                        DrawSecondReunification();
+                        return true;
+                    }
+                    Dialogue("secondReunification", content.reunionChamber, "O caminho reunificado", () =>
+                    {
+                        if (run.dialogue == content.Dialogue("secondReunification").Length) StartCoroutine(OpenReunificationDoor());
+                        else DrawSecondReunification();
+                    });
                     return true;
                 case StoryPage.Rescue:
                     var offscreenGoblin = run.previousChildSaved && run.dialogue == 0;
@@ -404,6 +413,8 @@ namespace IronTournament.Bootstrap
         private void DrawSecondReunification()
         {
             Draw(content.reunionChamber, "O caminho reunificado");
+            ReunificationDoor(0);
+            DrawReunificationHero();
             var canVisit = !run.bridgeFell && run.secondPrison == SecondPrisonStage.None;
             view.Choice("Entrar na Câmara das Relíquias", () => { run.EnterTreasureRoom(); Save(); Render(); }, 0, canVisit ? 2 : 1);
             if (canVisit) view.Choice("Descer à Prisão de Almas", EnterSecondPrison, 1, 2, StoryButtonStyle.Secondary);
@@ -1016,7 +1027,6 @@ namespace IronTournament.Bootstrap
                     or "secondPrimordialAfter" or "secondPrimordialAfterReunited" or "secondPrimordialAfterAlone" => (.30f, .20f, .16f),
                 "secondPrisonEntrance" => (.50f, .16f, .19f),
                 "secondDevourerWithPrisoner" or "secondPrisonRescue" or "secondPrisonRescueAfterAcid" => (.47f, .14f, .25f),
-                "secondReunification" => (.32f, .15f, .22f),
                 "secondShadowTunnel" when line == 5 => (.46f, .21f, .15f),
                 "secondShadowTunnel" when line == 6 => (.43f, .25f, .13f),
                 "secondShadowTunnel" => (.50f, .21f, .16f),

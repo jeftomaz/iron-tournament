@@ -126,6 +126,7 @@ namespace IronTournament.Core
                     encounterStart.KingConfrontation = true;
                     turnStart = null;
                     foreach (var ally in State.Legion) events.Add(new AllyJoinedEvent(ally.Id));
+                    Heal(State.Opponent, State.Opponent.Stats.MaximumHealth, events);
                 }
                 else PlayRound(action, events);
             }

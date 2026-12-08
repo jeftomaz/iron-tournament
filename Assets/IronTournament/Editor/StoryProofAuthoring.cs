@@ -274,6 +274,7 @@ namespace IronTournament.Editor
             content.guardianMask = LargestSprite(Items + "treasure_guardian_mask.png");
             content.destinyCrystal = LargestSprite(Items + "destiny_crystal.png");
             content.legionFragment = LargestSprite(Items + "legion_amulet_fragment.png");
+            content.legionAmulet = LargestSprite(Items + "legion_amulet.png");
             content.foodPortion = LargestSprite(Items + "food_portion.png");
             content.chaosSword = LargestSprite(Items + "chaos_sword.png");
             content.flameCloak = LargestSprite(Items + "flame_cloak.png");
@@ -353,6 +354,11 @@ namespace IronTournament.Editor
             const string characters = art + "Characters/";
             content.towerPortalHand = Import("portal_skeleton_hand", true, Tower);
             content.passageFrontal = Import("floating_island_frontal", false, passage);
+            content.sacrificeLightBeam = LargestSprite(passage + "sacrifice_light_beam.png");
+            content.unionGemArt = LargestSprite(Items + "union_gem.png");
+            content.necromancerCaptureEnergy = LargestSprite("Assets/Resources/StoryVfx/necromancer-capture-energy.png");
+            content.necromancerProjection = CharacterPose("Necromancer/Static/Spectral_Projection", "south-west");
+            content.necromancerSoulDrain = CharacterPose("Necromancer/Static/Soul_Drain", "south-west");
             content.passageArena = Import("floating_island_isometric", false, passage);
             content.passageSkeletonsCombat = LargestSprite(passage + "passage_dimension_combat_skeletons_background.png");
             content.passageCombat = LargestSprite(passage + "passage_dimension_combat_mortal_projection_background.png");
@@ -365,6 +371,8 @@ namespace IronTournament.Editor
             content.fallenKing = LargestSprite(art + "Characters/Fallen_King/Static/Weakened/rotations/south-west.png");
             content.demonWarriorFinal = LargestSprite(art + "Characters/Demon_Warrior_Final/Static/Idle/rotations/south-east.png");
             content.demonMageFinal = LargestSprite(art + "Characters/Demon_Mage_Final/Static/Idle/rotations/south-east.png");
+            content.warriorCrownActivation = LargestSprite(art + "Characters/Demon_Warrior/Static/Crown_Activation/rotations/south-east.png");
+            content.mageCrownActivation = LargestSprite(art + "Characters/Demon_Mage/Static/Crown_Activation/rotations/south-east.png");
             content.melodyFragments = Enumerable.Range(1, 6)
                 .Select(index => LargestSprite(art + $"Objects/items/ancient_melody_fragments/fragment_{index:00}.png")).ToArray();
             content.statuesCombat = LargestSprite(den + "death_den_combat_statues_background.png");

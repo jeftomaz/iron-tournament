@@ -1446,6 +1446,50 @@ namespace IronTournament.Presentation.Tests
         }
 
         [UnityTest]
+        public IEnumerator SecondCampaignSacrificeResumesInTheLightAndHealsBeforeTheRematch()
+        {
+            yield return Load();
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var settingsType = typeof(StoryProofController).Assembly.GetType("IronTournament.Bootstrap.StoryDevelopmentScenario");
+            var settings = Activator.CreateInstance(settingsType, true);
+            settingsType.GetField("Page", instance).SetValue(settings, StoryPage.PassageThreat);
+            settingsType.GetField("SecondCampaign", instance).SetValue(settings, true);
+            settingsType.GetField("PrisonRoute", instance).SetValue(settings, false);
+            settingsType.GetField("Guardian", instance).SetValue(settings, GuardianDisposition.Pragmatic);
+            var content = AssetDatabase.LoadAssetAtPath<StoryContent>("Assets/IronTournament/Content/Story/StoryProof.asset");
+            var run = (StoryRun)settingsType.GetMethod("Build", instance).Invoke(settings, new object[] { content });
+            run.necromancerFirstDefeated = true;
+            run.dialogue = content.Dialogue("secondNecromancerCaptive").Length;
+            var store = new StorySaveStore(Prefix);
+            Assert.That(store.Save(run), Is.True);
+            var home = typeof(StoryProofController).GetMethod("Home", instance);
+            home.Invoke(controller, null);
+            Click("Continuar");
+            var capture = view.SceneArea.GetComponentsInChildren<Image>().Select(image => image.sprite);
+            Assert.That(capture, Does.Contain(content.capturedVampire));
+            Assert.That(capture, Does.Contain(content.necromancerCaptureEnergy));
+            Click("Sacrificar-se");
+            Assert.That(controller.Run.finaleHealth, Is.EqualTo(1));
+            Click("Continuar");
+            var deadline = Time.realtimeSinceStartup + 9f;
+            while (controller.Run.dialogue == 0 && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(controller.Run.dialogue, Is.EqualTo(1));
+
+            home.Invoke(controller, null);
+            Click("Continuar");
+            Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(content.sacrificeLightBeam));
+            while (controller.Run.dialogue < 5) Click("Continuar");
+            Click("Continuar");
+            deadline = Time.realtimeSinceStartup + 4f;
+            while (controller.Run.dialogue == 5 && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(controller.Run.dialogue, Is.EqualTo(6));
+            yield return AdvanceTo(StoryPage.FinaleBattle);
+            Assert.That(controller.ActiveBattle.State.Opponent.Id, Is.EqualTo(CombatantId.Necromancer));
+            Assert.That(controller.ActiveBattle.State.Hero.CurrentHealth,
+                Is.EqualTo(controller.ActiveBattle.State.Hero.Stats.MaximumHealth));
+        }
+
+        [UnityTest]
         public IEnumerator GuardianQuestionPresentsAllThreeChoices()
         {
             yield return Load(); controller.Begin(CombatantId.Warrior, 12);

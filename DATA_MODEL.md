@@ -152,8 +152,9 @@ Local: `Assets/IronTournament/Content/`. `Campaign.asset` é a composição can�
 - A Dimensão Passagem começa com três esqueletos que agem em ordem após o herói e termina com a Projeção Mortal (205 HP, 38 ATQ, 42 DEF e Fúria A). A vitória sobre a Projeção dá +10 ATQ e +5 DEF.
 - O Recanto tem Leão (125/30/35), Cordeiro e Águia (115/30/35), com +10 ATQ/+5 DEF de experiência cada, e duas formas do Rei Demônio (270/35/55 e 420/50/60, Fúria S). O Espelho Maligno devolve 50–75% do dano infligido. O Reflexo da Morte aplica 48% do dano após a DEF restante ao aplicar a penetração do golpe aprendido. As estátuas e a primeira forma oferecem um entre dois saques. Na campanha 1, a captura na segunda forma ou ao atingir 126 HP do Rei registra a conclusão. Na campanha 2, dois aliados convocados juntos quebram o selo. A derrota mostra “O Mal Triunfa”. A vitória registra a escolha e o desfecho da coroa.
 
-- A segunda campanha persiste a fase da Prisão, as chaves consumidas, o resgate e os recursos da jornada. A escolha do Necromante determina a cura antes da revanche e retira da convocação um aliado que foi sacrificado.
+- A segunda campanha persiste a fase da Prisão, as chaves consumidas, o resgate e os recursos da jornada. O sacrifício do herói registra 1 HP no checkpoint e a cena de renascimento repõe o HP máximo antes da revanche. Sacrificar o cativo mantém o HP e exclui o aliado da convocação. A vitória sobre o Guardião e a primeira vitória sobre o Necromante concedem 2 XP cada, derivados dos resultados salvos.
 - A convocação fica disponível abaixo de 30% de HP do protagonista na segunda forma, com dois fragmentos e a Gema da União. Cada aliado vivo age por rodada e o Rei alterna o alvo. A escolha da coroa persiste em etapas distintas. Checkpoints de combate continuam restaurando a entrada do encontro.
+- O Rei repõe o HP no confronto abaixo de 30% e após a entrada da Legião, caso já tenha sofrido dano. `finaleSurvivors` registra os aliados vivos na vitória e aceita apenas membros recrutados e disponíveis. Checkpoints anteriores à inclusão do campo carregam o desfecho com a lista vazia.
 
 ### Regras de combate narrativo
 

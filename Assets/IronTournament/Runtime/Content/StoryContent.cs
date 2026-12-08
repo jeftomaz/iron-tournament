@@ -111,8 +111,10 @@ namespace IronTournament.Content
         public Sprite towerArch, towerWall, towerPortalHand;
         public Sprite towerLionStatue, towerLambStatue, towerEagleStatue;
         public Sprite passageFrontal, passageArena, passageSkeletonsCombat, passageCombat, necromancerCombat, projectionCloseUp, projectionLeftHand, projectionRightHand;
+        public Sprite sacrificeLightBeam, unionGemArt, necromancerCaptureEnergy, necromancerProjection, necromancerSoulDrain;
         public Sprite projectionLeftAttack, projectionRightAttack, projectionLeftHurt, projectionRightHurt;
         public Sprite prisonerWarrior, prisonerMage, capturedLady, capturedVampire, capturedSpecter, fallenKing, demonWarriorFinal, demonMageFinal;
+        public Sprite legionAmulet, warriorCrownActivation, mageCrownActivation;
         public Sprite[] melodyFragments;
         public Sprite statuesCombat, kingCombat, kingFinalCombat;
         public Sprite deathDenAnteroom, deathDenCorridor, deathDenWhole, deathDenCracked, deathDenDimension;

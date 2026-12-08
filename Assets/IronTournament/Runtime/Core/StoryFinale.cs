@@ -67,22 +67,24 @@ namespace IronTournament.Core
             {
                 if (ally == LegionAlly.None || (run.AvailableLegionAllies & ally) == 0) continue;
                 var profile = StoryEncounter.LegionAllyProfile(ally);
-                var id = ally switch
-                {
-                    LegionAlly.Vampire => CombatantId.Vampire,
-                    LegionAlly.Werewolf => CombatantId.Werewolf,
-                    LegionAlly.LakeLady => CombatantId.LakeLady,
-                    LegionAlly.PreviousHero => run.hero == CombatantId.Mage ? CombatantId.Warrior : CombatantId.Mage,
-                    LegionAlly.KnightSpirit => CombatantId.Knight,
-                    LegionAlly.TreasureGuardian => CombatantId.TreasureGuardian,
-                    _ => throw new ArgumentOutOfRangeException(nameof(ally))
-                };
+                var id = AllyCombatant(run, ally);
                 var config = new CombatantConfiguration(id, CombatantSide.Enemy, profile.Name, profile.Stats,
                     new List<AbilityConfiguration>(abilities));
                 allies.Add(new CombatantState(config, profile.Stats));
             }
             return allies.ToArray();
         }
+
+        public static CombatantId AllyCombatant(StoryRun run, LegionAlly ally) => ally switch
+        {
+            LegionAlly.Vampire => CombatantId.Vampire,
+            LegionAlly.Werewolf => CombatantId.Werewolf,
+            LegionAlly.LakeLady => CombatantId.LakeLady,
+            LegionAlly.PreviousHero => run.hero == CombatantId.Mage ? CombatantId.Warrior : CombatantId.Mage,
+            LegionAlly.KnightSpirit => CombatantId.Knight,
+            LegionAlly.TreasureGuardian => CombatantId.TreasureGuardian,
+            _ => throw new ArgumentOutOfRangeException(nameof(ally))
+        };
 
         private static string Name(CombatantId id) => id switch
         {
@@ -130,6 +132,12 @@ namespace IronTournament.Core
                     break;
                 case LastKing:
                     if (!run.secondCampaign) throw new InvalidOperationException("The king's seal is still active.");
+                    foreach (LegionAlly ally in Enum.GetValues(typeof(LegionAlly)))
+                    {
+                        if ((run.AvailableLegionAllies & ally) == 0) continue;
+                        foreach (var combatant in battle.State.Legion)
+                            if (!combatant.IsDefeated && combatant.Id == AllyCombatant(run, ally)) run.finaleSurvivors |= ally;
+                    }
                     run.finaleWon = true;
                     Move(run, StoryPage.FinaleDialogue);
                     break;
@@ -147,13 +155,20 @@ namespace IronTournament.Core
                 hero.Id != run.hero || hero.IsDefeated)
                 throw new InvalidOperationException("The sacrifice choice is unavailable.");
             if (choice == NecromancerSacrifice.Hero)
-            {
                 hero.TakeDamage(hero.CurrentHealth - 1);
-                hero.Heal(int.MaxValue);
-            }
             run.necromancerSacrifice = choice;
             RecordResources(run, hero);
             run.dialogue = 0;
+        }
+
+        public static void ReviveSacrifice(StoryRun run, CombatantState hero)
+        {
+            run.Validate();
+            if (run.page != StoryPage.PassageThreat || run.necromancerSacrifice != NecromancerSacrifice.Hero ||
+                hero.Id != run.hero || hero.IsDefeated)
+                throw new InvalidOperationException("The sacrifice revival is unavailable.");
+            hero.Heal(int.MaxValue);
+            RecordResources(run, hero);
         }
 
         public static IReadOnlyList<ItemConfiguration> Rewards(StoryRun run, IReadOnlyList<ItemConfiguration> pool, int stage)
@@ -241,6 +256,7 @@ namespace IronTournament.Core
             var rewards = run.finaleRewards;
             var allies = (int)run.AvailableLegionAllies;
             if (run.secondCampaign && run.finaleWon && (!run.unionGem || !run.LegionAmuletActive || (allies & (allies - 1)) == 0) ||
+                run.finaleSurvivors != LegionAlly.None && (!run.secondCampaign || !run.finaleWon || (run.finaleSurvivors & ~run.AvailableLegionAllies) != 0) ||
                 !Enum.IsDefined(typeof(CrownEnding), run.crownEnding) ||
                 run.crownEnding != CrownEnding.None && (!run.secondCampaign || !run.finaleWon ||
                     run.page is not (StoryPage.FinaleDialogue or StoryPage.FinaleCard)) ||

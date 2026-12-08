@@ -195,7 +195,7 @@ namespace IronTournament.Presentation
             image.raycastTarget = false;
             if (outgoingArt != null) FadeTransition(stage, Color.white, .20f, outgoingArt);
 
-            var chapterName = chapter == 7 ? "Capítulo III B · As Profundezas Sombrias" :
+            var chapterName = chapter == 8 ? "Capítulo V · Aquilo Que Traz a Noite" : chapter == 7 ? "Capítulo III B · As Profundezas Sombrias" :
                 chapter == 6 ? "Capítulo V · Aquele Que Traz a Noite" : chapter == 5 ? "Capítulo IV · O Caminho para Revelação" :
                 chapter == 4 ? "Capítulo III A · O Templo da Morte" : chapter == 3 ? "Capítulo III B · As Catacumbas do Desespero" :
                 chapter == 2 ? "Capítulo II · A Entrada do Abismo" : "Capítulo I · O Caminho para o Fim do Mundo";
@@ -292,6 +292,7 @@ namespace IronTournament.Presentation
         }
 
         public void RevealAfterBlackout() => revealColor = Color.black;
+        public void RevealAfterFlash() => revealColor = Color.white;
 
         public IEnumerator Whiteout()
         {
@@ -999,7 +1000,7 @@ namespace IronTournament.Presentation
             return image;
         }
 
-        public IEnumerator OpenDoubleDoor(Sprite wall, Sprite interior, Rect doorway)
+        public IEnumerator OpenDoubleDoor(Sprite wall, Sprite interior, Rect doorway, float duration = .65f)
         {
             var opening = SpriteSection(interior, new Rect(.25f, .30f, .50f, .55f), doorway);
             opening.color = new Color(.65f, .55f, .48f);
@@ -1008,10 +1009,9 @@ namespace IronTournament.Presentation
             var right = new Rect(doorway.center.x, doorway.y, halfWidth, doorway.height);
             var leftLeaf = SpriteSection(wall, left, left).rectTransform;
             var rightLeaf = SpriteSection(wall, right, right).rectTransform;
-            const float duration = .65f;
             for (var elapsed = 0f; ; elapsed += Time.unscaledDeltaTime)
             {
-                var progress = Mathf.SmoothStep(0, .90f, Mathf.Clamp01(elapsed / duration));
+                var progress = duration <= 0 ? .90f : Mathf.SmoothStep(0, .90f, Mathf.Clamp01(elapsed / duration));
                 leftLeaf.anchorMax = new Vector2(doorway.center.x - halfWidth * progress, doorway.yMax);
                 rightLeaf.anchorMin = new Vector2(doorway.center.x + halfWidth * progress, doorway.yMin);
                 if (elapsed >= duration) break;

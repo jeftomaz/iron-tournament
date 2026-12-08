@@ -469,11 +469,8 @@ namespace IronTournament.Bootstrap
                     Dialogue("devourerAfter", content.prisonScenes[gateIntact ? 1 : 10], "O Devorador caiu",
                         () => { run.ReturnToPrisonAfterDevourer(); battle = null; Save(); Render(); }); break;
                 case StoryPage.ReunificationEntrance:
-                    Dialogue("reunification", content.reunionChamber, "O caminho reunificado", () =>
-                    {
-                        if (run.secondCampaign) EnterRelicChamber();
-                        else StartCoroutine(OpenReunificationDoor());
-                    }); break;
+                    Dialogue("reunification", content.reunionChamber, "O caminho reunificado",
+                        () => StartCoroutine(OpenReunificationDoor())); break;
                 case StoryPage.TreasureEntrance:
                     Dialogue("treasureEntrance", content.treasureScenes[run.dialogue == 0 ? 0 : 1], "Câmara das Relíquias",
                         () => { run.BeginGuardianQuestions(); Save(); Render(); }); break;
@@ -485,7 +482,8 @@ namespace IronTournament.Bootstrap
                 case StoryPage.GuardianBattle:
                     if (battle == null || battle.State.Opponent.Id != CombatantId.TreasureGuardian) StartGuardianBattle(); else BattleScreen(); break;
                 case StoryPage.GuardianAfter:
-                    Dialogue(run.GuardianPath() == GuardianDisposition.Just ? "guardianAfterJust" : "guardianAfterDisciplined",
+                    Dialogue(run.GuardianPath() != GuardianDisposition.Just ? "guardianAfterDisciplined" :
+                        run.secondCampaign ? "secondGuardianAfterJust" : "guardianAfterJust",
                         content.treasureScenes[1], "O Guardião do Tesouro", FinishGuardianScene); break;
                 case StoryPage.TreasureExplore: TreasureExplore(); break;
                 case StoryPage.TreasureFinished:
@@ -588,9 +586,9 @@ namespace IronTournament.Bootstrap
             var mazeExit = run.page == StoryPage.SerpentariumEntrance || run.page == StoryPage.SoulsPrisonEntrance;
             var announcement = notice ?? (mazeExit && mazeAcidDamage > 0 ? $"Ácido: -{mazeAcidDamage} HP" : null);
             view.Draw(image, title, "", view.Portrait || combat ? "" : Hero.DisplayName + "\n" + InventoryStats, chapter:
-                    run.shadowDepths != ShadowDepthsStage.None && run.secondPrison != SecondPrisonStage.Departed ? 7 :
-                    run.page >= StoryPage.DeathDenChapter && run.finaleStage >= 2 && run.page != StoryPage.PassageVictory ? 6 :
+                    run.page >= StoryPage.DeathDenChapter && run.finaleStage >= 2 ? run.secondCampaign ? 8 : 6 :
                     run.page >= StoryPage.PassageIntro ? 5 :
+                    run.shadowDepths != ShadowDepthsStage.None && run.secondPrison != SecondPrisonStage.Departed ? 7 :
                     run.page == StoryPage.ReunificationEntrance || run.page == StoryPage.TreasureEntrance ||
                     run.page == StoryPage.GuardianQuestions || run.page == StoryPage.GuardianJudgment || run.page == StoryPage.GuardianBattle ||
                     run.page == StoryPage.GuardianAfter || run.page == StoryPage.TreasureExplore || run.page == StoryPage.TreasureFinished ||
@@ -606,7 +604,8 @@ namespace IronTournament.Bootstrap
                 view.Actor(content.grave, .70f, .29f, .13f);
         }
 
-        private void Dialogue(string id, Sprite background, string title, Action done, bool actors = false, int dialogueOffset = 0)
+        private void Dialogue(string id, Sprite background, string title, Action done, bool actors = false, int dialogueOffset = 0,
+            Action advance = null)
         {
             var lines = content.Dialogue(id);
             if (run.dialogue - dialogueOffset >= lines.Length) { done(); return; }
@@ -615,12 +614,18 @@ namespace IronTournament.Bootstrap
             else Draw(background, title);
             if (actors) EncounterActors();
             if (run.page >= StoryPage.PassageIntro) DrawFinaleDialogue(id, lines[run.dialogue - dialogueOffset].speaker);
-            if (id.StartsWith("second", StringComparison.Ordinal) || run.secondCampaign && id is ("libraryEntrance" or "libraryExit"))
+            if (run.page < StoryPage.PassageIntro && id is not ("secondReunification" or "secondGuardianAfterJust") &&
+                (id.StartsWith("second", StringComparison.Ordinal) || run.secondCampaign && id is ("libraryEntrance" or "libraryExit")))
                 DrawSecondCampaignActors(id);
             if ((id == "treasureEntrance" && run.dialogue != 0) ||
-                (id == "guardianPragmatic" && run.dialogue < lines.Length - 1) ||
+                (id == "guardianPragmatic" && (run.secondCampaign || run.dialogue < lines.Length - 1)) ||
                 id is "guardianJust" or "guardianDisciplined")
                 DrawGuardianMask();
+            if (run.secondCampaign && id is "treasureEntrance" or "guardianPragmatic" or "guardianJust" or "guardianDisciplined")
+            {
+                if (id == "treasureEntrance" && run.dialogue == 0) view.Actor(HeroPoses[1], .32f, .12f, .18f);
+                else DrawGuardianHero();
+            }
             if (id == "courtyardIntro")
             {
                 view.Actor(HeroPoses[1], .29f, .20f, .15f);
@@ -646,10 +651,10 @@ namespace IronTournament.Bootstrap
                     view.Actor(content.hallCreature, .70f, .37f, .14f);
                 }
             }
-            if (id == "reunification")
+            if (id is "reunification" or "secondReunification")
             {
                 DrawReunificationHero();
-                if (run.dialogue > 0 && run.dialogue < lines.Length - 1) view.StatueGlow(.81f, .77f);
+                if (run.dialogue > 0 && (run.secondCampaign || run.dialogue < lines.Length - 1)) view.StatueGlow(.81f, .77f);
             }
             if (id == "bridgeFall") BridgeFallActors();
             if (id == "lakeOfTears" && run.dialogue < lines.Length - 1)
@@ -687,17 +692,17 @@ namespace IronTournament.Bootstrap
             }
             if (id == "prisonerIntro") PrisonCellLayers(4, run.dialogue >= 13, run.dialogue);
             if (id == "soulsPrisonIntro" && run.dialogue == 1) PrisonOverviewActors();
-            var guardianDialogue = (id == "guardianAfterJust" || id == "guardianAfterDisciplined") && run.dialogue == 0;
+            var guardianDialogue = id == "secondGuardianAfterJust" && run.dialogue < lines.Length - 1 ||
+                (id is "guardianAfterJust" or "guardianAfterDisciplined") && (run.dialogue == 0 || run.secondCampaign);
             if (guardianDialogue)
             {
                 var sprite = Pose(content.Art(CombatantId.TreasureGuardian)?.hurt, 1, content.treasureGuardian.Portrait);
-                if (run.secondCampaign) EncounterFraming(CombatantId.TreasureGuardian, HeroPoses[2], sprite, combat: false);
-                else
-                {
-                    view.Actor(HeroPoses[2], .24f, .17f, .22f);
-                    view.Actor(sprite, .50f, .40f, .34f);
-                }
+                DrawGuardianHero();
+                view.Actor(sprite, .50f, .40f, .34f);
+                if (id == "secondGuardianAfterJust" && run.dialogue > 0)
+                    DrawSceneItem(content.legionFragment, "Fragmento do Amuleto da Legião", .43f, .37f, .075f);
             }
+            else if (id == "secondGuardianAfterJust") DrawGuardianHero();
             var vampireDialogue = id == "vampireIntro" && run.dialogue >= 2 || id == "vampireAfter";
             if (vampireDialogue)
             {
@@ -712,12 +717,15 @@ namespace IronTournament.Bootstrap
             view.Text(line.speaker == "Protagonista" ? Hero.DisplayName : line.speaker,
                 line.text.Replace("[classe do protagonista]", Hero.DisplayName)
                     .Replace("[classe anterior]", run.hero == CombatantId.Warrior ? "mago" : "guerreiro")
+                    .Replace("[cativo]", run.NecromancerCaptive == LegionAlly.LakeLady ? "ela" : "ele")
                     .Replace("[resposta a Charles]", run.villageVampireMet ? "Entendo. Pode me acompanhar?" : "Fique aqui. Estará seguro.")
                     .Replace("*coff*", "coff"), true,
                 cinematic, closeUp: lakeLadyVoice ? null : CloseUp(id == "devourerAfter" && run.dialogue == lines.Length - 1 ? "Devorador" : line.speaker));
-            view.Choice("Continuar", () => { if (view.AdvanceText()) return; run.dialogue++; Save(); Render(); });
+            view.Choice("Continuar", () => { if (!view.AdvanceText()) (advance ?? AdvanceDialogue)(); });
             if (id == "devourerAfter") DevourerAfterActors();
         }
+
+        private void AdvanceDialogue() { run.dialogue++; Save(); Render(); }
 
         private void BridgeFallActors(Sprite pursuer = null, bool towardCourtyard = false)
         {
@@ -1804,6 +1812,8 @@ namespace IronTournament.Bootstrap
         }
 
         private Image DrawReunificationHero() => view.Actor(HeroPoses[1], .39f, .13f, .21f);
+        private Coroutine ReunificationDoor(float duration = .65f) => StartCoroutine(view.OpenDoubleDoor(
+            content.reunionChamber, content.treasureScenes[0], new Rect(.38f, .615f, .25f, .25f), duration));
 
         private void EnterRelicChamber()
         {
@@ -1814,21 +1824,23 @@ namespace IronTournament.Bootstrap
 
         private IEnumerator OpenReunificationDoor()
         {
-            DrawTreasureTransition(content.reunionChamber, "O caminho reunificado");
+            DrawLockedScene(content.reunionChamber, "O caminho reunificado");
             var hero = DrawReunificationHero();
             view.PlaySound("Lock");
-            yield return view.OpenDoubleDoor(content.reunionChamber, content.treasureScenes[0], new Rect(.38f, .615f, .25f, .25f));
+            yield return ReunificationDoor();
+            if (run.secondCampaign)
+            {
+                busy = false;
+                AdvanceDialogue();
+                yield break;
+            }
             hero.transform.SetAsLastSibling();
             yield return view.MoveActor(hero, new Vector2(.115f, .47f), .60f, hideAtEnd: true, endScale: .52f);
             busy = false;
             EnterRelicChamber();
         }
 
-        private void FinishGuardianScene()
-        {
-            if (run.secondCampaign) AdvanceGuardianScene();
-            else StartCoroutine(AnimateGuardian());
-        }
+        private void FinishGuardianScene() => StartCoroutine(AnimateGuardian());
 
         private void AdvanceGuardianScene()
         {
@@ -1849,8 +1861,8 @@ namespace IronTournament.Bootstrap
 
         private IEnumerator AnimateGuardian()
         {
-            DrawTreasureTransition(content.treasureScenes[1], "O Guardião do Tesouro");
-            view.Actor(HeroPoses[2], .24f, .17f, .22f);
+            DrawLockedScene(content.treasureScenes[1], "O Guardião do Tesouro");
+            DrawGuardianHero();
             var art = content.Art(CombatantId.TreasureGuardian);
             var defeated = run.page == StoryPage.GuardianAfter;
             if (!defeated && run.GuardianPath() == GuardianDisposition.Pragmatic)
@@ -1893,16 +1905,17 @@ namespace IronTournament.Bootstrap
             yield return movement;
         }
 
-        private void DrawTreasureTransition(Sprite background, string title)
+        private void DrawLockedScene(Sprite background, string title, bool combat = false)
         {
             busy = true;
-            Draw(background, title);
+            Draw(background, title, combat);
             foreach (var button in view.GetComponentsInChildren<Button>()) button.interactable = false;
         }
 
         private void GuardianQuestions()
         {
             Draw(content.treasureScenes[1], "O Guardião do Tesouro");
+            if (run.secondCampaign) DrawGuardianHero();
             DrawGuardianMask();
             var questionNumber = run.guardianAnswers.Length;
             var question = content.Script.guardianQuestions[questionNumber];
@@ -1930,6 +1943,7 @@ namespace IronTournament.Bootstrap
         }
 
         private Image DrawGuardianMask() => view.Actor(content.guardianMask, .50f, .45f, .10f);
+        private void DrawGuardianHero() => view.Actor(HeroPoses[2], .24f, .17f, .22f);
 
         private void TreasureExplore()
         {
@@ -2266,10 +2280,10 @@ namespace IronTournament.Bootstrap
 
         private static string ExperienceDetail(ExperienceGain gain) => $"ATQ +{gain.Attack} · DEF +{gain.Defense}";
 
-        private void ShowExperience(ExperienceGain gain)
+        private void ShowExperience(ExperienceGain gain, int points = 0)
         {
             if (gain.Attack > 0 || gain.Defense > 0)
-                view.ShowGain("Experiência de batalha", ExperienceDetail(gain));
+                view.ShowGain("Experiência de batalha", (points > 0 ? $"+{points} XP · " : "") + ExperienceDetail(gain));
         }
 
         private void ShowReward(ItemConfiguration item, ExperienceGain? experience = null)
@@ -2612,6 +2626,12 @@ namespace IronTournament.Bootstrap
                     else DrawBattleAlly(ally);
                     view.SetBattleStatus(ally.Configuration.DisplayName + " se junta à batalha");
                     yield return new WaitForSecondsRealtime(.28f);
+                    if (battle.State.Legion.Count >= 2 && battle.State.Legion[battle.State.Legion.Count - 1].Id == joined.Ally)
+                    {
+                        view.Effect("shockwave", opponentImage, .36f);
+                        view.SetBattleStatus("O selo se rompe");
+                        yield return new WaitForSecondsRealtime(.35f);
+                    }
                 }
                 else if (change is KingConfrontationEvent)
                 {
@@ -2699,8 +2719,9 @@ namespace IronTournament.Bootstrap
                     }
                     if (used.Ability == AbilityId.CallLegion)
                     {
-                        view.SetBattleStatus(battle.State.Legion.Count >= 2 ? "O selo se rompe" : "O Amuleto da Legião brilha");
-                        view.Effect("violet-glow", .50f, .40f, .27f);
+                        view.SetBattleStatus("O Amuleto da Legião brilha");
+                        view.Effect("violet-glow", .34f, .34f, .19f);
+                        view.Actor(content.legionAmulet, .34f, .31f, .055f);
                         yield return new WaitForSecondsRealtime(.45f);
                         continue;
                     }
@@ -2749,6 +2770,7 @@ namespace IronTournament.Bootstrap
                         AbilityId.NecromanticEruption => "Erupção necromântica",
                         AbilityId.SoulDrain => "Drenagem da Alma",
                         AbilityId.BarrierOfTheDead => "Barreira dos Mortos",
+                        AbilityId.BasicAttack when used.Actor == CombatantId.Necromancer => "Projeção Espectral",
                         _ => null
                     };
                     if (abilityStatus != null) view.SetBattleStatus(abilityStatus);
@@ -2791,9 +2813,14 @@ namespace IronTournament.Bootstrap
                     var previous = image.sprite;
                     if (strike)
                     {
-                        var dedicatedPose = used.Ability == AbilityId.LifeDrain ? Pose(art?.hurt, direction, previous) :
-                            used.Ability == AbilityId.ForbiddenGuillotine && HeroEquipment == CombatantArtVariant.Standard
-                                ? content.guillotinePose : null;
+                        var dedicatedPose = used.Ability switch
+                        {
+                            AbilityId.BasicAttack when used.Actor == CombatantId.Necromancer => content.necromancerProjection,
+                            AbilityId.SoulDrain => content.necromancerSoulDrain,
+                            AbilityId.LifeDrain => Pose(art?.hurt, direction, previous),
+                            AbilityId.ForbiddenGuillotine when HeroEquipment == CombatantArtVariant.Standard => content.guillotinePose,
+                            _ => null
+                        };
                         view.SetActorPose(image, dedicatedPose ?? Pose(art?.attack, direction, previous));
                     }
                     else if (used.Ability is AbilityId.StatueBarrier or AbilityId.EagleScream or AbilityId.BarrierOfTheDead)
@@ -2864,7 +2891,8 @@ namespace IronTournament.Bootstrap
                     var gain = BattleExperience.For(battle.State.Opponent.Id);
                     if (specter && run.secondCampaign)
                         view.ShowGain("Dama do Lago recrutada", $"+1 fragmento do Amuleto da Legião\nExperiência: {ExperienceDetail(gain)}");
-                    else ShowExperience(guardian ? new ExperienceGain(gain.Attack + run.GuardianHeroBonus(), gain.Defense) : gain);
+                    else ShowExperience(guardian ? new ExperienceGain(gain.Attack + run.GuardianHeroBonus(), gain.Defense) : gain,
+                        guardian && run.secondCampaign ? 2 : 0);
                 }
             }
             else if (battle.State.Phase == BattlePhase.Defeat)
