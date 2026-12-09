@@ -5,7 +5,6 @@ using System.Linq;
 using IronTournament.Core;
 using IronTournament.Presentation;
 using UnityEngine;
-using UnityEngine.UI;
 using Item = IronTournament.Bootstrap.StoryDevelopmentScenario.Item;
 
 namespace IronTournament.Bootstrap
@@ -15,7 +14,6 @@ namespace IronTournament.Bootstrap
         private static readonly string[] DevelopmentTabs = { "Cenas", "Itens", "Estado" };
         private const int AllAreas = -1;
         private const int InterfacePreview = -2;
-        private const int IsometricPreview = -3;
         private const int CombatPreview = -4;
         private static readonly (StoryPage Page, string Label)[] InterfaceScenes =
         {
@@ -45,9 +43,6 @@ namespace IronTournament.Bootstrap
         private bool developmentRun;
         private int developmentTab, developmentListPage, developmentArea = AllAreas;
         private string developmentError;
-        private readonly Dictionary<(IsometricVillageScene.Area, int), IsometricVillageScene.Position> isometricPositions = new();
-        private IsometricVillageScene.Area isometricArea;
-        private int isometricHouse, isometricVisited, isometricInspected;
 
         private void ShowDevelopment()
         {
@@ -55,11 +50,6 @@ namespace IronTournament.Bootstrap
             view.SetAmbience(null);
             view.OpenDevelopment = null;
             inventoryReturn = null;
-            if (developmentArea == IsometricPreview)
-            {
-                ShowIsometricPreview();
-                return;
-            }
             if (developmentArea == CombatPreview)
             {
                 ShowCombatPreview();
@@ -157,13 +147,6 @@ namespace IronTournament.Bootstrap
                         SelectDevelopmentScene(StoryPage.Village);
                     }));
                     rows.Add(("Validação de combate", () => developmentArea = CombatPreview));
-                    rows.Add(("Vila Maldita isométrica", () =>
-                    {
-                        developmentArea = IsometricPreview;
-                        isometricArea = IsometricVillageScene.Area.Arrival;
-                        isometricHouse = isometricVisited = isometricInspected = 0;
-                        isometricPositions.Clear();
-                    }));
                     for (var i = 0; i < DevelopmentAreas.Length; i++)
                     {
                         var area = i;
@@ -223,125 +206,6 @@ namespace IronTournament.Bootstrap
                     developmentListPage = 0;
                     ShowDevelopment();
                 }, "VALIDAÇÃO DE COMBATE", Array.Empty<string>());
-        }
-
-        private void ShowIsometricPreview()
-        {
-            resizeScreen = ShowIsometricPreview;
-            var arrival = isometricArea == IsometricVillageScene.Area.Arrival;
-            var street = isometricArea == IsometricVillageScene.Area.Street;
-            var bedroom = isometricArea == IsometricVillageScene.Area.Bedroom;
-            var inside = !arrival && !street;
-            view.SetAmbience("DammedVillage");
-            var title = arrival ? "Trilha da entrada" : street ? "Rua da vila" : $"Casa {isometricHouse + 1} · {(bedroom ? "Quarto" : "Sala")}";
-            view.Draw(null, title, "", notice: "Vila Maldita · Desenvolvimento");
-            view.SetExplorationObjective(arrival ? "Siga pela trilha até a vila." : street
-                ? "Ande pelo chão e escolha uma das cinco portas."
-                : IsometricRoomDescription(bedroom));
-
-            var key = (isometricArea, inside ? isometricHouse : -1);
-            if (!isometricPositions.TryGetValue(key, out var position))
-            {
-                position = new IsometricVillageScene.Position(arrival ? new Vector2Int(-3, -3) : Vector2Int.one);
-                isometricPositions.Add(key, position);
-            }
-
-            var map = view.SceneArea.gameObject.AddComponent<IsometricVillageScene>();
-            var inspected = (isometricInspected & (1 << isometricHouse)) != 0;
-            if (arrival)
-            {
-                view.Choice("Entrar na vila", () => VisitIsometricArea(IsometricVillageScene.Area.Street), 0, 2);
-                view.Choice("Voltar", CloseIsometricPreview, 1, 2, StoryButtonStyle.Secondary);
-            }
-            else if (street)
-            {
-                string ZoomCaption() => position.Overview ? "Explorar" : "Ver área";
-                Text zoomLabel = null;
-                var zoom = view.Choice(ZoomCaption(), () =>
-                {
-                    map.SetOverview(!position.Overview);
-                    zoomLabel.text = ZoomCaption();
-                }, 0, 2, StoryButtonStyle.Secondary);
-                zoom.name = "Zoom da vila";
-                zoomLabel = zoom.GetComponentInChildren<Text>();
-                view.Choice("Voltar", () => VisitIsometricArea(IsometricVillageScene.Area.Arrival), 1, 2, StoryButtonStyle.Secondary);
-            }
-            else
-            {
-                view.Choice(bedroom ? "Voltar à sala" : "Voltar à vila",
-                    () => VisitIsometricArea(bedroom ? IsometricVillageScene.Area.Room : IsometricVillageScene.Area.Street),
-                    style: StoryButtonStyle.Secondary);
-            }
-
-            Canvas.ForceUpdateCanvases();
-            map.Initialize(isometricArea, isometricHouse, inspected, development.Hero == CombatantId.Mage, position, view.Portrait);
-            if (street)
-            {
-                for (var i = 0; i < 5; i++)
-                {
-                    var house = i;
-                    var door = IsometricVillageScene.DoorCell(house);
-                    map.Bind(door, IsometricVillageScene.DoorMarker(house),
-                        view.MapHotspot($"Casa {house + 1}", Vector2.zero, () =>
-                        {
-                            position.Cell = door;
-                            isometricHouse = house;
-                            isometricVisited |= 1 << house;
-                            VisitIsometricArea(IsometricVillageScene.Area.Room);
-                        }, (isometricVisited & (1 << house)) != 0, label: (house + 1).ToString()));
-                }
-            }
-            if (!inside || bedroom) return;
-            if (isometricHouse >= 2)
-            {
-                var room = IsometricVillageScene.BedroomDoor(isometricHouse);
-                Bind(room, 26, "Quarto", () => VisitIsometricArea(IsometricVillageScene.Area.Bedroom));
-            }
-            if (!inspected && isometricHouse is 0 or 1 or 3)
-            {
-                var cell = isometricHouse == 3 ? new Vector2Int(2, 2) : new Vector2Int(3, 1);
-                Bind(cell, isometricHouse == 3 ? 17 : 5, isometricHouse == 3 ? "Caldeirão" : "Alçapão", () =>
-                {
-                    isometricInspected |= 1 << isometricHouse;
-                    ShowIsometricPreview();
-                });
-            }
-
-            void Bind(Vector2Int cell, float height, string caption, Action activate) =>
-                map.Bind(cell, IsometricVillageScene.PointAt(cell, height), view.MapHotspot(caption, Vector2.zero, activate));
-        }
-
-        private string IsometricRoomDescription(bool bedroom)
-        {
-            if (bedroom) return isometricHouse switch
-            {
-                2 => "A cama e a parede guardam marcas de luta.",
-                3 => "Uma lança atravessa a cama junto à parede.",
-                _ => "Restaram marcas de resistência junto à cama."
-            };
-            var inspected = (isometricInspected & (1 << isometricHouse)) != 0;
-            return isometricHouse switch
-            {
-                0 => inspected ? "Sob o assoalho, havia uma espada e uma carta." : "Um sopro frio vem das tábuas sob os destroços.",
-                1 => inspected ? "O alçapão guardava um manto chamuscado." : "Ainda há brasas na lareira e sob a mobília caída.",
-                2 => "Um rastro atravessa o salão até a porta do quarto.",
-                3 => inspected ? "A porção de sopa foi recolhida." : "Ainda resta sopa junto ao caldeirão tombado.",
-                _ => "Marcas no chão levam até o quarto ao fundo."
-            };
-        }
-
-        private void VisitIsometricArea(IsometricVillageScene.Area area)
-        {
-            isometricArea = area;
-            ShowIsometricPreview();
-        }
-
-        private void CloseIsometricPreview()
-        {
-            isometricPositions.Clear();
-            developmentArea = AllAreas;
-            developmentListPage = 0;
-            ShowDevelopment();
         }
 
         private void SelectDevelopmentScene(StoryPage page, ShadowDepthsStage shadow = ShadowDepthsStage.None)

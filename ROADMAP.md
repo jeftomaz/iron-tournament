@@ -66,11 +66,6 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 - `doing` Avaliar o redesenho em Desenvolvimento → Prévia de interface com Vila Maldita, Máscara e Goblin.
 - `done` Integrar e enquadrar as arenas de todos os encontros jogáveis da primeira campanha.
 - `done` Restaurar os fundos estáticos da Vila Maldita na campanha padrão.
-- `done` Montar a prévia isométrica de desenvolvimento com chegada, rua, cinco casas, três quartos e ruínas nos arredores.
-- `done` Migrar o terreno da rua da prévia para o Tilemap isométrico, com paleta editável e regras de transição.
-- `done` Unificar a chegada e a rua da prévia no terreno isométrico, restaurar a câmera próxima e detalhar a ambientação.
-- `todo` Testar o Dungeon Architect em Desenvolvimento quando o pacote licenciado estiver disponível.
-- `todo` Avaliar a viabilidade do conjunto isométrico na prévia.
 - `done` `JT` Entregar prova isolada em StoryProof com seleção, cenários quadrados, exploração/itens, três desfechos, combate existente, saque e checkpoint; testes e build WebGL aprovados, revisão funcional no navegador.
 - `done` `JP` Recuperar a prévia aprovada de abertura, menus, diálogos, indicadores e efeitos, substituindo a interface restrita por assets redistribuíveis.
 - `done` `JT` Continuar a prova até o encerramento do encontro com o Esqueleto, com túmulos, combate, carta, saque e checkpoint.
@@ -80,6 +75,15 @@ Responsáveis: `JT` Jeferson Tomaz, `JL` João Lucas, `JP` João Pedro. Itens re
 - `done` `JP` Conciliar as artes locais da vila e floresta com o fluxo de túmulos e pós-vitória integrado.
 - `done` `JP` Aplicar a composição de referência ao encontro do Goblin e reutilizar a faixa contextual e o feedback de dano na prova narrativa.
 - `done` `JP` Refinar a abertura, a largura dos fundos em retrato e a paginação das falas.
+
+## Exploração 2D Top-down
+
+- `done` Avaliar viabilidade e reorganizar o planejamento técnico.
+- `done` Retirar a prévia isométrica de Desenvolvimento e seus recursos exclusivos.
+- `todo` Validar as versões e licenças dos pacotes candidatos antes de configurar o piloto.
+- `todo` Prototipar a rua e um interior da Vila Maldita com Tilemaps, movimento cardinal, câmera e colisões.
+- `todo` Ligar portas, investigação, um NPC com escolha e um puzzle ao estado narrativo.
+- `todo` Validar teclado e toque, câmera, retorno pelo checkpoint e encontro por turnos em PlayMode e WebGL nas duas proporções de referência.
 
 ## Prova narrativa — caminhos A e B
 

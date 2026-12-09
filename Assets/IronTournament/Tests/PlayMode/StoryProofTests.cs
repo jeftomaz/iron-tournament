@@ -13,10 +13,8 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
 namespace IronTournament.Presentation.Tests
@@ -1015,123 +1013,6 @@ namespace IronTournament.Presentation.Tests
         }
 
         [UnityTest]
-        public IEnumerator IsometricDevelopmentPreviewExploresAllHousesAndKeepsChangesInMemory()
-        {
-            yield return Load();
-            Click("Desenvolvimento");
-            Click("Vila Maldita isométrica");
-            var approachMap = view.SceneArea.GetComponent<IsometricVillageScene>();
-            Assert.That(approachMap, Is.Not.Null);
-            var approach = GameObject.Find("Vila isométrica · Mundo").transform;
-            var approachTerrain = approach.GetComponentInChildren<Tilemap>();
-            Assert.That(approachTerrain.HasTile(new Vector3Int(-8, -8, 0)), Is.True);
-            Assert.That(approach.Find("Montanha e vila ao longe"), Is.Null);
-            Assert.That(approach.Find("Pilar de pedra da entrada"), Is.Not.Null);
-            var approachingHero = approach.Find("Protagonista");
-            Assert.That((Vector2)approachingHero.localPosition,
-                Is.EqualTo(IsometricVillageScene.PointAt(new Vector2Int(-3, -3), 0)));
-            var trail = IsometricVillageScene.PointAt(new Vector2Int(-1, -1), 0);
-            ClickGround(approachMap, trail);
-            var deadline = Time.realtimeSinceStartup + 3;
-            while ((Vector2)approachingHero.localPosition != trail && Time.realtimeSinceStartup < deadline)
-                yield return null;
-            Assert.That((Vector2)approachingHero.localPosition, Is.EqualTo(trail));
-
-            Click("Entrar na vila");
-            var map = view.SceneArea.GetComponent<IsometricVillageScene>();
-            var world = GameObject.Find("Vila isométrica · Mundo").transform;
-            Assert.That(world.Find("Pilar de pedra da entrada"), Is.Not.Null);
-            var closeSpan = map.ScreenAnchor(Vector2.right * 100).x - map.ScreenAnchor(Vector2.zero).x;
-            Assert.That(view.GetComponentsInChildren<Button>().Single(button => button.name == "Zoom da vila")
-                .GetComponentInChildren<Text>().text, Is.EqualTo("Ver área"));
-            Click("Zoom da vila");
-            var overviewSpan = map.ScreenAnchor(Vector2.right * 100).x - map.ScreenAnchor(Vector2.zero).x;
-            Assert.That(closeSpan / overviewSpan, Is.GreaterThan(1.7f));
-            Assert.That(view.SceneArea.GetComponentsInChildren<Button>(), Has.Length.EqualTo(5));
-            for (var house = 1; house <= 5; house++)
-                Assert.That(world.Find($"Casa {house}").GetComponent<SpriteRenderer>().sprite.texture.name, Is.EqualTo("VilaMalditaPreview"));
-
-            var terrain = world.GetComponentInChildren<Tilemap>();
-            Assert.That(terrain, Is.Not.Null);
-            Assert.That(terrain.layoutGrid.cellLayout, Is.EqualTo(GridLayout.CellLayout.Isometric));
-            var edge = new Vector3Int(0, 1, 0);
-            var edgePoint = IsometricVillageScene.PointAt(new Vector2Int(edge.x, edge.y), 0);
-            Assert.That(Vector2.Distance(terrain.GetCellCenterLocal(edge), edgePoint), Is.LessThan(.01f));
-            var stone = terrain.GetTile(edge);
-            Assert.That(stone.GetType().Name, Is.EqualTo("IsometricRuleTile"));
-            Assert.That(terrain.GetSprite(edge).name, Is.EqualTo("PedraBordaEsquerda"));
-            var left = edge + Vector3Int.left;
-            var up = edge + Vector3Int.up;
-            var leftTile = terrain.GetTile(left);
-            var upTile = terrain.GetTile(up);
-            terrain.SetTile(left, stone);
-            terrain.SetTile(up, stone);
-            Assert.That(terrain.GetSprite(edge).name, Is.EqualTo("Pedra").Or.EqualTo("PedraGasta"));
-            terrain.SetTile(left, leftTile);
-            terrain.SetTile(up, upTile);
-            Assert.That(terrain.GetSprite(edge).name, Is.EqualTo("PedraBordaEsquerda"));
-
-            var hero = world.Find("Protagonista").GetComponent<SpriteRenderer>();
-            var idle = hero.sprite;
-            Click("Zoom da vila");
-            var floor = IsometricVillageScene.PointAt(new Vector2Int(3, 2), 0);
-            var anchor = map.ScreenAnchor(floor);
-            ClickGround(map, floor);
-            deadline = Time.realtimeSinceStartup + 3;
-            var animated = false;
-            while ((Vector2)hero.transform.localPosition != floor && Time.realtimeSinceStartup < deadline)
-            {
-                animated |= hero.sprite != idle;
-                yield return null;
-            }
-            Assert.That(animated, Is.True);
-            Assert.That((Vector2)hero.transform.localPosition, Is.EqualTo(floor));
-            Assert.That(Vector2.Distance(map.ScreenAnchor(floor), anchor), Is.GreaterThan(.08f));
-            Click("Zoom da vila");
-
-            var details = new[] { "Armário quebrado", "Lareira em brasa", "Rastro até o quarto", "Bancada da cozinha", "Mobília amontoada" };
-            for (var house = 0; house < details.Length; house++)
-            {
-                Click($"Casa {house + 1}");
-                var interior = GameObject.Find("Vila isométrica · Mundo").transform;
-                Assert.That(interior.Find(details[house]), Is.Not.Null);
-                if (house is 0 or 1 or 3)
-                {
-                    var item = house == 3 ? "Caldeirão" : "Alçapão";
-                    Click(item);
-                    Assert.That(view.SceneArea.GetComponentsInChildren<Button>().Any(button => button.name == item), Is.False);
-                }
-                if (house >= 2)
-                {
-                    Click("Quarto");
-                    Assert.That(GameObject.Find("Vila isométrica · Mundo").transform.Find("Cama"), Is.Not.Null);
-                    Click("Voltar à sala");
-                }
-                Click("Voltar à vila");
-            }
-            Click("Casa 1");
-            Assert.That(view.SceneArea.GetComponentsInChildren<Button>().Any(button => button.name == "Alçapão"), Is.False);
-            Assert.That(GameObject.Find("Vila isométrica · Mundo").transform.Find("Carta selada"), Is.Not.Null);
-            Click("Voltar à vila");
-            Click("Voltar");
-            Click("Voltar");
-            Assert.That(controller.Run, Is.Null);
-            Assert.That(PlayerPrefs.HasKey(Prefix + ".a") || PlayerPrefs.HasKey(Prefix + ".b"), Is.False);
-
-            void ClickGround(IsometricVillageScene targetMap, Vector2 point)
-            {
-                var scene = view.SceneArea;
-                var anchor = targetMap.ScreenAnchor(point);
-                var target = scene.TransformPoint(scene.rect.min + Vector2.Scale(scene.rect.size, anchor));
-                targetMap.OnPointerClick(new PointerEventData(EventSystem.current)
-                {
-                    position = RectTransformUtility.WorldToScreenPoint(null, target),
-                    button = PointerEventData.InputButton.Left
-                });
-            }
-        }
-
-        [UnityTest]
         public IEnumerator InterfacePreviewKeepsTheMobileSceneVisibleAndOpensAllThreeMoments()
         {
             yield return Load();
@@ -1148,7 +1029,6 @@ namespace IronTournament.Presentation.Tests
                 Click("Iniciar teste");
                 Assert.That(controller.Run.page, Is.EqualTo(StoryPage.Village));
                 Assert.That(view.Portrait, Is.True);
-                Assert.That(view.SceneArea.GetComponent<IsometricVillageScene>(), Is.Null);
                 var entrances = view.SceneArea.GetComponentsInChildren<Button>();
                 Assert.That(entrances, Has.Length.EqualTo(5));
                 Canvas.ForceUpdateCanvases();
@@ -1664,7 +1544,6 @@ namespace IronTournament.Presentation.Tests
                 controller.Render();
                 var path = hero == CombatantId.Warrior ? "Warrior/Sword_Shield/Idle/rotations/north.png" : "Mage/Flame_Cloak/Idle/rotations/north.png";
                 var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/IronTournament/Art/Characters/" + path);
-                Assert.That(view.SceneArea.GetComponent<IsometricVillageScene>(), Is.Null);
                 Assert.That(view.SceneArea.GetComponentsInChildren<Image>().Any(i => i.sprite == sprite), Is.True, path);
                 run.page = StoryPage.Approach;
                 controller.Render();
@@ -2425,8 +2304,6 @@ namespace IronTournament.Presentation.Tests
             void CheckStatic(Sprite image)
             {
                 Assert.That(view.SceneArea.GetComponent<Image>().sprite, Is.EqualTo(image));
-                Assert.That(view.SceneArea.GetComponent<IsometricVillageScene>(), Is.Null);
-                Assert.That(GameObject.Find("Vila isométrica · Mundo"), Is.Null);
             }
         }
 

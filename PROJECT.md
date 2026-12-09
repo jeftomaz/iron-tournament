@@ -137,10 +137,27 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 - Código vindo de fork só entra após revisão e validação completa numa branch interna confiável.
 - Antes do merge, revisar o diff e a saída da CI para detectar chaves, tokens ou dados pessoais.
 
+## Planejamento técnico da exploração 2D Top-down
+
+Viabilidade alta na base Unity atual. A visão 3/4 vem dos sprites sobre uma grade ortogonal em XY, com câmera ortográfica, pixel art e movimento em quatro direções. As duas campanhas fornecem a narrativa e o combate por turnos para a nova exploração.
+
+| Reaproveitamento | Escopo |
+|---|---|
+| Integral | `Core` com `Battle`, `StoryRun`, encontros, inventário e progressão. `StoryContent`, assets de conteúdo, checkpoint local, interface de batalha, trilha e pipeline WebGL como base. |
+| Com adaptação | Sprites direcionais, objetos e efeitos compatíveis com a escala do mapa. Fundos estáticos servem de referência para os tiles. `Bootstrap` liga os pontos de entrada, saídas e encontros ao fluxo narrativo existente. `Presentation` reutiliza HUD, diálogo e feedback onde couber. |
+| Específico do projeto | Controle cardinal e alvos de interação, mapas e prefabs de portas e NPCs, transições com pontos de entrada e integração de escolhas e puzzles às regras de campanha. Validar IDs de destino e ações permitidas antes de alterar `StoryRun`. |
+
+- Organização prevista: regras puras em `Runtime/Core`, definições serializadas em `Runtime/Content`, componentes de exploração em `Runtime/Presentation/Exploration` e integração em `Runtime/Bootstrap`. Usar prefabs para personagens, portas e objetos interativos e ScriptableObjects para definições reutilizadas.
+- Base já instalada: Unity 6, C#, URP 2D, Tilemap, Tilemap Extras para Rule Tiles e Pixel Perfect. Usar Rigidbody2D e Collider2D do Unity, com TilemapCollider2D e CompositeCollider2D no cenário. Os pacotes instalados seguem a [Unity Companion License](https://unity.com/legal/licenses/unity-companion-license) ou a [Unity Package Distribution License](https://unity.com/legal/licenses/Unity_Package_Distribution_License), conforme o pacote.
+- Candidatos para o piloto: Input System 1.20.1 para teclado e toque e Cinemachine 3.1.8 para acompanhamento e transições com Pixel Perfect do URP. Validar a convivência com o input legado da interface. [Input System](https://docs.unity3d.com/6000.5/Documentation/Manual/com.unity.inputsystem.html) · [Cinemachine](https://docs.unity3d.com/6000.5/Documentation/Manual/com.unity.cinemachine.html) · [Pixel Perfect](https://docs.unity.com/en-us/engine/6000.0/manual/unity2d/2d-urp/2d-pixelperfect/configure)
+- Para animação cardinal, começar com Animator e sprites existentes. Avaliar 2D Animation 15.1.0 se houver rig e 2D Aseprite Importer 5.0.3 se o fluxo usar arquivos `.aseprite`. [2D Animation](https://docs.unity3d.com/6000.5/Documentation/Manual/com.unity.2d.animation.html) · [2D Aseprite Importer](https://docs.unity3d.com/6000.5/Documentation/Manual/com.unity.2d.aseprite.html)
+- Topdown2dTemplate é um projeto Unreal Engine com arquivo `.uproject`. O README permite uso comercial e serve de referência para o fluxo de exploração. A base técnica do piloto vem dos componentes nativos do Unity. [Topdown2dTemplate](https://github.com/BobaPho/Topdown2dTemplate)
+- Tiled é um editor externo GPL. SuperTiled2Unity usa licença MIT e a tag v2.3.0 é de abril de 2025. Avaliar o par se o Tilemap nativo limitar a produção. Confirmar reimportação de mapas e build WebGL no editor do projeto. [Licenças do Tiled](https://github.com/mapeditor/tiled/blob/master/COPYING) · [SuperTiled2Unity](https://github.com/Seanba/SuperTiled2Unity) · [Tags do importador](https://github.com/Seanba/SuperTiled2Unity/tags)
+- Yarn Spinner 3 tem integração MIT e documenta suporte ao Unity 2022.3 ou posterior. Provar um diálogo com escolha e evento no WebGL. Manter a progressão em `StoryRun` e ligar o diálogo por um adaptador com comandos explícitos. [Compatibilidade](https://docs.yarnspinner.dev/yarn-spinner-for-unity/overview) · [Licença e código](https://github.com/YarnSpinnerTool/YarnSpinner-Unity)
+- Antes de adotar pacotes, conferir versões, manutenção, licença e avisos de terceiros, fixar as versões aprovadas e testar com o editor do projeto e o WebGL. Validar o piloto em 360 × 640 e 1280 × 720 antes de expandir o conteúdo.
+
 ## Prova narrativa
 
-- A campanha usa os fundos estáticos de `StoryContent` na chegada, na rua, nas casas e nos quartos da Vila Maldita. A opção Vila Maldita isométrica de Desenvolvimento usa um cenário sem checkpoint. Para gerar o atlas e as texturas do Tilemap, execute `python3 ArtSource/Isometrico/VilaMaldita/gerar_atlas_previa.py` com Pillow.
-- A trilha da entrada e a rua usam o mesmo Tilemap. Abra `Assets/Resources/VilaMalditaDev/RuaTerreno.prefab` no Unity e pinte a camada Terreno com a paleta Vila Maldita - Rua em Window → 2D → Tile Palette.
 - Cena: `Assets/Scenes/StoryProof.unity`; executar por `Iron Tournament > Play story proof`.
 - Fluxo: seleção com consulta de atributos, introdução, vila distante, cinco casas embaralhadas com quartos, três oportunidades de resgate, Goblin, diálogo, um saque entre dois e Cristal apenas quando a criança salva recebe comida.
 - Continuação: floresta fria, seis túmulos, Esqueleto, carta, saque, visão do castelo e retorno opcional aos túmulos restantes. Com Cristal, o Esqueleto ocupa sozinho o túmulo vazio; sem Cristal, surge entre a 4ª e a 6ª abertura inédita, substituindo o conteúdo desse túmulo.

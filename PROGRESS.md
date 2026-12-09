@@ -1,5 +1,7 @@
 # Progresso
 
+- 2026-12-08 — Retirada a prévia isométrica de Desenvolvimento. Plano Top-down registrado. Compilação C# com referências locais aprovada, sem referências aos recursos removidos. Conferido o seletor em Play Mode em 360 × 640 e 1280 × 720, incluindo as cinco entradas da Vila Maldita. Passaram 231 testes EditMode e 84 PlayMode no Unity local.
+
 - 2026-12-07 — Revisto o capítulo V da segunda campanha. Ajustados frascos, aparições, transformação, Legião e os dois finais da coroa. Conferidas as capturas em Play Mode em 360 × 640 e 1280 × 720. A CI da revisão inicial aprovou EditMode e PlayMode.
 
 - 2026-12-07 — Revisto o capítulo IV da segunda campanha. Ajustados a sala da águia, o Guardião, o cerco, os dois sacrifícios e o retorno à Torre. Conferidas as composições estáticas, a compilação e 224 testes do Core. EditMode e PlayMode do Unity bloqueados pelo licenciamento local.
@@ -99,32 +101,6 @@
 - 2026-11-28 — Corrigidos os efeitos cruzados dos cinco andares conforme a matriz revisada. Passaram EditMode e PlayMode, com revisão dos giros e da abertura do portal em 360 × 640 e 1280 × 720.
 
 - 2026-11-28 — Atualizada a matriz da Torre da Perdição. O tabuleiro parte da moldura resolvida e recebe cinco giros sorteados pela semente da partida. Passaram 198 testes EditMode e 71 PlayMode, com revisão visual em 360 × 640 e 1280 × 720.
-
-- 2026-11-27 — Chegada e rua passaram a compartilhar o Tilemap. A prévia abre com câmera de acompanhamento e recebeu ruínas do portão, névoa e novos detalhes nos quintais e na praça. Os 71 testes PlayMode passaram, com revisão visual em 1280 × 720 e 360 × 640. O teste do Dungeon Architect depende do pacote licenciado.
-
-- 2026-11-27 — Migrado o chão da rua de Desenvolvimento para um prefab Tilemap com paleta de pedra, terra e grama. Validados a gravação pelo pincel, a atualização das bordas, os 71 testes PlayMode, as duas resoluções de referência e o build WebGL.
-
-- 2026-11-27 — Restauradas as ilustrações estáticas na campanha. Reconstruída a prévia isométrica com chegada, cinco fachadas, cinco salas, três quartos e seis ruínas decorativas. Passaram 71 testes PlayMode e a captura de validação nas duas resoluções de referência.
-
-- 2026-11-27 — Remontadas a rua e a casa da prévia Vila Maldita com os novos assets de terreno, estruturas, mobília e horizonte. O alçapão substitui o baú de teste. Validados os 71 testes PlayMode e a composição em 1280 × 720 e 360 × 640 no Unity.
-
-- 2026-11-26 — Removidas 14 duplicatas dos arquivos de origem. Integrados pavimento de pedra, poço seco, cinco fachadas completas e novos ornamentos e móveis. Revisão em 360 × 640 e 1280 × 720, com 197 testes EditMode, 71 PlayMode e build WebGL aprovados.
-
-- 2026-11-26 — Reunidos 12 prompts para pavimento externo, praça, casas destruídas e vestígios de vida cotidiana na Vila Maldita.
-
-- 2026-11-26 — Integrados dez novos sprites, três casas desabadas e cinco faixas de terreno que se perdem na escuridão. Revisão em 360 × 640 e 1280 × 720, com 197 testes EditMode, 71 PlayMode e build WebGL aprovados. Pendente o sprite da faca da Casa 4.
-
-- 2026-11-26 — Vila Maldita isométrica integrada à Campanha 1, com chegada, cinco casas, três quartos e a saída para a floresta. Revisão no Unity em 1280 × 720 e 360 × 640. Passaram 197 testes EditMode, 71 PlayMode e o build WebGL com o shader de iluminação 2D.
-
-- 2026-11-26 — Integradas dez peças externas à Casa isométrica, com rua em três tons, duas portas funcionais e marcador âmbar no baú e nas portas. Atualizados os prompts de pisos. Revisão visual no Unity e 71 testes PlayMode aprovados.
-
-- 2026-11-25 — Aplicada a caminhada do Guerreiro na Casa isométrica, com atlas derivado dos quatro GIFs e retorno à pose de repouso ao concluir o trajeto. Revisão no Unity e 71 testes PlayMode aprovados.
-
-- 2026-11-25 — Prompts da conversão isométrica da abertura ao combate do Esqueleto reunidos em `ArtSource/Isometrico/prompts-ate-o-esqueleto.txt`, com paletas, peças modulares, variações narrativas e reaproveitamento dos sprites atuais.
-
-- 2026-11-25 — Montada a Casa isométrica no seletor Desenvolvimento. A prévia usa os seis PNGs normalizados em um atlas de 14 cores, com o baú aberto espelhado e os originais em ArtSource.
-
-- 2026-11-25 — Preparados a pasta de entrada e o prompt com paleta de 14 cores para os PNGs do teste isométrico da Vila Maldita em `ArtSource/Isometrico/VilaMaldita/`.
 
 - 2026-11-25 — Títulos mobile ampliados, ações compactadas e coleta ocultada nas gaiolas vazias. Antessala com enquadramento fixo e portal por destino, Salão Carnal com vistas por fala e torre com reinício a cinco movimentos. Passaram 197 testes EditMode, 70 PlayMode e o build WebGL.
 
