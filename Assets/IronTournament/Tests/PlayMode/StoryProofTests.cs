@@ -2308,6 +2308,24 @@ namespace IronTournament.Presentation.Tests
         }
 
         [Test]
+        public void CheckpointExpiresSevenDaysAfterLastWrite()
+        {
+            long now = 1700000000;
+            const long week = 7 * 86400;
+            var store = new StorySaveStore(Prefix, utcSeconds: () => now);
+            var run = StoryRun.Create(CombatantId.Mage, 7);
+            Assert.That(store.Save(run), Is.True);
+            now += week - 1;
+            Assert.That(store.TryLoad(out _), Is.True);
+            Assert.That(store.Save(run), Is.True);
+            now += week - 1;
+            Assert.That(store.TryLoad(out _), Is.True);
+            now++;
+            Assert.That(store.TryLoad(out _), Is.False);
+            Assert.That(PlayerPrefs.HasKey(Prefix + ".a") || PlayerPrefs.HasKey(Prefix + ".b"), Is.False);
+        }
+
+        [Test]
         public void CheckpointJournalRecoversPreviousValidSave()
         {
             var prefix=Prefix+".journal";

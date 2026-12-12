@@ -1,0 +1,16 @@
+services:
+  - type: web
+    runtime: static
+    name: iron-tournament
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: |
+      set -eu
+      archive=$(mktemp)
+      trap 'rm -f "$archive"' EXIT
+      curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+        --output "$archive" "https://github.com/${RENDER_GIT_REPO_SLUG}/releases/download/render-webgl-${RENDER_GIT_COMMIT}/webgl.tar.gz"
+      mkdir -p build/render-webgl
+      tar -xzf "$archive" -C build/render-webgl
+      test -s build/render-webgl/index.html
+    staticPublishPath: build/render-webgl
