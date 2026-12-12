@@ -82,6 +82,7 @@ RPG 2D de combate por turnos em Unity, com apresentação inspirada em RPGs 16-b
 - Arquitetura idiomática para Unity, sem preservar os padrões GoF apenas por equivalência acadêmica.
 - Primeiro marco: Guerreiro contra Goblin, com fluxo completo e testes.
 - A entrega navegável usa a primeira campanha em WebGL. O workflow Unity CI publica no GitHub Pages por execução manual na main com os testes e o build aprovados.
+- O Render é um destino opcional de publicação estática do WebGL compilado no GitHub Actions. A configuração operacional está no `README.md`.
 - O golpe de cada inimigo varia ±20% sobre o ATK antes da DEF (decisão de João Lucas, 2026-10-04, a partir do protótipo).
 - Vampiro, Necromante e Rei Demônio entram em fúria uma vez por encontro: no turno do inimigo com HP ≤ 30%, em vez de atacar, reduzem o HP do herói a 30% do máximo, se estiver acima (decisão de João Lucas, 2026-10-04, a partir do protótipo).
 - Defender: a DEF efetiva vira `ceil(DEF × 1,5)` durante a próxima ação inimiga e o inimigo sofre 4 de dano direto (definido na revisão do PR #6; confirmado por João Lucas, 2026-10-04).

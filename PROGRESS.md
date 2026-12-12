@@ -1,5 +1,9 @@
 # Progresso
 
+- 2026-12-12 — Checkpoints locais expiram sete dias após a gravação. Compilação e teste de limite com armazenamento simulado passaram. PlayMode bloqueado pela conexão com o cliente de licença do Unity. Roteiro de validação no navegador atualizado.
+
+- 2026-12-11 — Preparados o Blueprint do Render e a publicação manual do WebGL pela Unity CI. Empacotamento e extração simulados com uma build existente. O Unity local falhou ao abrir o banco e o primeiro deploy está pendente.
+
 - 2026-12-08 — Retirada a prévia isométrica de Desenvolvimento. Plano Top-down registrado. Compilação C# com referências locais aprovada, sem referências aos recursos removidos. Conferido o seletor em Play Mode em 360 × 640 e 1280 × 720, incluindo as cinco entradas da Vila Maldita. Passaram 231 testes EditMode e 84 PlayMode no Unity local.
 
 - 2026-12-07 — Revisto o capítulo V da segunda campanha. Ajustados frascos, aparições, transformação, Legião e os dois finais da coroa. Conferidas as capturas em Play Mode em 360 × 640 e 1280 × 720. A CI da revisão inicial aprovou EditMode e PlayMode.

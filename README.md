@@ -42,6 +42,16 @@ O workflow **Unity CI** disponibiliza o artefato `webgl` nas execuções que com
 
 O GitHub Pages usa **GitHub Actions** como fonte. Para publicar uma nova versão, execute **Unity CI** manualmente na `main` com a opção **Publicar no GitHub Pages**. A publicação depende do build e dos testes aprovados.
 
+### Render
+
+1. Após integrar o Blueprint na `main`, execute **Unity CI** com **Publicar no Render**. Após os testes, o workflow anexa o WebGL a uma pré-release pública `render-webgl-<SHA>`.
+2. No Render, crie um **Blueprint** deste repositório para publicar o mesmo commit da `main`. O Static Site baixa o pacote usando `RENDER_GIT_REPO_SLUG` e `RENDER_GIT_COMMIT`, preenchidas pelo Render.
+3. Copie a URL de **Settings → Deploy → Deploy Hook** para o secret `RENDER_DEPLOY_HOOK_URL` em **GitHub → Settings → Secrets and variables → Actions**. As próximas execuções manuais acionam o deploy do commit validado. Acompanhe o resultado no painel do Render.
+
+Os secrets `UNITY_LICENSE`, `UNITY_EMAIL` e `UNITY_PASSWORD` continuam no GitHub Actions. O site no Render dispensa chaves de API e variáveis manuais. Em produção, use a build sem **Development Build**, com compressão e cache de dados WebGL habilitados. No navegador, compare o primeiro carregamento e a recarga na aba **Network**, com o cache habilitado, e verifique a fluidez em um celular real.
+
+Para validar a retomada, avance até um checkpoint, recarregue, selecione **Continuar** e repita após fechar e reabrir a aba no mesmo endereço e perfil. O último checkpoint vale por sete dias desde a gravação. Durante um combate, a retomada volta ao início do encontro. Limpar os dados do site apaga o progresso.
+
 ## Código e validação
 
 | Caminho | Responsabilidade |

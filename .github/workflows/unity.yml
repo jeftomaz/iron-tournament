@@ -8,6 +8,10 @@ on:
         description: Publicar no GitHub Pages
         type: boolean
         default: false
+      publish_render:
+        description: Publicar no Render
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -129,3 +133,51 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: pages
+
+  deploy-render:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_render == true
+    needs: [test, build]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: webgl
+          path: build/WebGL
+      - name: Publicar WebGL do commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="render-webgl-$GITHUB_SHA"
+          archive="webgl.tar.gz"
+          state=$(gh release view "$tag" --json isDraft --jq '.isDraft' 2>/dev/null) || state=missing
+          if [[ "$state" != false ]]; then
+            test -s build/WebGL/IronTournament/index.html
+            tar -czf "$archive" -C build/WebGL/IronTournament .
+            if [[ "$state" == true ]]; then
+              gh release upload "$tag" "$archive" --clobber
+              gh release edit "$tag" --draft=false --latest=false
+            else
+              gh release create "$tag" "$archive" --target "$GITHUB_SHA" --prerelease --latest=false --title "WebGL $GITHUB_SHA" --notes "Build para o Render."
+            fi
+          fi
+          gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx "$archive"
+      - name: Acionar o deploy no Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [[ -z "$RENDER_DEPLOY_HOOK_URL" ]]; then
+            echo "::notice::WebGL disponível para o primeiro deploy pelo Blueprint. Configure RENDER_DEPLOY_HOOK_URL para os próximos."
+            exit 0
+          fi
+          status=$(curl --silent --output /dev/null --max-time 30 --write-out '%{http_code}' \
+            --proto '=https' --request POST "${RENDER_DEPLOY_HOOK_URL}&ref=${GITHUB_SHA}") || status=000
+          case "$status" in
+            200|202) echo "Deploy solicitado ao Render." ;;
+            *) echo "::error::O Render não aceitou o deploy (HTTP $status)."; exit 1 ;;
+          esac
